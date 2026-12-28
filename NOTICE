@@ -1,0 +1,22 @@
+Copyright (C) Dave Goel 2026--now.
+
+The following files are shortened copies of files of an earlier Lean library of the author, commit
+492f6226eba3428cacd34de00f509cf9c5cca755 of
+https://github.com/david44hello/paper_magnetic-fields-prevent-gravitational-collapse
+They retain the Apache-2.0 license of that release (full terms in third_party/Apache-2.0.txt). Changes: lemmas
+that are not needed here are left out, and the import lines are adapted.
+- lean/DynamoLaws/Support/MagneticThreshold/Defs/Further.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Defs/Main.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/ClassLimit.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/ClassMin.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/Polar.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/PolarEnergy.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/PolarLip.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/PolarVol.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/PolyaSzego.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/Rearrange.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/RearrangedEnergy.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/SharpSobolev.lean
+- lean/DynamoLaws/Support/MagneticThreshold/Proofs/WeakLimit.lean
+
+All other Lean files and all documentation are Copyright (C) Dave Goel 2026--now, All rights reserved.

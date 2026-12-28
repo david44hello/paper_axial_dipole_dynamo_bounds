@@ -1,0 +1,107 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import DynamoLaws.Basic
+public import DynamoLaws.Defs
+public import DynamoLaws.Gubbins.Constraint
+public import DynamoLaws.Gubbins.Dual
+public import DynamoLaws.Gubbins.Ellipsoid
+public import DynamoLaws.Gubbins.FieldExists
+public import DynamoLaws.Gubbins.GaussConverse
+public import DynamoLaws.Gubbins.Hilbert
+public import DynamoLaws.Gubbins.Independence
+public import DynamoLaws.Gubbins.Law3D
+public import DynamoLaws.Gubbins.Oblate
+public import DynamoLaws.Gubbins.OblateRatio
+public import DynamoLaws.Gubbins.Radial
+public import DynamoLaws.Gubbins.RadialLaw
+public import DynamoLaws.Gubbins.RadiusFloor
+public import DynamoLaws.Gubbins.SphereIntegral
+public import DynamoLaws.Gubbins.Theorem2d
+public import DynamoLaws.Gubbins.Triaxial
+public import DynamoLaws.Gubbins.Zonal
+public import DynamoLaws.Gubbins.ZonalLaw
+public import DynamoLaws.Induction.Average
+public import DynamoLaws.Induction.BackusProof
+public import DynamoLaws.Induction.CowlingConstant
+public import DynamoLaws.Induction.CowlingCore
+public import DynamoLaws.Induction.CowlingScale
+public import DynamoLaws.Induction.DecayBall
+public import DynamoLaws.Induction.DecayBallLower
+public import DynamoLaws.Induction.DecayBallUpper
+public import DynamoLaws.Induction.DecayPositive
+public import DynamoLaws.Induction.DipoleFloor
+public import DynamoLaws.Induction.DipoleSharp
+public import DynamoLaws.Induction.DipoleStrict
+public import DynamoLaws.Induction.DirichletPositive
+public import DynamoLaws.Induction.FieldDecay
+public import DynamoLaws.Induction.FluxAmpere
+public import DynamoLaws.Induction.FluxFaraday
+public import DynamoLaws.Induction.FluxGradient
+public import DynamoLaws.Induction.FluxIdentity
+public import DynamoLaws.Induction.FreeDecay
+public import DynamoLaws.Induction.Gronwall
+public import DynamoLaws.Induction.MultipoleFloor
+public import DynamoLaws.Induction.NonaxisymmetricField
+public import DynamoLaws.Induction.Partition
+public import DynamoLaws.Induction.PartitionRatio
+public import DynamoLaws.Induction.RadialAmpere
+public import DynamoLaws.Induction.RadialEigenvalue
+public import DynamoLaws.Induction.RadialFaraday
+public import DynamoLaws.Induction.RadialIdentity
+public import DynamoLaws.Induction.RadialOneDim
+public import DynamoLaws.Induction.RadialPolar
+public import DynamoLaws.Induction.RadialTrial
+public import DynamoLaws.Induction.ShellOrthogonal
+public import DynamoLaws.Induction.SteadyPower
+public import DynamoLaws.Induction.Theorem1
+public import DynamoLaws.Induction.Theorem1b
+public import DynamoLaws.Induction.Theorem1c
+public import DynamoLaws.Induction.Theorem3a
+public import DynamoLaws.Induction.Theorem3b
+public import DynamoLaws.Induction.Time
+public import DynamoLaws.Induction.Toroidal
+public import DynamoLaws.Induction.ToroidalLimit
+public import DynamoLaws.Induction.ToroidalWeak
+public import DynamoLaws.Induction.WeakGradient
+public import DynamoLaws.Paper.Statements
+public import DynamoLaws.Riesz.Bilinear
+public import DynamoLaws.Riesz.BiotSavart
+public import DynamoLaws.Riesz.BiotSavartSymm
+public import DynamoLaws.Riesz.FieldOfCurrent
+public import DynamoLaws.Riesz.Interpolation
+public import DynamoLaws.Riesz.Korn
+public import DynamoLaws.Riesz.Talenti
+public import DynamoLaws.Riesz.TalentiProof
+public import DynamoLaws.Riesz.Theorem4
+public import DynamoLaws.Riesz.Theorem4B
+public import DynamoLaws.Riesz.Theorem4C
+public import DynamoLaws.Riesz.Theorem4Main
+public import DynamoLaws.Skin.Attenuation
+public import DynamoLaws.Skin.Main
+public import DynamoLaws.Skin.ODE
+public import DynamoLaws.Skin.Sharp
+public import DynamoLaws.Sphere.Defs
+public import DynamoLaws.Sphere.Gap
+public import DynamoLaws.Sphere.Poly
+public import DynamoLaws.Sphere.Rotation
+public import DynamoLaws.Sphere.ZeroMean
+public import DynamoLaws.Support.MagneticThreshold.Defs.Further
+public import DynamoLaws.Support.MagneticThreshold.Defs.Main
+public import DynamoLaws.Support.MagneticThreshold.Proofs.ClassLimit
+public import DynamoLaws.Support.MagneticThreshold.Proofs.ClassMin
+public import DynamoLaws.Support.MagneticThreshold.Proofs.Polar
+public import DynamoLaws.Support.MagneticThreshold.Proofs.PolarEnergy
+public import DynamoLaws.Support.MagneticThreshold.Proofs.PolarLip
+public import DynamoLaws.Support.MagneticThreshold.Proofs.PolarVol
+public import DynamoLaws.Support.MagneticThreshold.Proofs.PolyaSzego
+public import DynamoLaws.Support.MagneticThreshold.Proofs.Rearrange
+public import DynamoLaws.Support.MagneticThreshold.Proofs.RearrangedEnergy
+public import DynamoLaws.Support.MagneticThreshold.Proofs.SharpSobolev
+public import DynamoLaws.Support.MagneticThreshold.Proofs.WeakLimit
+
+/-!
+# Variational laws of three-dimensional magnetohydrodynamic dynamos
+
+The compared theorems stand in `DynamoLaws/Paper/Statements.lean`.
+-/

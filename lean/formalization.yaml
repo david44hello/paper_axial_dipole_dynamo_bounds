@@ -1,0 +1,272 @@
+version: v0.4
+project:
+  name: "Explicit bounds for magnetohydrodynamic dynamos"
+  description: >-
+    51 compared statements prove the five main theorems of the paper from the weak form of the
+    governing equations: the quantitative Cowling law with the enclosure of its constant and the
+    multipole floors, the generalized Gubbins law, the radial and toroidal induction identities
+    with their averaged bounds, the dynamo thresholds with the sharp Sobolev constant, and the
+    no-amplification and skin attenuation laws. No outside result is assumed. The sharp Sobolev
+    inequality of Talenti and Aubin is proved.
+  authors: [Dave Goel]
+  license: "All rights reserved."
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [physics.flu-dyn, math-ph, math.AP]
+  msc2020: [76W05, 86A25, 85A30, 35Q35, 49K20]
+sources:
+- title: >-
+    No Uniform Axisymmetric Conductor Can Sustain an Axial Magnetic Dipole Without a Minimum
+    Product of Flow and Field Asymmetry
+  authors: [Dave Goel]
+  type: paper
+  relationship: formalizes
+- title: "A class of self-sustaining dissipative spherical dynamos"
+  authors: [George Backus]
+  id: 10.1016/0003-4916(58)90054-X
+  type: paper
+  relationship: other
+  note: >-
+    Annals of Physics 4 (1958), 372-447. Source of the inequality for poloidal fields and of the
+    decay eigenvalue of the ball, which are proved here.
+- title: "Best constant in Sobolev inequality"
+  authors: [Giorgio Talenti]
+  id: 10.1007/BF02418013
+  type: paper
+  relationship: other
+  note: "Annali di Matematica Pura ed Applicata 110 (1976), 353-372. The inequality is proved in this package."
+status:
+  completeness: complete
+  scope: >-
+    No outside result is assumed. Not formalized: existence of a finite Korn-Sobolev constant
+    for free-slip velocities, two remarks in the proof of Theorem 1(a) (the floor 16 pi/5 and
+    sharpness for general zonal spectra), comparisons with constants of the literature, the
+    percentages for planets, the planetary applications and the numerical simulations. The
+    formulas for the minimizing currents in the proof of Theorem 2 are used in the Lean proofs
+    and not displayed by the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    Solutions are weak solutions in the classes InductionAt, CowlingDynamo, RadialDynamo,
+    ToroidalDynamo, DissipativeSolution and SkinMode, explained in WHAT_TO_READ.md. Suprema in
+    time are essential suprema. Domains are bounded open sets without a Lipschitz condition; in
+    Theorem 2 the space of gradients is the L2-closure of gradients of C1 functions on R3, which
+    on bounded connected Lipschitz domains is the space of H1 gradients. Not formalized:
+    existence of a finite Korn-Sobolev constant for free-slip velocities, two remarks in the
+    proof of Theorem 1(a) (the floor 16 pi/5 and sharpness for general zonal spectra),
+    comparisons with constants of the literature, the percentages for planets, the planetary
+    applications and the numerical simulations. The formulas for the minimizing currents in the
+    proof of Theorem 2 are used in the Lean proofs and not displayed by the compared statements.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel, lake comparator and nanoda checked the proofs."
+alignment:
+  namespace: DynamoLaws.Paper
+  statements:
+  - source: "Theorem 1 (poloidal-flux identity)"
+    lean: DynamoLaws.Paper.theorem_1_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (positivity of Lambda and of the non-axisymmetric decay eigenvalue)"
+    lean: DynamoLaws.Paper.theorem_1_eigenvalues_pos
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (members of the solution classes)"
+    lean: DynamoLaws.Paper.solution_free_decay
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (first Cowling bound (velocity in L^infinity))"
+    lean: DynamoLaws.Paper.theorem_1_a_linf
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (second Cowling bound (velocity in L^3))"
+    lean: DynamoLaws.Paper.theorem_1_a_l3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (scaling Lambda = c_Lambda / r^4 on balls)"
+    lean: DynamoLaws.Paper.theorem_1_a_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (two-sided enclosure of c_Lambda)"
+    lean: DynamoLaws.Paper.theorem_1_a_enclosure
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (free-decay eigenvalue pi^2/R^2 of a ball)"
+    lean: DynamoLaws.Paper.theorem_1_a_decay_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (universal dipole floor 16 pi/9)"
+    lean: DynamoLaws.Paper.theorem_1_a_dipole_floor
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (field asymmetry needed for a dipole in a ball)"
+    lean: DynamoLaws.Paper.theorem_1_a_asymmetry
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (floor for a known zonal spectrum, mode by mode)"
+    lean: DynamoLaws.Paper.theorem_1_a_mode_floor
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (floor g^T Q_tot g for a finite zonal spectrum)"
+    lean: DynamoLaws.Paper.theorem_1_a_multipole_floor
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (pure dipole floor 224 pi/45)"
+    lean: DynamoLaws.Paper.theorem_1_a_pure_dipole
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(a) (kinematic sharpness of 224 pi/45 on the ball)"
+    lean: DynamoLaws.Paper.theorem_1_a_dipole_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (product law with the magnetic energy)"
+    lean: DynamoLaws.Paper.theorem_1_b_energy
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (uniform viscous bound M)"
+    lean: DynamoLaws.Paper.theorem_1_b_bounded
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (product law with the Ohmic dissipation)"
+    lean: DynamoLaws.Paper.theorem_1_b_product
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (no-slip constant C = sqrt(2) S_3)"
+    lean: DynamoLaws.Paper.theorem_1_b_noSlip_constant
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (no-slip ball)"
+    lean: DynamoLaws.Paper.theorem_1_b_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(b) (total power of a steady dynamo)"
+    lean: DynamoLaws.Paper.theorem_1_b_steady_power
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (matching the multipoles g)"
+    lean: DynamoLaws.Paper.theorem_2_admissible
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(a) (closed-form radial quadrature)"
+    lean: DynamoLaws.Paper.theorem_2_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(b) (Leray-Helmholtz dual law)"
+    lean: DynamoLaws.Paper.theorem_2_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(c) (zonal modes)"
+    lean: DynamoLaws.Paper.theorem_2_c_zonal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(c) (alternating sign of the unweighted oblate overlaps)"
+    lean: DynamoLaws.Paper.theorem_2_c_coupling_sign
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(c) (explicit unweighted overlaps (1,3) and (1,5))"
+    lean: DynamoLaws.Paper.theorem_2_c_coupling_values
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(c) (triaxial dipole law for uniform conductivity)"
+    lean: DynamoLaws.Paper.theorem_2_c_triaxial
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(c) (equatorial-to-axial ratio and gain on spheroids of uniform conductivity)"
+    lean: DynamoLaws.Paper.theorem_2_c_spheroid
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(d) (radius floor)"
+    lean: DynamoLaws.Paper.theorem_2_d
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(d) (the quadrature is the minimum on balls)"
+    lean: DynamoLaws.Paper.theorem_2_d_quadrature
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(d) (homologous spheroids)"
+    lean: DynamoLaws.Paper.theorem_2_d_spheroid
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (eigenvalue mu_1)"
+    lean: DynamoLaws.Paper.theorem_3_eigenvalue
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (radial flux identity)"
+    lean: DynamoLaws.Paper.theorem_3_a_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (decay without radial flow)"
+    lean: DynamoLaws.Paper.theorem_3_a_decay
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (poloidal-toroidal partition)"
+    lean: DynamoLaws.Paper.theorem_3_a_partition
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (factored form)"
+    lean: DynamoLaws.Paper.theorem_3_a_factored
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (ratio of toroidal to poloidal energy)"
+    lean: DynamoLaws.Paper.theorem_3_a_ratio
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(b) (toroidal identity)"
+    lean: DynamoLaws.Paper.theorem_3_b_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(b) (no poloidal field)"
+    lean: DynamoLaws.Paper.theorem_3_b_no_poloidal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(b) (Omega-effect ceiling)"
+    lean: DynamoLaws.Paper.theorem_3_b_ceiling
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(b) (factored form)"
+    lean: DynamoLaws.Paper.theorem_3_b_factored
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(a) (energy inequality for all admissible exponents)"
+    lean: DynamoLaws.Paper.theorem_4_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(a) (threshold for sustained dynamos)"
+    lean: DynamoLaws.Paper.theorem_4_a_threshold
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(a) (uniform ball with s = infinity, r = 3)"
+    lean: DynamoLaws.Paper.theorem_4_a_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b) (viscous floor)"
+    lean: DynamoLaws.Paper.theorem_4_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b) (no-slip velocities)"
+    lean: DynamoLaws.Paper.theorem_4_b_noSlip
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b) (uniform no-slip ball)"
+    lean: DynamoLaws.Paper.theorem_4_b_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b) (total power of a steady dynamo)"
+    lean: DynamoLaws.Paper.theorem_4_b_total_power
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5(a) (universal no-amplification)"
+    lean: DynamoLaws.Paper.theorem_5_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5(b) (exponential skin attenuation)"
+    lean: DynamoLaws.Paper.theorem_5_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5(b) (sharpness of the exponential rate)"
+    lean: DynamoLaws.Paper.theorem_5_b_sharp
+    module: RegistryChallenge
+    status: proved

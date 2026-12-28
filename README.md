@@ -15,17 +15,21 @@ Cowling proved in 1933 that the motion of a conducting fluid cannot maintain a m
 - `paper/axial_dipole_dynamo_bounds_v1.pdf`: the paper (v1, 32 pages).
 - `paper/axial_dipole_dynamo_bounds_v1.tex`: its LaTeX source.
 - `paper/fig1_planetary_dissipation_oblateness.pdf, paper/fig2_stratified_skin_attenuation.pdf, paper/fig3_kinematic_shell_bounds.pdf, paper/fig4_nonlinear_mhd_cowling.pdf`: the figures.
+- [`lean/`](lean/README.md): Lean 4 (`v4.37.1`) formalization of the five main theorems (51 compared statements; scope exceptions listed in `lean/README.md`).
 - `SHA256SUMS`: checksums of the files.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE` and `third_party/Apache-2.0.txt`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (111 files: lean/) | RFC 3161 (DigiCert): `2026-12-28 21:59:08 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 21:59 UTC`)
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 21:55:18 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 21:55 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
