@@ -1,0 +1,920 @@
+
+\documentclass[11pt,reqno]{amsart}
+\pdfminorversion=5
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,bm,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={No Uniform Axisymmetric Conductor Can Sustain an Axial Magnetic Dipole Without a Minimum Product of Flow and Field Asymmetry},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Explicit bounds for magnetohydrodynamic dynamos]{No Uniform Axisymmetric Conductor Can Sustain an Axial Magnetic Dipole Without a Minimum Product of Flow and Field Asymmetry}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76W05; Secondary 86A25, 85A30, 35Q35, 49K20}
+\keywords{dynamo theory, Cowling's theorem, antidynamo theorem, magnetohydrodynamics, Ohmic dissipation, planetary magnetic fields, magnetic Reynolds number, variational bounds, skin effect}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\bv}[1]{\bm{#1}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\Pm}{\mathrm{Pm}}
+\newcommand{\Lu}{\mathrm{Lu}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25730286}{December 28, 2026, 21:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FJRBL.VWZTM}{mathpreprints.org/FJRBL.VWZTM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Cowling proved in 1933 that the motion of a conducting fluid cannot maintain a magnetic field that is symmetric about an axis. How far from symmetric must a maintained field be? We consider an incompressible flow in an axisymmetric conductor with uniform magnetic diffusivity and an insulating exterior. We prove that an axial dipole can be maintained only if the product of the non-axisymmetric velocity, in the maximum norm, and the root mean square of the non-axisymmetric field is at least an explicit multiple of the dipole measured outside. This holds for every axisymmetric circulation and every differential rotation. If the fluid is viscous and its non-axisymmetric motion either sticks to the boundary or slips freely without net equatorial angular momentum, then a steady dynamo with a nonzero axisymmetric poloidal field dissipates more power than the least Ohmic dissipation compatible with any finite set of its axisymmetric external multipoles, and we bound the excess from below. We prove four further results, under the hypotheses stated in the theorems. (1)~For finitely many prescribed external multipoles, we find the least Ohmic dissipation: in closed form for balls and spherical shells whose conductivity depends only on the radius, and for the dipole of a homogeneous triaxial ellipsoid; and as a finite quadratic form for variable conductivity in general bodies. This extends results of Parker (1972) and Gubbins (1975) for the homogeneous ball. (2)~In spherical shells whose diffusivity depends on the radius, the radial velocity limits the poloidal energy relative to the magnetic energy in the fluid, whatever the toroidal flow is, if the product of the radial velocity and the gradient of the diffusivity is small enough. For uniform diffusivity, we bound the axisymmetric toroidal energy that differential rotation alone can maintain. (3)~In bodies of any shape with variable, possibly unbounded conductivity, every dynamo whose Ohmic dissipation has an infinite integral over time satisfies a family of lower bounds for conductivity-weighted norms of the velocity, with the constant of the sharp Sobolev inequality. (4)~In a spherical shell with purely zonal flow and radial diffusivity, the radial field of a rigidly drifting mode with azimuthal wavenumber $m\neq0$ falls off outward at least as fast as a potential field of degree $|m|$. If the rotation relative to the drift has one sign and stays away from zero, then the attenuation is exponential, measured by the product of the mode and its radial derivative at the inner boundary. We evaluate the least dissipation for Earth, Jupiter, Saturn, Mercury, and Ganymede, and we compare the bounds with simulations. The proof is computer-assisted in one place: a constant of the first result is enclosed in exact rational arithmetic (Appendix~A.1, Step~4).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FJRBL.VWZTM}{mathpreprints.org/FJRBL.VWZTM} and \href{https://github.com/david44hello/paper_axial_dipole_dynamo_bounds/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-28, 21:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25730286}{doi:10.5281/zenodo.25730286} (latest \href{https://doi.org/10.5281/zenodo.25730285}{25730285}) \textperiodcentered{} \href{https://github.com/david44hello/paper_axial_dipole_dynamo_bounds/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_axial_dipole_dynamo_bounds/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\suppressfloats[t]
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves. The exact hypotheses stand in the theorems and in Table~\ref{tab:scope}.}
+\label{tab:known_new}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Question & Known before & Proved here \\
+\midrule
+Asymmetry of a maintained field &
+Axisymmetric fields decay~\cite{Cowling1933,BackusChandrasekhar1956,HidePalmer1982,IversJames1984,KaiserTilgner2014}. Fields also decay if the non-axisymmetric parts are small, measured by maximum values for the flow and by an energy ratio for the field~\cite{Kaiser2018} &
+Lower bounds with explicit constants in terms of the external axial multipoles, for every axisymmetric flow; a lower bound for the product of the non-axisymmetric viscous and Ohmic dissipation, in which no velocity appears; a positive lower bound for the excess of the steady power over the static zonal minimum (Theorem~\ref{thm:cowling}) \\ \addlinespace
+Least Ohmic dissipation &
+The homogeneous ball: axial dipole~\cite{Parker1972} and all multipoles~\cite{Gubbins1975}; numerical bounds for the Earth with further constraints~\cite{JacksonLivermore2009,JacksonLivermoreIerley2011} &
+Closed form for every radial conductivity in $L^2$, in balls and shells; a finite quadratic form for variable conductivity in Lipschitz bodies; the sign of the coupling between degrees in oblate spheroids; closed form for the dipole of a triaxial ellipsoid (Theorem~\ref{thm:gubbins}) \\ \addlinespace
+Radial motion and differential rotation &
+A condition on the radial velocity for constant diffusivity~\cite{Busse1975,Proctor1979}; no dynamo without radial motion, also for radial diffusivity~\cite{KaiserBusse2017,RudigerSchultz2022} &
+An identity for $rB_r$ with the weight $1/\eta(r)$ that is free of the toroidal flow, and a bound for the poloidal energy by the radial velocity and the energy in the fluid; a bound for the axisymmetric toroidal energy by the gradient of the angular velocity and the axisymmetric poloidal energy (Theorem~\ref{thm:radial}) \\ \addlinespace
+Size of the velocity &
+For constant diffusivity: maximum norms~\cite{Backus1958,Childress1969,Proctor1977,KaiserTilgner2025}, $L^p$ norms with $p\ge3$ and enstrophy~\cite{Luo2020}; no positive bound for the kinetic energy~\cite{Proctor2015} &
+A family of conductivity-weighted norms in every bounded Lipschitz body, also for unbounded conductivity in $L^3$; a lower bound for the viscous dissipation with variable conductivity (Theorem~\ref{thm:riesz}) \\ \addlinespace
+Shielding by a stable layer &
+A planar argument in one dimension~\cite{Stevenson1982}, applied to Saturn~\cite{Cao2020Saturn} &
+In a spherical shell with zonal flow and radial diffusivity: outward decrease at least as fast as for a potential field of degree $|m|$, for every shear; an exponential lower bound for the product of the mode and its radial derivative at the inner boundary, if the rotation relative to the drift has one sign (Theorem~\ref{thm:skin}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_planetary_dissipation_oblateness.pdf}
+\caption{Least Ohmic dissipation that is compatible with the observed external fields (Theorem~\ref{thm:gubbins}). (a)~Jupiter, against the radius $r_d$ of the region that carries the currents, in units of the equatorial radius $a_J$. The external field is the model JRM33~\cite{Connerney2022JRM33}, up to degree 13 (resolved) or 18 (regularized). Gray: homogeneous ball with $\sigma=7.2\times10^5\,\mathrm{S\,m^{-1}}$. Blue and red: radial conductivity from ab initio computations~\cite{French2012}. If the dissipation does not exceed the internal luminosity $4.595\times10^{17}\,\mathrm{W}$~\cite{Li2018Jupiter}, then under this conductivity model the currents reach at least to $0.430\,a_J$ or $0.512\,a_J$ (stars). (b)~Least dissipation in a homogeneous oblate spheroid divided by that in a ball of equal volume, against the flattening. The equatorial radius of the spheroid is $0.81\,a_J$ for Jupiter and $0.60\,a_S$ for Saturn, where $a_S$ is the equatorial radius of Saturn. Solid lines: the observed spectra of Jupiter~\cite{Connerney2022JRM33} and Saturn (Cassini~11+~\cite{Cao2020Saturn}). Dashed: Saturn without the coupling between multipoles of different degree. For Saturn's flattening $0.098$ this coupling adds $8.55\%$. Dotted and dash-dotted: only the dipole is prescribed, equatorial $[1+(1-f)^2]/[2(1-f)^{4/3}]$ and axial $(1-f)^{2/3}$, from \eqref{eq:triaxial_dip}.}
+\label{fig:planets}
+\end{figure}
+
+Planets, stars, and some experiments with liquid metal maintain magnetic fields by the motion of a conducting fluid. This process is called a dynamo. The flow and the field inside are mostly hidden from observation. What can be measured, for example by spacecraft, is the field outside. In this paper we prove inequalities that connect the external field, the flow inside, and the dissipated power. Table~\ref{tab:known_new} shows what was known and what we prove, and Figure~\ref{fig:planets} shows one application. We begin with the result in the title, which is part~(a) of Theorem~\ref{thm:cowling}.
+
+\paragraph{How much asymmetry a dipole needs.} Cowling~\cite{Cowling1933} proved that a dynamo cannot maintain an axisymmetric magnetic field. So a maintained field must deviate from axial symmetry, and we ask by how much. Let a ball of radius $R$ with uniform magnetic diffusivity $\eta>0$ be surrounded by an insulator, and let the flow $\bv{u}$ be incompressible and tangential to the boundary. We split the flow and the field into their averages over the azimuth and the non-axisymmetric remainders $\bv{u}'$ and $\bv{B}'$, and we write $\bv{u}'_\perp$ and $\bv{B}'_\perp$ for the components of the remainders in the meridional planes. Let $U$ be the supremum of $|\bv{u}'_\perp|$ over space and time, and let $B'_{\mathrm{rms}}$ be the root mean square of $\bv{B}'_\perp$ over the ball and over time. Let $B_{\mathrm{d}}$ be the root mean square over time of the axial dipole field at the equator of the sphere $r=R$. It is determined by the field outside. If the solution is steady, or if its axisymmetric magnetic flux stays bounded, and if $0<U<\infty$, then
+\begin{equation}
+\label{eq:intro_asymmetry}
+B'_{\mathrm{rms}}\;\ge\;\sqrt{\tfrac43\,c_\Lambda}\;\frac{B_{\mathrm{d}}}{\Rm'},\qquad \Rm'=\frac{UR}{\eta},\qquad \sqrt{\tfrac43\,c_\Lambda}=2.949\ldots,
+\end{equation}
+and if $U=0$, then $B_{\mathrm{d}}=0$. Here $c_\Lambda=6.5239\ldots$ is the lowest eigenvalue of a weighted Poincar\'e problem in the unit ball. The inequality holds for every axisymmetric circulation, for every differential rotation, and for all values of the other external multipoles. Theorem~\ref{thm:cowling}(a) treats all axisymmetric Lipschitz conductors.
+
+The reason is an identity for the magnetic flux. Let $2\pi\psi$ be the flux through a horizontal disk that is centered on the axis. The axisymmetric flow only carries $\psi$ along. Therefore it drops out when we multiply the equation for $\psi$ by $\psi$ and integrate over the conductor. What remains is the diffusion of $\psi$ on one side and the mean effect of $\bv{u}'$ and $\bv{B}'$ on the other:
+\[
+\eta\,\Big\langle\int_{\R^3}|\nabla\psi|^2\,\dd V\Big\rangle=\Big\langle\int_{B_R}s\,\psi\,(\bv{u}'_\perp\times\bv{B}'_\perp)_\phi\,\dd V\Big\rangle ,
+\]
+where $s$ is the distance from the axis, $\phi$ the azimuth, and $\langle\cdot\rangle$ the average over a long time. The Cauchy--Schwarz inequality and the Poincar\'e problem bound the right-hand side, which gives $\eta^2c_\Lambda R^{-4}\langle\int|\nabla\psi|^2\rangle\le U^2\langle\int_{B_R}|\bv{B}'_\perp|^2\rangle$. The external dipole bounds the diffusion from below, $\langle\int|\nabla\psi|^2\rangle\ge\frac{16\pi}{9}B_{\mathrm{d}}^2R^5$. Division by the volume $\frac{4\pi}{3}R^3$ gives \eqref{eq:intro_asymmetry}.
+
+Kaiser~\cite{Kaiser2018} proved related conditions for nearly axisymmetric fields. We compare them with \eqref{eq:intro_asymmetry} at the end of Section~\ref{sec:earlier}.
+
+\paragraph{The price in power.} Theorem~\ref{thm:cowling}(b) replaces the velocity by the viscous dissipation $\Phi_\nu'$ of the non-axisymmetric flow. If this flow sticks to the boundary, or slips freely without net equatorial angular momentum, then the mean product of $\Phi_\nu'$ and the Ohmic dissipation $\Phi^{\mathrm{na}}$ of the non-axisymmetric field is at least a positive multiple of $\langle\int|\nabla\psi|^2\rangle$, which is explicit for a flow that sticks to the boundary of a ball. By Cowling's theorem, a steady dynamo with $\nabla\psi\not\equiv0$ dissipates more power than the least Ohmic dissipation of all currents with the same zonal external multipoles, which Gubbins~\cite{Gubbins1975} computed for the homogeneous ball. Under the same boundary conditions, Theorem~\ref{thm:cowling}(b) bounds this excess from below by a positive multiple of $(\int|\nabla\psi|^2)^{1/2}$. The excess that we prove is small in the liquid cores of planets: in units of the static minimum it scales like $\sqrt{\Pm}/\Lu$, where the magnetic Prandtl number $\Pm$ is about $10^{-6}$ and $\Lu$ is the Lundquist number (Remark~\ref{rem:cowling_scope}).
+
+\paragraph{The other theorems.} Theorem~\ref{thm:gubbins} extends the static problem of Parker~\cite{Parker1972} and Gubbins~\cite{Gubbins1975} to variable conductivity and to conductors that are not balls. With a published model of the conductivity, and under the assumption that the dissipation does not exceed the internal luminosity, it bounds the size of the region that carries the currents from below (Figure~\ref{fig:planets}a). The shape matters too. For the observed zonal field of Saturn, the least dissipation in a homogeneous core of equatorial radius $0.60\,a_S$ with the flattening of the planet is $9.9\%$ larger than in a ball of equal volume, mostly because the flattening couples multipoles of different degree (Figure~\ref{fig:planets}b). Theorem~\ref{thm:radial} concerns spherical shells whose diffusivity depends on the radius. It bounds the poloidal energy by the radial velocity and the total energy in the fluid, whatever the toroidal flow is, provided that a parameter is less than one that contains the product of the radial velocity and the gradient of the diffusivity. For uniform diffusivity, its second part bounds the axisymmetric toroidal energy by the axisymmetric poloidal energy times the square of the largest gradient of the angular velocity, if the axisymmetric toroidal field vanishes at the boundary and the non-axisymmetric parts do not induce it. Theorem~\ref{thm:riesz} gives lower bounds for the velocity in conductors of any shape. The velocity is weighted with the conductivity, so that fast winds in poorly conducting outer layers count little. Theorem~\ref{thm:skin} concerns a stable layer with purely zonal flow above the dynamo region. No shear in such a layer can strengthen the radial field of a drifting non-axisymmetric mode on its way out. If the layer rotates everywhere faster than the pattern drifts, or everywhere slower, then the product of the mode and its radial derivative at the bottom exceeds the square of the mode at the top by a factor that grows exponentially with the thickness of the layer in skin depths.
+
+Section~\ref{sec:setup} fixes the setting and the notation, and Section~\ref{sec:statements} states the theorems. Section~\ref{sec:planets} evaluates Theorem~\ref{thm:gubbins} for the Earth, Jupiter, Saturn, Mercury, and Ganymede, and Theorems~\ref{thm:cowling} and~\ref{thm:skin} for a model of Saturn. Section~\ref{sec:numerics} compares the theorems with simulations, and Section~\ref{sec:discussion} lists open questions. The proofs are in Appendix~\ref{app:proofs}, and Appendix~\ref{app:summary} lists the hypotheses of all theorems in one table. The proof of Theorem~\ref{thm:cowling} is computer-assisted in one place: Step~4 encloses the constant $c_\Lambda$ between two rational numbers, in exact arithmetic. The simulations are not used in any proof.
+
+\subsection{Earlier work}
+\label{sec:earlier}
+
+We describe the earlier work in the order of the five theorems. Where we write that something has not been established, we mean to the best of our knowledge.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Qualitative and kinematic Cowling anti-dynamo prohibition:} Cowling~\cite{Cowling1933} proved that a steady axisymmetric magnetic field cannot be maintained by dynamo action, later extended to time-dependent, compressible, and radially varying-diffusivity axisymmetric fields~\cite{BackusChandrasekhar1956,HidePalmer1982,IversJames1984,KaiserTilgner2014} (bypassed in non-classical settings such as modified Ohm's laws~\cite{SatoHori2025} or anisotropic magnetic permeability), and to kinematic approximately-axisymmetric decay criteria controlled by $L^\infty$ flow perturbations and magnetic energy ratios~\cite{Kaiser2018}. In Braginsky's~\cite{Braginsky1964} nearly axisymmetric high-$\Rm$ dynamo limit, the classical asymptotic field hierarchy is $B_T^{\mathrm{ax}}:B':B_P^{\mathrm{ax}}\sim 1:\Rm^{-1/2}:\Rm^{-1}$ (so $B'$ becomes small relative to the axisymmetric toroidal field $B_T^{\mathrm{ax}}$, whereas $B'/B_P^{\mathrm{ax}}\sim\Rm^{1/2}$ grows). Theorem~\ref{thm:cowling} gives explicit geometric constants linked directly to exterior Gauss multipoles (via the $s^2$-weighted Poincar\'e constant $c_\Lambda$ and the dipole floor $\frac{16\pi}{9}$) together with a velocity-free viscous--Ohmic floor bounding non-axisymmetric energy strictly away from zero relative to the weighted axisymmetric poloidal flux norm $\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle = \langle\int_{\R^3}s^2|\overline{\bv{B}}_P|^2\,\dd V\rangle$ at any positive uniform bound on non-axisymmetric viscous dissipation.
+\item \emph{Uniform-conductivity spherical dissipation floor:} Parker~\cite{Parker1972} solved the minimum Ohmic dissipation problem for an external axial dipole and Gubbins~\cite{Gubbins1975} generalized it to arbitrary external Gauss coefficients $\{g_\ell^m,h_\ell^m\}$ in a uniform-conductivity sphere (reviewed and extended numerically under nutation and Taylor-state constraints for Earth by~\cite{JacksonLivermore2009,JacksonLivermoreIerley2011}, while triaxial-ellipsoid kinematic studies have focused separately on optimizing the critical magnetic Reynolds number~\cite{VidalCebron2021}). Real giant planets exhibit radial conductivity variations spanning more than six orders of magnitude across the molecular-to-metallic hydrogen transition~\cite{French2012,LiuGoldreichStevenson2008,CaoStevenson2017,Wicht2019} together with large rotational flattening ($f=0.06487$ for Jupiter, $f=0.09796$ for Saturn). Closed-form exact minimum dissipation theorems for arbitrary radial $\sigma(r)$ in concentric spherical balls and shells, laterally heterogeneous $\sigma(\bv{r})$ on general Lipschitz cores, and uniform-$\sigma$ oblate or triaxial ellipsoidal cores have remained absent.
+\item \emph{Uniform-$\eta$ radial-velocity and toroidal-flow thresholds:} Busse~\cite{Busse1975} proved a spherical radial-velocity dynamo condition at constant diffusivity $\eta$ (extended to broader convective and MHD necessary conditions by Proctor~\cite{Proctor1979}), Kaiser and Busse~\cite{KaiserBusse2017} analyzed the robustness of the toroidal-velocity anti-dynamo theorem under nearly toroidal flows and radial diffusivity variations, and R\"udiger and Schultz~\cite{RudigerSchultz2022} verified that the pure toroidal-flow ($u_r\equiv 0$) anti-dynamo theorem persists under radial $\eta(r)>0$, whereas variable radial $\eta(r)$ introduces an indefinite $\Delta\eta$ obstruction under naive unweighted testing for quantitative radial-velocity partition bounds.
+\item \emph{Uniform-$\eta$ kinematic Reynolds-number floors:} Backus~\cite{Backus1958} ($\Rm_S \ge \pi^2$) and Childress~\cite{Childress1969} ($\Rm_u \ge \pi$) established $L^\infty$ strain and velocity thresholds (sharpened to $12.29$ and $3.50$ by Proctor~\cite{Proctor1977}, with radial-weight refinements by Kaiser and Tilgner~\cite{KaiserTilgner2025}), Proctor~\cite{Proctor2015} proved that no positive $L^2$ kinetic-energy lower bound exists, Luo \emph{et al.}~\cite{Luo2020} (following numerical steady optima~\cite{Chen2018}) proved $L^p$ ($p\ge 3$) and $L^2$ enstrophy bounds for uniform-$\eta$ spheres (with plane-layer inertialess convective extensions by Arslan and Grayer~\cite{ArslanGrayer2026}), and Marcotte \emph{et al.}~\cite{Marcotte2021} established $\sigma\leftrightarrow\mu$ spectral duality under velocity reversal for inhomogeneous conductors. Exact spatially inhomogeneous $\sigma(\bv{r})$-weighted $L^p$ and viscous-dissipation thresholds that suppress fast low-conductivity outer winds and allow unbounded $\sigma\in L^3$ kinematically have not been established.
+\item \emph{Stratified-layer skin shielding:} Saturn's Cassini Grand Finale measurements revealed a dipole tilt below $0.0095^\circ$~\cite{Dougherty2018Saturn} and subsequently below $0.007^\circ$~\cite{Cao2020Saturn}, interpreted via Stevenson's~\cite{Stevenson1982} heuristic one-dimensional constant-$\eta$ planar skin-depth argument for a stably stratified helium-rain layer. Even modern Cassini inversions~\cite{Cao2020Saturn} still invoke this 1D planar approximation rather than an exact three-dimensional spherical-shell theorem valid for two-dimensional zonal shear $\Omega_{\mathrm{rot}}(r,\theta)$ and radial diffusivity $\eta(r)$.
+\end{enumerate}
+
+During the preparation and submission of this manuscript, we learned that Kaiser~\cite{Kaiser2018} had also proved quantitative conditions under which nearly axisymmetric magnetic fields decay. Our proof was found independently, and it gives the bound in terms of the dipole measured outside, together with a lower bound for the dissipated power in which no velocity appears. Specifically, Kaiser shows that a field decays if its non-axisymmetric part has little energy compared with the axisymmetric part, and if the non-axisymmetric parts of the flow and of the diffusivity have small maxima. One version of that theorem concerns, like Theorem~\ref{thm:cowling}(a), the scalar that describes the axisymmetric meridional field. Kaiser's conditions go further than ours in that they allow non-uniform diffusivity, compressible flow, and in one version small deviations of the domain from axial symmetry. Theorem~\ref{thm:cowling}(a) assumes uniform diffusivity and incompressible flow. It bounds the product of the two asymmetries from below by the external dipole, with an explicit constant for the ball. Theorem~\ref{thm:cowling}(b) replaces the velocity by the viscous dissipation, and Theorems~\ref{thm:gubbins} to~\ref{thm:skin} treat other questions.
+
+\section{Setting and notation}
+\label{sec:setup}
+
+Let $\Omega \subset \R^3$ be a bounded, open, connected Lipschitz domain (the electrically conducting core, e.g.\ a ball $B_R=\{|\bv{r}|<R\}$, spherical shell $S_{r_i,r_o}=\{r_i<r<r_o\}$ of aspect ratio $\chi:=r_i/r_o\in[0,1)$ with the full-ball convention $S_{0,r_o}:=B_{r_o}$, or triaxial/oblate ellipsoid $E_{a_1,a_2,a_3}$), surrounded by an electrically insulating exterior $\Omega^c:=\R^3\setminus\overline{\Omega}$. We use SI units with vacuum permeability $\mu_0>0$, measurable conductivity $\sigma(\bv{r})\ge 0$, and magnetic diffusivity $\eta(\bv{r}):=(\mu_0\sigma(\bv{r}))^{-1}$ on $\{\sigma>0\}$. 
+
+To ensure a genuine self-excited dynamo without impressed external electromotive forces (excluding, for instance, a curl-free steady current $\bv{J}=\hat{\bm{\phi}}/s$ supported in a solid torus with nonzero circulation $\oint\sigma^{-1}\bv{J}\cdot\dd\bm{\ell}\neq 0$), the magnetic field $\bv{B}(\bv{r},t)$, electric field $\bv{E}(\bv{r},t)\in H_{\mathrm{loc}}(\mathrm{curl};\R^3)$, and velocity field $\bv{u}(\bv{r},t)$ satisfy global Faraday compatibility and Ohm's law:
+\begin{align}
+\partial_t \bv{B} &= -\nabla\times\bv{E} \quad \text{in }\R^3, \qquad \bv{E} = \frac{1}{\mu_0\sigma}\nabla\times\bv{B} - \bv{u}\times\bv{B} \quad \text{on }\{\sigma>0\}\subseteq\Omega, \label{eq:ind}\\
+\nabla\cdot\bv{B} &= 0 \quad \text{in }\R^3, \qquad \nabla\times\bv{B} = \bv{0} \quad \text{in }\Omega^c\cup\{\sigma=0\}, \qquad |\bv{B}(\bv{r},t)| = O(|\bv{r}|^{-3}) \text{ as } |\bv{r}|\to\infty, \label{eq:ext}
+\end{align}
+with $\bv{u}\equiv\bv{0}$ on any solid conducting subdomain $\Omega\setminus\Omega_{\mathrm{fl}}$, continuous magnetic field across $\partial\Omega$ (zero surface current sheets, so $\bv{B}(\cdot,t)\in\dot{H}^1(\R^3;\R^3)$, $\nabla\times\bv{B}\in L^2(\Omega;\R^3)$, and current density $\bv{J}:=\mu_0^{-1}\nabla\times\bv{B}\in H_0(\mathrm{div}\,0;\Omega):=\{\bv{J}\in L^2(\Omega;\R^3):\nabla\cdot\bv{J}=0\text{ in }\mathcal{D}'(\Omega),\ \bv{J}\cdot\bv{n}=0\text{ in }H^{-1/2}(\partial\Omega)\}$ with $\bv{J}=\bv{0}$ a.e.\ on $\{\sigma=0\}$). 
+
+On the open fluid subdomain $\Omega_{\mathrm{fl}}\subseteq\Omega$,
+\begin{equation}
+\nabla\cdot\bv{u} = 0 \quad \text{in }\Omega_{\mathrm{fl}}, \qquad \bv{u}\cdot\bv{n} = 0 \quad \text{on }\partial\Omega_{\mathrm{fl}}. \label{eq:incomp}
+\end{equation}
+Outside any circumscribing reference sphere of radius $a>0$, $\bv{B}=-\nabla\Psi$ with Schmidt quasi-normalized real Gauss expansion
+\begin{equation}
+\Psi(r,\theta,\phi) = a\sum_{\ell=1}^\infty \sum_{m=0}^\ell \left(\frac{a}{r}\right)^{\ell+1}\big(g_\ell^m\cos m\phi + h_\ell^m\sin m\phi\big) P_\ell^m(\cos\theta), \label{eq:gauss}
+\end{equation}
+normalized so $\int_{S^2}[P_\ell^m(\cos\theta)\cos m\phi]^2\,\dd\Omega = \int_{S^2}[P_\ell^m(\cos\theta)\sin m\phi]^2\,\dd\Omega = \frac{4\pi}{2\ell+1}$ ($m\ge 1$, and for $\cos 0\phi$ at $m=0$). The indices $P$ and $T$ mark the poloidal and the toroidal part of a solenoidal field, and a superscript $\mathrm{ax}$ marks quantities of the part that is axisymmetric. Total magnetic energy, global poloidal energy $E_P := \frac{1}{2\mu_0}\int_{\R^3}|\bv{B}_P|^2\,\dd V$, fluid-shell toroidal and total magnetic energies $E_T^{\mathrm{fl}} := \frac{1}{2\mu_0}\int_{\Omega_{\mathrm{fl}}}|\bv{B}_T|^2\,\dd V$ and $E_{\mathrm{tot}}^{\mathrm{fl}} := \frac{1}{2\mu_0}\int_{\Omega_{\mathrm{fl}}}|\bv{B}|^2\,\dd V$ (with axisymmetric analogues $E_P^{\mathrm{ax}}, E_T^{\mathrm{ax}}$), Ohmic dissipation, and viscous dissipation (uniform density $\rho>0$, kinematic viscosity $\nu>0$, rate-of-strain tensor $\bv{S}(\bv{u}):=\frac{1}{2}(\nabla\bv{u}+(\nabla\bv{u})^\top)$) are
+\begin{equation}
+E := \frac{1}{2\mu_0}\int_{\R^3}|\bv{B}|^2\,\dd V,\;\; \Phi_\Omega := \int_{\{\sigma>0\}}\frac{|\bv{J}|^2}{\sigma}\,\dd V = \frac{1}{\mu_0}\int_{\{\sigma>0\}} \eta|\nabla\times\bv{B}|^2\,\dd V,\;\; \Phi_\nu := 2\rho\nu\int_{\Omega_{\mathrm{fl}}}|\bv{S}(\bv{u})|^2\,\dd V, \label{eq:energies}
+\end{equation}
+with the convention $\Phi_\Omega=+\infty$ if $\bv{J}\neq\bv{0}$ on a positive-measure subset of $\{\sigma=0\}$. 
+
+The Lundquist number is $\Lu := B_0 R/(\eta\sqrt{\mu_0\rho})$ for characteristic field $B_0$ and radius $R$, and the magnetic Prandtl number is $\Pm := \nu/\eta$. 
+
+Long-time averages are written $\langle F\rangle := \lim_{T\to\infty}\frac{1}{T}\int_0^T F(t)\,\dd t \in [0,\infty]$ (taken along a common subsequence $T_k\to\infty$ when limits do not exist). Long-time bounds in Theorems~\ref{thm:cowling} and~\ref{thm:radial} are derived via pointwise-in-time Young's inequality under a.e.-in-time finite instantaneous spatial flow/shear norms (with zero-field branches handled directly before applying Young's inequality), so every unfactored time-averaged product holds in $[0,\infty]$ even when the temporal supremum is infinite, while factored supremum forms split out the zero-supremum branch and restrict to finite positive suprema (classifying infinite suprema as vacuous), free of $0/0$ and $0\cdot\infty$ indeterminacies. 
+
+Throughout, $S_3 := 3^{-1/2}(4/\pi^2)^{1/3}\approx 0.42726054$ denotes the sharp 3D Talenti--Aubin Sobolev constant~\cite{Talenti1976,Aubin1976}. Table~\ref{tab:scope} summarizes the exact hypotheses and scope of all five theorems.
+
+\section{The five theorems}
+\label{sec:statements}
+
+\subsection{The asymmetry of a maintained field}
+
+Part~(a) of the first theorem bounds the non-axisymmetric part of a maintained field from below, and part~(b) replaces the velocity by the viscous dissipation. We call a quantity \emph{zonal} if its azimuthal wavenumber is $m=0$. The space $\dot{H}^1(\R^3)$ consists of the functions in $L^6(\R^3)$ with square-integrable gradient, and $\dot{H}^1_{\mathrm{ax}}(\R^3)$ of its axisymmetric elements. The vector $\bv{g}_{\mathrm{ax}}$ contains the zonal coefficients $g_\ell^0$, and the matrix $\bv{Q}_{\mathrm{tot}}(a,R)$ is given in closed form in Step~5 of the proof. The number $\Phi_{\min}$ in part~(b) is the least Ohmic dissipation that is compatible with the given multipoles. It is the subject of Theorem~\ref{thm:gubbins}. The floor for a pure dipole in part~(a) is called \emph{kinematically sharp} because, for $\Omega=B_R$, it is the infimum over all axisymmetric fluxes with this external field. Gubbins's dipole value is the value of $\|\nabla\psi\|_{L^2(\R^3)}^2$ for the field that has the least Ohmic dissipation in a homogeneous ball. In part~(b), $\Phi_\nu^{\mathrm{ax}}$ is the viscous dissipation of $\overline{\bv{u}}$, and $K_{\mathrm{KS}}(\Omega_d)$ is a constant for which the stated inequality holds for all such free-slip fields. It is finite, and we do not compute it. The proof is in Appendix~\ref{sec:proof1}.
+
+\begin{theorem}[Quantitative Cowling Anti-Dynamo Law and Velocity-Free Viscous--Ohmic Floor]
+\label{thm:cowling}
+Let $\Omega\subset\R^3$ be a bounded, open, connected, axisymmetric Lipschitz domain with insulating exterior $\Omega^c$, and for any bounded subdomain $D\subseteq\Omega$ set $s_{\max}(D):=\sup_{\bv{r}\in D}\sqrt{x^2+y^2}>0$ (writing $s_{\max}:=s_{\max}(\Omega)$). Let $(\bv{u},\bv{B})$ be a sufficiently regular solution of~\eqref{eq:ind}--\eqref{eq:incomp} with \emph{uniform} diffusivity $\eta>0$ in $\Omega$, and suppose the non-axisymmetric velocity $\bv{u}'$ is supported in a connected, axisymmetric Lipschitz subdomain $\Omega_d\subseteq\Omega$. 
+
+Decompose $\bv{B}=\overline{\bv{B}}+\bv{B}'$ and $\bv{u}=\overline{\bv{u}}+\bv{u}'$ into azimuthal averages and zero-mean non-axisymmetric parts, and define the axisymmetric poloidal flux function $\psi(s,z,t):=\int_0^s \rho\,\overline{B}_z(\rho,z,t)\,\dd\rho$ (so $\overline{\bv{B}}_P = s^{-1}\nabla\psi\times\hat{\bm{\phi}}$ and $|\nabla\psi|=s|\overline{\bv{B}}_P|$), meridional projections $\bv{u}'_\perp=(u'_s,u'_z)$ and $\bv{B}'_\perp=(B'_s,B'_z)$, non-axisymmetric magnetic energies $E^{\mathrm{na}}:=\frac{1}{2\mu_0}\int_{\R^3}|\bv{B}'|^2\,\dd V \ge E^{\mathrm{na}}_{\perp,\Omega_d}:=\frac{1}{2\mu_0}\int_{\Omega_d}|\bv{B}'_\perp|^2\,\dd V$, non-axisymmetric Ohmic dissipation $\Phi^{\mathrm{na}}:=\frac{\eta}{\mu_0}\int_\Omega|\nabla\times\bv{B}'|^2\,\dd V$, and non-axisymmetric viscous dissipation $\Phi_\nu':=2\rho\nu\int_{\Omega_d}|\bv{S}(\bv{u}')|^2\,\dd V$. 
+
+Assume steady state or $\sup_{t\ge 0}\|\psi(\cdot,t)\|_{L^2(\Omega)}<\infty$. Define the geometric $s^2$-weighted Poincar\'e eigenvalue
+\begin{equation}
+\Lambda_{\Omega_d} := \inf\left\{\frac{\int_{\R^3}|\nabla\phi|^2\,\dd V}{\int_{\Omega_d}s^2\phi^2\,\dd V} : \phi\in\dot{H}^1_{\mathrm{ax}}(\R^3),\ \int_{\Omega_d}s^2\phi^2\,\dd V > 0\right\} > 0,
+\label{eq:lambda_def}
+\end{equation}
+and the non-axisymmetric free-decay curl eigenvalue (over global zero-current-sheet fields $\bv{b}'\in\dot{H}^1(\R^3;\R^3)$)
+\[
+\lambda_1^{\mathrm{na}}(\Omega):=\inf\left\{\frac{\int_\Omega|\nabla\times\bv{b}'|^2\,\dd V}{\int_{\R^3}|\bv{b}'|^2\,\dd V} : \bv{b}'\in\dot{H}^1(\R^3;\R^3)\setminus\{\bv{0}\},\ \nabla\cdot\bv{b}'=0,\ \overline{\bv{b}'}=\bv{0},\ \nabla\times\bv{b}'|_{\Omega^c}=\bv{0}\right\} > 0.
+\]
+Then $\psi$ obeys the exact unweighted poloidal-flux identity (in which all axisymmetric meridional and zonal flows $\overline{\bv{u}}_P,\overline{u}_\phi$ cancel identically)
+\begin{equation}
+\frac{1}{2}\frac{\dd}{\dd t}\int_\Omega \psi^2\,\dd V + \eta\int_{\R^3}|\nabla\psi|^2\,\dd V = \int_{\Omega_d} s\psi\,(\bv{u}'_\perp\times\bv{B}'_\perp)_\phi\,\dd V, \label{eq:cowling_id}
+\end{equation}
+and the following two quantitative bounds hold:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Kinematic quantitative Cowling laws:} Assuming $\|\bv{u}'_\perp(\cdot,t)\|_{L^\infty(\Omega_d)}<\infty$ (for~\eqref{eq:cowling_linf}) or $\|\bv{u}'_\perp(\cdot,t)\|_{L^3(\Omega_d)}<\infty$ (for~\eqref{eq:cowling_l3}) for a.e.\ $t\ge 0$ (their temporal suprema need not be finite; at any $t$ with $\bv{B}'_\perp(\cdot,t)\equiv\bv{0}$ a.e.\ on $\Omega_d$, the source in~\eqref{eq:cowling_id} vanishes before Young's inequality), the unfactored inequalities
+\begin{align}
+\eta^2\Lambda_{\Omega_d}\,\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle &\le \big\langle\|\bv{u}'_\perp\|_{L^\infty(\Omega_d)}^2\|\bv{B}'_\perp\|_{L^2(\Omega_d)}^2\big\rangle, \label{eq:cowling_linf}\\
+\eta^2\,\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle &\le s_{\max}(\Omega_d)^2 S_3^2\,\big\langle\|\bv{u}'_\perp\|_{L^3(\Omega_d)}^2\|\bv{B}'_\perp\|_{L^2(\Omega_d)}^2\big\rangle \label{eq:cowling_l3}
+\end{align}
+hold in $[0,\infty]$ without $0\cdot\infty$ indeterminacies.
+For a ball $B_{r_d}$, $\Lambda_{B_{r_d}} = c_\Lambda / r_d^4$ with rigorous two-sided operator enclosure $6.523903979711076 < c_\Lambda < 6.523903979711078$ ($2.554193410787 < \sqrt{c_\Lambda} < 2.554193410788$, $2.644\times$ sharper in energy than the unweighted bound $(\pi/2)^2$), and $\lambda_1^{\mathrm{na}}(B_R)=\pi^2/R^2$. If $\Omega\subseteq B_R$ with external zonal multipoles $\{g_\ell^0\}_{\ell\ge 1}$ at radius $a$, then for \emph{arbitrary} (possibly unknown) $\{g_\ell^0\}_{\ell\ge 2}$,
+\begin{equation}
+\|\nabla\psi\|_{L^2(\R^3)}^2 \ge \frac{16\pi}{9}\frac{a^6(g_1^0)^2}{R}, \label{eq:dipole_univ}
+\end{equation}
+while for full known zonal spectra $\{g_\ell^0\}$, $\|\nabla\psi\|_{L^2(\R^3)}^2 \ge \bv{g}_{\mathrm{ax}}^\top\bv{Q}_{\mathrm{tot}}(a,R)\bv{g}_{\mathrm{ax}}$, specializing for a pure dipole ($g_\ell^0=0$, $\ell\ge 2$) to the kinematically sharp floor $\|\nabla\psi\|_{L^2(\R^3)}^2 \ge \frac{224\pi}{45}\frac{a^6(g_1^0)^2}{R}$ (strict whenever $g_1^0\neq 0$; $49/60 = 81.7\%$ of Gubbins's dipole value $\frac{128\pi}{21}\frac{a^6(g_1^0)^2}{R}$).
+\item \textbf{Velocity-free viscous--Ohmic product law:} Assume further that $\Omega_{\mathrm{fl}}$ is axisymmetric and $\Omega_d\subseteq\Omega_{\mathrm{fl}}$ (so $\bv{u}'\in H^1(\Omega_d)$ without interior tangential jumps across a fluid--solid interface and $\Phi_\nu=\Phi_\nu^{\mathrm{ax}}+\Phi_\nu'$ holds on $\Omega_{\mathrm{fl}}$). Let $C_{\mathrm{KS}}(\Omega_d)>0$ be an admissible Korn--Sobolev constant satisfying $\|\bv{u}'\|_{L^6(\Omega_d)}\le C_{\mathrm{KS}}(\Omega_d)\,\|\bv{S}(\bv{u}')\|_{L^2(\Omega_d)}$: under no-slip ($\bv{u}'|_{\partial\Omega_d}=\bv{0}$), $C_{\mathrm{KS}}=\sqrt{2}\,S_3$ is admissible; under free-slip ($\bv{u}'\cdot\bv{n}|_{\partial\Omega_d}=0$) with zero net equatorial angular momentum $\int_{\Omega_d}(\bv{r}\times\bv{u}')_\perp\,\dd V=\bv{0}$ (which removes the $m=\pm 1$ equatorial rigid-rotation kernel), $C_{\mathrm{KS}}=K_{\mathrm{KS}}(\Omega_d)<\infty$. Then, holding in $[0,\infty]$,
+\begin{align}
+\eta^2\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle &\le \frac{\mu_0 S_3^2 C_{\mathrm{KS}}(\Omega_d)^2\|s\|_{L^6(\Omega_d)}^2}{\rho\nu}\,\big\langle\Phi_\nu' E^{\mathrm{na}}_{\perp,\Omega_d}\big\rangle, \label{eq:cowling_prodE}\\
+\frac{2\rho\nu\eta^3\lambda_1^{\mathrm{na}}(\Omega)}{\mu_0 S_3^2 C_{\mathrm{KS}}(\Omega_d)^2\|s\|_{L^6(\Omega_d)}^2}\,\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle &\le \big\langle\Phi_\nu'\Phi^{\mathrm{na}}\big\rangle. \label{eq:cowling_prodPhi}
+\end{align}
+In particular, at fixed $(\rho,\nu,\eta,\Omega_d)$ and any uniform viscous bound $\sup_{t\ge 0}\Phi_\nu'(t)\le M<\infty$, if $M=0$ then $\Phi_\nu'\equiv 0$ forces $\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle=0$ directly from~\eqref{eq:cowling_prodE}, while for every $M>0$,
+\[
+M\,\big\langle E^{\mathrm{na}}_{\perp,\Omega_d}\big\rangle \ge \frac{\rho\nu\eta^2}{\mu_0 S_3^2 C_{\mathrm{KS}}(\Omega_d)^2\|s\|_{L^6(\Omega_d)}^2}\,\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle
+\]
+holds in $[0,\infty]$, bounding the ratio $\langle E^{\mathrm{na}}_{\perp,\Omega_d}\rangle / \langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle$ strictly away from zero whenever $0<\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle<\infty$ (and hence bounding $\langle E^{\mathrm{na}}_{\perp,\Omega_d}\rangle$ strictly away from zero for any nonvanishing maintained axial dipole $g_1^0$ via~\eqref{eq:dipole_univ}; note that $\|\nabla\psi\|_{L^2(\R^3)}^2=\int_{\R^3}s^2|\overline{\bv{B}}_P|^2\,\dd V$ does not uniformly lower-bound $E_P^{\mathrm{ax}}$, and $E_T^{\mathrm{ax}}$ is not bounded by Theorem~\ref{thm:cowling}). For a no-slip ball $\Omega_d=\Omega=B_R$ with $\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle>0$, $\|s\|_{L^6(B_R)}^2 = (64\pi/315)^{1/3}R^3$ and $C_{\mathrm{KS}}^2 = 2S_3^2$ yield
+\begin{equation}
+\langle\Phi_\nu'\Phi^{\mathrm{na}}\rangle \ge \frac{\pi^2\rho\nu\eta^3}{\mu_0 S_3^4 (64\pi/315)^{1/3}R^5}\,\big\langle\|\nabla\psi\|_{L^2(\R^3)}^2\big\rangle > 0. \label{eq:cowling_ball}
+\end{equation}
+For any steady viscous dynamo ($\nu>0$) and any finite zonal multipole set $\{g_\ell^0\}$, AM--GM forces total steady dissipation power $P_{\mathrm{tot}} := \Phi_\Omega + \Phi_\nu$ strictly above the static \emph{zonal} minimum on $\Omega$ whenever $\|\nabla\psi\|_{L^2(\R^3)}>0$:
+\begin{equation}
+P_{\mathrm{tot}} = \Phi_\Omega + \Phi_\nu \ge \Phi_{\min}\big[\{g_\ell^0\};(\mu_0\eta)^{-1},\Omega\big] + 2\sqrt{\mathcal{K}_1(\Omega,\Omega_d)}\,\|\nabla\psi\|_{L^2(\R^3)}, \label{eq:cowling_amgm}
+\end{equation}
+where $\mathcal{K}_1(\Omega,\Omega_d) := \frac{2\rho\nu\eta^3\lambda_1^{\mathrm{na}}(\Omega)}{\mu_0 S_3^2 C_{\mathrm{KS}}(\Omega_d)^2\|s\|_{L^6(\Omega_d)}^2}$ (matching buoyancy/forcing power whenever steady mechanical energy balances total dissipation).
+\end{enumerate}
+\end{theorem}
+
+\subsection{The least Ohmic dissipation}
+
+How much power must the currents in a conductor dissipate at least, if the external field has given multipoles? In the second theorem, $Y_\alpha$ is the real surface harmonic $P_\ell^m(\cos\theta)\cos m\phi$ for $\tau=c$ and $P_\ell^m(\cos\theta)\sin m\phi$ for $\tau=s$, and $g_\alpha$ is the corresponding coefficient $g_\ell^m$ or $h_\ell^m$ in \eqref{eq:gauss}. A current density $\bv{J}$ \emph{matches $\bv{g}$ on $S$} if the magnetic field that it generates has the external coefficients $g_\alpha$ for all $\alpha\in S$. The other coefficients are free. For symmetric matrices, $\bv{M}\succ\bv{0}$ means positive definite, and $\bv{M}\succeq\bv{N}$ means that $\bv{M}-\bv{N}$ is positive semidefinite. In part~(a), $\lambda_\alpha=\kappa_\alpha g_\alpha/\int_\Omega\sigma|\bv{w}_\alpha|^2\,\dd V$. In part~(c), $\int_E$ is the integral over the spheroid, $\Phi_{1,0}^{\min}$ and $\Phi_{1,1}^{\min}$ are the minima for a unit axial and a unit equatorial dipole coefficient, and the unprojected bound is $\bv{g}^\top\bv{M}^{-1}\bv{g}$ from \eqref{eq:gubbins_3d}. In part~(d), the conductivity is bounded by a given function up to the radius $r_{\max}$. The proof is in Appendix~\ref{sec:proof2}.
+
+\begin{theorem}[Generalized Gubbins Law for Radial, Uniformly Elliptic 3D $\sigma(\bv{r})$, and Ellipsoidal Cores]
+\label{thm:gubbins}
+Let $\Omega\subset\R^3$ be a bounded, open, connected Lipschitz domain with nonempty interior, insulating exterior $\Omega^c$, and measurable conductivity $\sigma:\Omega\to[0,\infty)$. Let $S$ be any nonempty finite index set of independent external Gauss multipoles $\alpha=(\ell,m,\tau)$ with $\ell\ge 1$, $0\le m\le\ell$, and $\tau=c$ when $m=0$ or $\tau\in\{c,s\}$ when $m\ge 1$ (excluding the identically vanishing $(m=0,\tau=s)$ mode), with prescribed coefficients $\bv{g}=(g_\alpha)_{\alpha\in S}$ at reference radius $a>0$, Schmidt quasi-normalized solid harmonics $H_\alpha(\bv{r})=r^\ell Y_\alpha(\theta,\phi)$, toroidal weight fields $\bv{w}_\alpha:=\nabla\times(\bv{r}H_\alpha)=-\bv{r}\times\nabla H_\alpha$, and $\kappa_\alpha:=4\pi(\ell+1)a^{\ell+2}/\mu_0$. Minimize $\Phi(\bv{J})=\int_{\{\sigma>0\}}|\bv{J}|^2/\sigma\,\dd V$ over all $\bv{J}\in H_0(\mathrm{div}\,0;\Omega)$ satisfying $\bv{J}=\bv{0}$ a.e.\ on $\{\sigma=0\}$ (equivalently $\Phi(\bv{J})=+\infty$ if $\bv{J}\neq\bv{0}$ on a positive-measure subset of $\{\sigma=0\}$) and matching $\bv{g}$ on $S$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Closed-form radial-$\sigma(r)$ quadrature:} If $\Omega=S_{r_i,r_o}$ ($0\le r_i<r_o$) and $\sigma=\sigma(r)\ge 0$ lies in $L^2(S_{r_i,r_o})$ with $0<\int_{r_i}^{r_o}\sigma(r)r^{2\ell+2}\,\dd r<\infty$ for all $\ell\in S$, the exact minimum in $H_0(\mathrm{div}\,0;S_{r_i,r_o})$ is attained uniquely by $\bv{J}_*=\sigma(r)\sum_{\alpha\in S}\lambda_\alpha\bv{w}_\alpha$ and equals
+\begin{equation}
+\Phi_{\min}[\bv{g};\sigma(r),S_{r_i,r_o}] = \frac{4\pi}{\mu_0^2}\sum_{\alpha=(\ell,m,\tau)\in S}\frac{(\ell+1)(2\ell+1)}{\ell}\,\frac{a^{2\ell+4}}{\int_{r_i}^{r_o}\sigma(r)r^{2\ell+2}\,\dd r}\,g_\alpha^2. \label{eq:gubbins_rad}
+\end{equation}
+\item \textbf{Exact uniformly elliptic 3D $\sigma(\bv{r})$ and arbitrary-core Leray--Helmholtz dual law:} If $0<\sigma_{\min}\le\sigma(\bv{r})\le\sigma_{\max}<\infty$ a.e.\ in $\Omega$, let $\varphi_\alpha\in H^1(\Omega)/\R$ solve $\int_\Omega\sigma(\bv{w}_\alpha-\nabla\varphi_\alpha)\cdot\nabla v\,\dd V=0$ ($\forall v\in H^1(\Omega)$), and define $M_{\alpha\beta}:=\kappa_\alpha^{-1}\kappa_\beta^{-1}\int_\Omega\sigma\bv{w}_\alpha\cdot\bv{w}_\beta\,\dd V$ and $(M_{\mathrm{proj}})_{\alpha\beta}:=\kappa_\alpha^{-1}\kappa_\beta^{-1}\int_\Omega\sigma(\bv{w}_\alpha-\nabla\varphi_\alpha)\cdot(\bv{w}_\beta-\nabla\varphi_\beta)\,\dd V$. Then $\bv{0}\prec\bv{M}_{\mathrm{proj}}\preceq\bv{M}$ are strictly positive definite, and
+\begin{equation}
+\Phi_{\min}[\bv{g};\sigma,\Omega] = \bv{g}^\top \bv{M}_{\mathrm{proj}}[\sigma,\Omega]^{-1}\bv{g} = \sup_{\substack{\bm{\lambda}\neq\bv{0}\\ \varphi\in H^1(\Omega)}}\frac{\left(\sum_{\alpha\in S}\lambda_\alpha\kappa_\alpha g_\alpha\right)^2}{\int_\Omega\sigma\left|\sum_{\alpha\in S}\lambda_\alpha\bv{w}_\alpha-\nabla\varphi\right|^2\dd V} \ge \bv{g}^\top\bv{M}[\sigma,\Omega]^{-1}\bv{g}. \label{eq:gubbins_3d}
+\end{equation}
+\item \textbf{Exact zonal attainment on oblate cores and closed-form triaxial ellipsoid dipole-only law:} For any axisymmetric $\Omega$ and uniformly elliptic axisymmetric $\sigma(r,\theta)$, $\varphi_{\ell,0}\equiv 0$ so $\bv{M}_{\mathrm{proj}}=\bv{M}$ identically on all zonal modes ($m=0$); on a uniform-$\sigma$ oblate spheroid $(x^2+y^2)/a_e^2+z^2/c_p^2\le 1$ ($a_e>c_p>0$), oblateness couples every same-parity zonal pair ($1\le\ell<\ell'$, $\ell'-\ell\in 2\Z_{>0}$) with strict alternating sign $(-1)^{(\ell'-\ell)/2}\int_E\bv{w}_{\ell,0}\cdot\bv{w}_{\ell',0}\,\dd V>0$, including $\int_E\bv{w}_{1,0}\cdot\bv{w}_{3,0}\,\dd V = -\frac{16\pi}{35}a_e^4 c_p(a_e^2-c_p^2)$ and $\int_E\bv{w}_{1,0}\cdot\bv{w}_{5,0}\,\dd V = \frac{8\pi}{21}a_e^4 c_p(a_e^2-c_p^2)^2$. For the dipole-only constraint $S=\{(1,0,c),(1,1,c),(1,1,s)\}$ (higher multipoles unconstrained) on any uniform-$\sigma$ triaxial ellipsoid $E_{a_1,a_2,a_3}=\{x_1^2/a_1^2+x_2^2/a_2^2+x_3^2/a_3^2\le 1\}$, the exact Neumann potentials are $\varphi_{1,0}=\frac{a_1^2-a_2^2}{a_1^2+a_2^2}x_1 x_2$ (and cyclic permutations), giving
+\begin{equation}
+\Phi_{\min}^{\mathrm{dip}}(g_1^0,g_1^1,h_1^1) = \frac{60\pi a^6}{\mu_0^2\sigma\, a_1 a_2 a_3}\left[\frac{a_1^2+a_2^2}{a_1^2 a_2^2}(g_1^0)^2 + \frac{a_2^2+a_3^2}{a_2^2 a_3^2}(g_1^1)^2 + \frac{a_3^2+a_1^2}{a_3^2 a_1^2}(h_1^1)^2\right]. \label{eq:triaxial_dip}
+\end{equation}
+In particular, on an oblate spheroid ($a_1=a_2=a_e, a_3=c_p$), the equatorial-to-axial dipole dissipation ratio is $\Phi_{1,1}^{\min}/\Phi_{1,0}^{\min} = (a_e^2+c_p^2)/(2c_p^2)$, strictly exceeding the unprojected bound by a factor of $(a_e^2+c_p^2)^2/(4a_e^2 c_p^2)$.
+\item \textbf{Conditional current-support radius floor:} For any steady dynamo (or instantaneous state) with $\bv{g}\neq\bv{0}$, Ohmic dissipation $\Phi_\Omega\le L_{\mathrm{int}}$ ($0<L_{\mathrm{int}}<\infty$), and current supported in a ball $B_{r_d}$ of radius $r_d\in(0,r_{\max}]$ on which radial conductivity is bounded above by $\sigma\in L^2(B_{r_{\max}})$ (with $\Phi_{\min}[\bv{g};\sigma,B_r]:=+\infty$ whenever any required moment $\int_0^r\sigma(\rho)\rho^{2\ell+2}\,\dd\rho$ vanishes), whenever the feasible set is nonempty the enclosing current-support radius satisfies
+\[
+r_d \ge r_d^{\min} := \inf\big\{r\in(0,r_{\max}] : \Phi_{\min}[\bv{g};\sigma,B_r]\le L_{\mathrm{int}}\big\},
+\]
+which is the unique root of $\Phi_{\min}[\bv{g};\sigma,B_{r_d}]=L_{\mathrm{int}}$ whenever $\sigma>0$ a.e.\ near $r_d^{\min}$. The same monotonicity and infimum characterization extend directly to nested homologous oblate spheroids $E_{r_d,r_d,(1-f)r_d}$ with fixed flattening $f$ and uniform conductivity envelope $\sigma_0$ via parts~(b)--(c).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Radial motion and differential rotation}
+
+In the third theorem, $S_r$ is the sphere of radius $r$, $\bv{u}_T$ is the toroidal part of the flow, and $u_r$ and $B_r$ are radial components. The infimum that defines $\mu_1(\chi)$ below is taken over $w\in\dot{H}^1(\R^3)$ with mean zero on every sphere $S_r$. Part~(a) allows a diffusivity that depends on the radius. Part~(b) needs uniform diffusivity. The proof is in Appendix~\ref{sec:proof3}.
+
+\begin{theorem}[Variable-$\eta(r)$ Spherical-Shell Radial Induction and Poloidal--Toroidal Partition]
+\label{thm:radial}
+Let $\Omega_{\mathrm{fl}}=S_{r_i,r_o}$ ($\chi=r_i/r_o\in[0,1)$) lie inside a radially stratified conducting region $\Omega_{\mathrm{cond}}$ (either $\Omega_{\mathrm{fl}}$ with insulating inner core, $\chi_{\mathrm{cond}}:=\chi$, or $B_{r_o}$ with solid conducting inner core where $\bv{u}\equiv\bv{0}$, $\chi_{\mathrm{cond}}:=0$), surrounded by an insulating exterior $r>r_o$, with radial diffusivity $\eta\in W^{1,\infty}(\Omega_{\mathrm{cond}})$ satisfying $0<\eta_{\min}\le\eta(r)\le\eta_{\max}<\infty$. Let $(\bv{u},\bv{B})$ be a sufficiently regular solution of~\eqref{eq:ind}--\eqref{eq:incomp} with $u_r=0$ on $\partial\Omega_{\mathrm{fl}}$, $u_r(\cdot,t)\in L^\infty(\Omega_{\mathrm{fl}})$ for a.e.\ $t\ge 0$, and $w:=rB_r\in H^1_{\mathrm{loc}}([0,\infty);L^2(\Omega_{\mathrm{cond}}))$, and let $\mu_1(\chi):=\inf_{\oint_{S_r}w\,\dd\Omega=0}\frac{r_o^2\int_{\R^3}|\nabla w|^2\,\dd V}{\int_{\Omega_{\mathrm{fl}}}w^2\,\dd V}$ (with $\mu_1(0)=\pi^2$ and exact thin-shell Robin asymptotics $\mu_1(\chi)\sim\frac{3}{1-\chi}$ as $\chi\to 1^-$). Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Exact $\eta(r)^{-1}$-weighted radial flux identity (independent of toroidal flow):}
+\begin{equation}
+\frac{1}{2}\frac{\dd}{\dd t}\int_{\Omega_{\mathrm{cond}}}\frac{w^2}{\eta(r)}\,\dd V + \int_{\R^3}|\nabla w|^2\,\dd V = -\int_{\Omega_{\mathrm{fl}}}\frac{r u_r}{\eta(r)}\,\bv{B}\cdot\nabla w\,\dd V + \frac{1}{2}\int_{\Omega_{\mathrm{fl}}}w^2 u_r\frac{\eta'(r)}{\eta(r)^2}\,\dd V. \label{eq:radial_id}
+\end{equation}
+If $u_r\equiv 0$, $\int_{\Omega_{\mathrm{cond}}}\eta^{-1}w^2\,\dd V$ decays exponentially at rate at least $2\eta_{\min}\mu_1(\chi_{\mathrm{cond}})/r_o^2$ under any toroidal flow $\bv{u}_T$ and any $\eta\in W^{1,\infty}(\Omega_{\mathrm{cond}})$. For any steady or bounded-energy dynamo ($\sup_t\|w\|_{L^2(\Omega_{\mathrm{cond}})}<\infty$), define $\Rm_{r,\eta}:=\sup_{t\ge 0}\|ru_r/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}\in[0,\infty]$ and the diffusivity-gradient parameter $\Theta_\eta:=\frac{r_o^2}{2\mu_1(\chi)}\sup_{t\ge 0}\|u_r\eta'/\eta^2\|_{L^\infty(\Omega_{\mathrm{fl}})}$. Whenever $\Theta_\eta<1$ (the partition bound is vacuous for $\Theta_\eta\ge 1$) and $\|ru_r(\cdot,t)/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}<\infty$ for a.e.\ $t\ge 0$ (even if $\Rm_{r,\eta}=\infty$; on any $t$ where $\bv{B}(\cdot,t)\equiv\bv{0}$ a.e.\ on $\Omega_{\mathrm{fl}}$, the advection integral in~\eqref{eq:radial_id} vanishes directly before Young's inequality), the unfactored time-averaged inequality
+\begin{equation}
+2(1-\Theta_\eta)^2\,\langle E_P\rangle \le \left\langle\left\|\frac{r u_r}{\eta}\right\|_{L^\infty(\Omega_{\mathrm{fl}})}^2 E_{\mathrm{tot}}^{\mathrm{fl}}\right\rangle \label{eq:radial_part}
+\end{equation}
+holds in $[0,\infty]$ with no $0\cdot\infty$ indeterminacy. In particular, if $\Rm_{r,\eta}=0$ then $u_r\equiv 0$ forces $\langle E_P\rangle=0$ directly from~\eqref{eq:radial_id}, while for every finite positive supremum $0<\Rm_{r,\eta}<\infty$ with $\Theta_\eta<1$ ($\Rm_{r,\eta}=\infty$ is vacuous in the factored form), $2(1-\Theta_\eta)^2\,\langle E_P\rangle \le \Rm_{r,\eta}^2\,\langle E_{\mathrm{tot}}^{\mathrm{fl}}\rangle$ holds in $[0,\infty]$, yielding $\langle E_T^{\mathrm{fl}}\rangle/\langle E_P\rangle \ge 2(1-\Theta_\eta)^2/\Rm_{r,\eta}^2 - 1$ whenever $0<\Rm_{r,\eta}<\sqrt{2}(1-\Theta_\eta)$ and $0<\langle E_P\rangle<\infty$.
+\item \textbf{Meridional-flow-free axisymmetric $\Omega$-effect ceiling:} For uniform $\eta>0$ on a bounded, open, connected axisymmetric Lipschitz core $\Omega_{\mathrm{fl}}=\Omega$ solving~\eqref{eq:ind}--\eqref{eq:incomp} with insulating exterior and vanishing azimuthal boundary trace $\overline{B}_\phi|_{\partial\Omega}=0$, set $\Omega_{\mathrm{rot}}:=\overline{u}_\phi/s$ and $g:=\overline{B}_\phi/s$, and assume $g\in H^1_{\mathrm{loc}}([0,\infty);L^2(\Omega))$ together with, for a.e.\ $t\ge 0$: (i)~$g(\cdot,t)\in H^2(\Omega)\cap C^1(\overline{\Omega})\cap H^1_0(\Omega)$ and $\overline{\bv{u}}_P(\cdot,t)\in L^2(\Omega)$, (ii)~$\Omega_{\mathrm{rot}}(\cdot,t)\in W^{1,2}(\Omega)$, and (iii)~$\overline{\bv{u}'\times\bv{B}'}(\cdot,t)\in L^1_{\mathrm{loc}}(\Omega)$ with distributional curl obeying $s^{-1}[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi(\cdot,t)\in L^1(\Omega)$. Then for a.e.\ $t\ge 0$ both source integrals below exist in $L^1(\Omega)$ and satisfy
+\begin{align}
+\frac{1}{2}\frac{\dd}{\dd t}\int_\Omega g^2\,\dd V + \eta\int_\Omega|\nabla g|^2\,\dd V &+ 2\pi\eta\int_{\Omega\cap\{s=0\}}g(0,z,t)^2\,\dd z \nonumber\\
+&= \int_\Omega g\,(\overline{\bv{B}}_P\cdot\nabla\Omega_{\mathrm{rot}})\,\dd V + \int_\Omega \frac{g}{s}[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi\,\dd V. \label{eq:toroidal_id}
+\end{align}
+If the solution is steady or satisfies $\sup_{t\ge 0}\|g(\cdot,t)\|_{L^2(\Omega)}<\infty$ with vanishing non-axisymmetric toroidal induction, $[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi\equiv 0$ a.e.\ (which still permits $(\overline{\bv{u}'\times\bv{B}'})_\phi\neq 0$ to sustain $\overline{\bv{B}}_P$), then: (i)~whenever $\overline{\bv{B}}_P(\cdot,t)\equiv\bv{0}$ a.e.\ on $\Omega$ for a.e.\ $t\ge 0$, the shear source in~\eqref{eq:toroidal_id} vanishes identically and $\langle E_T^{\mathrm{ax}}\rangle=0$ regardless of $\Omega_{\mathrm{rot}}$; (ii)~assuming $\Omega_{\mathrm{rot}}(\cdot,t)\in W^{1,\infty}(\Omega)$ for a.e.\ $t\ge 0$ (which implies $\Omega_{\mathrm{rot}}(\cdot,t)\in W^{1,2}(\Omega)$, even if its temporal supremum is infinite), with first Dirichlet eigenvalue $\lambda_D(\Omega)$ the unfactored time-averaged inequality
+\begin{equation}
+\langle E_T^{\mathrm{ax}}\rangle \le \frac{s_{\max}^2}{\eta^2\lambda_D(\Omega)^2}\,\Big\langle\|\nabla\Omega_{\mathrm{rot}}\|_{L^\infty(\Omega)}^2 E_P^{\mathrm{ax}}\Big\rangle \label{eq:toroidal_ceil}
+\end{equation}
+holds in $[0,\infty]$ with no $0\cdot\infty$ indeterminacy. In particular, letting $M_\Omega:=\sup_{t\ge 0}\|\nabla\Omega_{\mathrm{rot}}\|_{L^\infty(\Omega)}\in[0,\infty]$, if $M_\Omega=0$ then $\langle E_T^{\mathrm{ax}}\rangle=0$ directly from~\eqref{eq:toroidal_id}, while for every finite positive supremum $0<M_\Omega<\infty$ ($M_\Omega=\infty$ is vacuous in the factored form), $\langle E_T^{\mathrm{ax}}\rangle \le \frac{s_{\max}^2 M_\Omega^2}{\eta^2\lambda_D(\Omega)^2}\,\langle E_P^{\mathrm{ax}}\rangle$ holds in $[0,\infty]$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The size of the velocity}
+
+The fourth theorem needs no symmetry. The norm in $L^\infty_tL^s(\Omega)$ is the supremum over time of the $L^s$ norm in space, $\sigma_{\max}$ is the essential supremum of $\sigma$, and $\Rm_u:=R\sup|\bv{u}|/\eta$ in a homogeneous ball. The constant $K_{\mathrm{KS}}(\Omega)$ in part~(b) is the Korn--Sobolev constant of Theorem~\ref{thm:cowling}(b) for $\Omega$ in place of $\Omega_d$, now for flows with vanishing total angular momentum. The proof is in Appendix~\ref{sec:proof4}.
+
+\begin{theorem}[Vector Biot--Savart Riesz--Thorin Continuum of 3D $\sigma(\bv{r})$-Weighted Thresholds]
+\label{thm:riesz}
+Let $\Omega\subset\R^3$ be any bounded, open, connected Lipschitz domain with insulating exterior $\Omega^c$, and let $\sigma:\Omega\to[0,\infty)$ be measurable (possibly discontinuous, vanishing on subdomains, or unbounded in $L^3(\Omega)$). Let $(\bv{u},\bv{B})$ be a finite-energy dissipative solution of~\eqref{eq:ind}--\eqref{eq:ext} with $E(0)<\infty$, $\Phi_\Omega\in L^1_{\mathrm{loc}}([0,\infty))$, $\bv{J}=\bv{0}$ a.e.\ on $\{\sigma=0\}$, and global magnetic-energy balance $\frac{\dd E}{\dd t}+\Phi_\Omega = \int_{\{\sigma>0\}}(\bv{u}\times\bv{B})\cdot\bv{J}\,\dd V$ (incompressibility of $\bv{u}$ is not required for part~(a)).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Continuous $\sigma(\bv{r})$-weighted kinematic family:} For every exponent pair $(s,r)\in[3,\infty]^2$ satisfying $\frac{1}{s}+\frac{1}{r}=\frac{1}{3}$ with $\|\sigma^{1/2}\bv{u}\|_{L^\infty_t L^s(\Omega)}<\infty$ and $\|\sigma^{1/2}\|_{L^r(\Omega)}<\infty$, every $T>0$ obeys
+\begin{equation}
+\int_0^T \Phi_\Omega(t)\,\dd t \le E(0) + \mu_0 S_3\left(\sup_{t\in[0,T]}\|\sigma^{1/2}\bv{u}(\cdot,t)\|_{L^s(\Omega)}\right)\|\sigma^{1/2}\|_{L^r(\Omega)}\int_0^T\Phi_\Omega(t)\,\dd t. \label{eq:rt_mult}
+\end{equation}
+Hence any sustained or growing dynamo ($\int_0^\infty\Phi_\Omega(t)\,\dd t=\infty$) obeys the uniform, geometry-independent threshold
+\begin{equation}
+\mu_0\left(\sup_{t\ge 0}\|\sigma^{1/2}\bv{u}(\cdot,t)\|_{L^s(\Omega)}\right)\|\sigma^{1/2}\|_{L^r(\Omega)} \ge \frac{1}{S_3} = \sqrt{3}\left(\frac{\pi^2}{4}\right)^{1/3} \approx 2.34049228, \label{eq:rt_thresh}
+\end{equation}
+which inherits Talenti's sharp Sobolev constant and is $\sqrt{3}\pi/4 \approx 1.3603\times$ sharper than the scalar Lieb Hardy--Littlewood--Sobolev bound~\cite{Lieb1983} at $s=r=6$. Distinguished cases include outer-wind suppression ($s=3,r=\infty$: generalizing~\cite{Luo2020}; note that for uniform $\sigma$, every $s>3$ member follows from $s=3$ by H\"older's inequality, so the $s>3$ tightening is specifically an inhomogeneous-conductivity effect), unbounded $\sigma\in L^3$ ($s=r=6$), and the conductivity-volume Childress law ($s=\infty,r=3$: $\mu_0\sup_t\|\sigma^{1/2}\bv{u}\|_\infty(\int_\Omega\sigma^{3/2}\,\dd V)^{1/3}\ge S_3^{-1}$, which on a uniform ball $B_R$ gives $\Rm_u\ge (4\pi/3)^{-1/3}S_3^{-1}\approx 1.452$, weaker than Childress's spherical constant $\pi$, while extending to arbitrary bounded Lipschitz domains with spatially varying $\sigma\in L^{3/2}$).
+\item \textbf{Inhomogeneous viscous-dissipation and total-power floor ($\sigma\in L^\infty$):} If $\bv{u}$ satisfies~\eqref{eq:incomp} in $\Omega_{\mathrm{fl}}=\Omega$ with no-slip (admissible $C_{\mathrm{KS}}=\sqrt{2}S_3$) or zero-angular-momentum free-slip ($C_{\mathrm{KS}}=K_{\mathrm{KS}}(\Omega)$) and $\sigma\in L^\infty(\Omega)$ with $\sigma\not\equiv 0$ (already implied by $\int_0^\infty\Phi_\Omega\,\dd t=\infty$ and $\bv{J}=\bv{0}$ a.e.\ on $\{\sigma=0\}$), setting $s=r=6$ yields for any sustained dynamo
+\begin{equation}
+\sup_{t\ge 0}\Phi_\nu(t) \ge \frac{2\rho\nu}{\mu_0^2 S_3^2 C_{\mathrm{KS}}(\Omega)^2\sigma_{\max}\|\sigma\|_{L^3(\Omega)}} =: \Phi_{\nu,\min}[\sigma,\rho,\nu], \label{eq:visc_floor}
+\end{equation}
+which evaluates to $\Phi_{\nu,\min} \ge 18.61\,\rho\nu\eta^2/R$ on a uniform no-slip ball $B_R$ (weaker than the uniform-$\sigma$ no-slip enstrophy constant $\pi/S_3^3 \approx 40.28\,\rho\nu\eta^2/R$ of~\cite{Luo2020}, while extending to arbitrary bounded Lipschitz domains with spatially inhomogeneous $\sigma\in L^\infty(\Omega)$); for any steady dynamo matching external multipoles $\bv{g}$, $P_{\mathrm{tot}} = \Phi_\Omega + \Phi_\nu \ge \Phi_{\min}[\bv{g};\sigma,\Omega] + \Phi_{\nu,\min}[\sigma,\rho,\nu]$, where $\Phi_{\min}[\bv{g};\sigma,\Omega]$ is the general constrained Ohmic infimum of Theorem~\ref{thm:gubbins}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Shielding by a stable layer}
+
+Stable stratification suppresses radial motion, so we assume a purely zonal flow in the layer. The layer lies between the radii $r_d$ and $R_o$, and the dynamo region below it enters only through the field at $r=r_d$. A mode of the field with azimuthal wavenumber $m$ drifts rigidly with the pattern speed $\Omega_p$. The proof is in Appendix~\ref{sec:proof5}.
+
+\begin{theorem}[2D Stratified Shear-Layer No-Amplification and Exponential Skin-Attenuation Law]
+\label{thm:skin}
+Consider a stably stratified conducting spherical shell $S_{r_d,R_o}=\{r_d<r<R_o\}$ ($0<r_d<R_o$, $L:=R_o-r_d>0$) with insulating exterior $r>R_o$, purely zonal axisymmetric differential rotation $\bv{u}=r\sin\theta\,\Omega_{\mathrm{rot}}(r,\theta)\hat{\bm{\phi}}$ ($u_r\equiv 0$, $u_\theta\equiv 0$, $\Omega_{\mathrm{rot}}\in L^\infty(S_{r_d,R_o})$), and radial diffusivity $\eta\in L^\infty(r_d,R_o)$ ($\eta\ge\eta_{\min}>0$). For any single azimuthal wavenumber $m\in\Z\setminus\{0\}$ and real pattern frequency $\omega=m\Omega_p\in\R$, let $y_m(r,\theta,\phi):=r^2 B_r^{(m)}(r,\theta)\e^{\ii m\phi}\in H^2((r_d,R_o)\times S^2;\C)$ represent the rigidly drifting mode $rB_r = r^{-1}y_m(r,\theta,\phi)\e^{-\ii m\Omega_p t}$ solving the radial induction equation a.e.\ and matching continuously (with $\partial_r y_m$) to the decaying exterior harmonic field in $r>R_o$:
+\begin{equation}
+\partial_r^2 y_m + \frac{1}{r^2}\Delta_{S^2} y_m = \ii\,q(r,\theta)\,y_m, \qquad q(r,\theta) := \frac{m(\Omega_{\mathrm{rot}}(r,\theta)-\Omega_p)}{\eta(r)}, \label{eq:skin_pde}
+\end{equation}
+where $\Delta_{S^2}$ is the full Laplace--Beltrami operator on $S^2$ (whose action on the $m$-th Fourier subspace includes the centrifugal term $-m^2\sin^{-2}\theta$). Define $E(r):=\oint_{S^2}|y_m(r,\theta,\phi)|^2\,\dd\Omega$, $A(r):=\sqrt{E(r)}$, and $J(r):=\ImPart\oint_{S^2}\overline{y_m}\partial_r y_m\,\dd\Omega$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textbf{Universal 2D no-amplification:} For \emph{any} real $q\in L^\infty(S_{r_d,R_o})$ (including sign-changing or corotating shear), $J(R_o)=0$, $E'(R_o)\le -\frac{2|m|}{R_o}E(R_o)$, and wherever $A(r)>0$, $A''(r)\ge \frac{|m|(|m|+1)}{r^2}A(r) + \frac{J(r)^2}{A(r)^3}$. Consequently,
+\begin{equation}
+A(r_d) \ge \left(\frac{R_o}{r_d}\right)^{|m|} A(R_o), \qquad \|B_r^{(m)}(r_d)\|_{L^2(S^2)} \ge \left(\frac{R_o}{r_d}\right)^{|m|+2}\|B_r^{(m)}(R_o)\|_{L^2(S^2)}. \label{eq:no_amp}
+\end{equation}
+\item \textbf{Sum-of-squares exponential skin attenuation:} If $\epsilon\,q(r,\theta)\ge q_{\min}(r)\ge 0$ a.e.\ ($\epsilon\in\{\pm 1\}$, $q_{\min}\in L^\infty(r_d,R_o)\subset L^1(r_d,R_o)$), then letting $t=R_o-r\in[0,L]$, $\widetilde{E}(t)=E(R_o-t)$, and $J_{\mathrm{abs}}(t)=|J(R_o-t)|=-\epsilon J(R_o-t)$,
+\begin{equation}
+\widetilde{E}'(L) + 2J_{\mathrm{abs}}(L) \ge \frac{2|m|}{R_o}E(R_o)\exp\!\left(\int_{r_d}^{R_o}\sqrt{2q_{\min}(r)}\,\dd r\right), \label{eq:skin_gronwall}
+\end{equation}
+and hence in terms of the inner-boundary ($r=r_d$) field traces,
+\begin{equation}
+\|y_m(r_d)\|_{L^2(S^2)}\|\partial_r y_m(r_d)\|_{L^2(S^2)} \ge \frac{|m|}{\sqrt{2}\,R_o}\|y_m(R_o)\|_{L^2(S^2)}^2\exp\!\left(\int_{r_d}^{R_o}\sqrt{2q_{\min}(r)}\,\dd r\right), \label{eq:skin_trace}
+\end{equation}
+whose exponential rate $\sqrt{2|q|}$ is asymptotically sharp as $|q|\to\infty$ for real constant $q$ of either sign (note that strict exponential enhancement over unity requires $\int_{r_d}^{R_o}\sqrt{2q_{\min}(r)}\,\dd r > 0$; if $q_{\min}\equiv 0$ a.e., e.g.\ $q=\sin^2\theta$, the exponential factor equals $1$).
+\end{enumerate}
+\end{theorem}
+
+\section{Application to Earth, Jupiter, Saturn, Mercury, and Ganymede}
+\label{sec:planets}
+
+We evaluate Theorem~\ref{thm:gubbins} on published models of five magnetic fields in the solar system, and Theorems~\ref{thm:cowling} and~\ref{thm:skin} on a model of Saturn, carefully distinguishing observed magnetic Gauss coefficients from adopted conditional conductivity envelopes and internal luminosity budgets: Earth (IGRF-14 epoch 2025.0, $\ell\le 13$~\cite{Beggan2026IGRF14}; nominal core conductivity $\sigma_E=10^6\,\mathrm{S\,m}^{-1}$ and CMB heat flow $L_E=10^{13}\,\mathrm{W}$~\cite{Nimmo2015}), Jupiter (Juno JRM33, $\ell\le 13$ resolved and $\ell\le 18$ regularized~\cite{Connerney2022JRM33}; ab-initio 14-point radial $\sigma(r)$ along the Jupiter adiabat from French \emph{et al.}~\cite{French2012}, interpolated log-linearly in $\sigma(r)$ with constant inner extension below $r=0.0923\,R_{\mathrm{mean}}$ while preserving its volumetric mean-radius normalization $R_{\mathrm{mean}}=69{,}894\,\mathrm{km}$ distinct from JRM33's equatorial $a_J=71{,}492\,\mathrm{km}$; Cassini-derived internal luminosity $L_J=(4.595\pm 0.098)\times 10^{17}\,\mathrm{W}$~\cite{Li2018Jupiter}), Saturn (Cassini~11+ $\ell\le 14$~\cite{Cao2020Saturn} and Cassini~11 $\ell\le 11$~\cite{Dougherty2018Saturn}; baseline Voyager internal-flux scenario $2.01\,\mathrm{W\,m}^{-2}$ from Hanel \emph{et al.}~\cite{Hanel1983Saturn}, giving $L_S=8.565\times 10^{16}\,\mathrm{W}$ over $4\pi R_{\mathrm{mean}}^2$ with $R_{\mathrm{mean}}=58{,}232\,\mathrm{km}$ and $8.58\times 10^{16}\,\mathrm{W}$ over the oblate 1-bar surface, compared alongside the later Cassini global energy-budget estimate $2.84\pm 0.20\,\mathrm{W\,m}^{-2}$ of Wang \emph{et al.}~\cite{Wang2024Saturn}, extending Li \emph{et al.}~\cite{Li2010Saturn}, which yields $L_S\approx 1.210\times 10^{17}\,\mathrm{W}$ and shifts Saturn's oblate floor only from $0.312\,a_S$ to $0.309\,a_S$), Mercury (MESSENGER $\ell\le 4$~\cite{Anderson2012Mercury}, evaluated at standard mean radius $a_M=2{,}439.7\,\mathrm{km}$ vs.\ Anderson \emph{et al.}'s rounded $2{,}440\,\mathrm{km}$ reference radius---a $0.012\%$ radius convention difference that shifts $\Phi_{\min}$ by $\approx 0.084\%$ ($<0.09\%$: $80.24$ vs.\ $80.31\,\mathrm{W}$ for the full ball, $+0.0835\%$; $82.06$ vs.\ $82.13\,\mathrm{W}$ for the shell, $+0.0834\%$) if the same numerical coefficients are reassigned to $2{,}440\,\mathrm{km}$, whereas physically re-referencing the identical exterior field via $g_{\ell m}^{\mathrm{new}}=g_{\ell m}^{\mathrm{old}}(a_{\mathrm{old}}/a_{\mathrm{new}})^{\ell+2}$ leaves $\Phi_{\min}$ invariant; core radius~\cite{Hauck2013Mercury} with illustrative reference budget $L_M=10^{11}\,\mathrm{W}$ and $\sigma_M=10^6\,\mathrm{S\,m}^{-1}$), and Ganymede (Juno/Galileo dipole and quadrupole models~\cite{Weber2022Ganymede}; adopted core radius $r_o=700\,\mathrm{km}$ within the range discussed by Kivelson \emph{et al.}~\cite{Kivelson2002Ganymede} with illustrative reference budget $L_G=10^{10}\,\mathrm{W}$ and $\sigma_G=5\times 10^5\,\mathrm{S\,m}^{-1}$).
+
+\begin{table}[t]
+\centering
+\caption{Conditional Theorem~\ref{thm:gubbins} minimum Ohmic dissipation floors and core-radius lower bounds $r_d^{\min}/a$ across five solar-system dynamos. The Gauss coefficients are those of the cited published tables; $\sigma_{\mathrm{nom}}$ and $L_{\mathrm{int}}$ are the adopted conditional physical budgets.}
+\label{tab:planets}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Body & Model ($\ell_{\max}$) & $f$ & $r_o/a$ & $\sigma_{\mathrm{nom}}$ & $L_{\mathrm{int}}$ & $\Phi_{\mathrm{sph,eq}}^{\min}$ & $\Phi_{\mathrm{ref}}^{\min}\,{}^\dagger$ & $\Phi_{\mathrm{oblate}}^{\min}\,{}^\ddagger$ & $r_d^{\min}/a$ \\
+ & & & & ($\mathrm{S\,m}^{-1}$) & ($\mathrm{W}$) & ($\mathrm{W}$) & ($\mathrm{W}$) & ($\mathrm{W}$) & \\
+\midrule
+Earth & IGRF-14 (13) & 0.0034 & 0.546 & $1.0\times 10^6$ & $1.00\times 10^{13}$ & $1.30\times 10^8$ & $1.30\times 10^8$ & $1.32\times 10^8$ & 0.348 \\
+Jupiter & JRM33 (13) & 0.0649 & 0.810 & $7.2\times 10^5$ & $4.60\times 10^{17}$ & $8.81\times 10^{10}$ & $4.04\times 10^{10}$ & $1.45\times 10^{11}$ & 0.430 \\
+Jupiter & JRM33 (18) & 0.0649 & 0.810 & $7.2\times 10^5$ & $4.60\times 10^{17}$ & $1.38\times 10^{11}$ & $4.92\times 10^{10}$ & --- & 0.512 \\
+Saturn & Cassini~11+ (14) & 0.0980 & 0.600 & $1.5\times 10^5$ & $8.57\times 10^{16}$ & $9.55\times 10^8$ & $1.45\times 10^9$ & $1.59\times 10^9$ & 0.312 \\
+Mercury & Anderson (4) & 0.0000 & 0.828 & $1.0\times 10^6$ & $1.00\times 10^{11}$ & $8.02\times 10^1$ & $8.21\times 10^1$ & $8.21\times 10^1$ & 0.080 \\
+Ganymede & Weber quad (2) & 0.0000 & 0.266 & $5.0\times 10^5$ & $1.00\times 10^{10}$ & $5.84\times 10^5$ & --- & $5.84\times 10^5$ & 0.049 \\
+\bottomrule
+\end{tabular}
+\vspace{3pt}
+
+\raggedright\footnotesize{${}^\dagger$Reference refined spherical floor $\Phi_{\mathrm{ref}}^{\min}$: spherical shell $[r_i,r_o]$ for Earth ($r_i=1{,}221.5\,\mathrm{km}$, $1.300\times 10^8\,\mathrm{W}$, $+0.12\%$ over full ball $1.299\times 10^8\,\mathrm{W}$) and Mercury ($r_i=1{,}000\,\mathrm{km}$, $82.1\,\mathrm{W}$ vs.\ full ball $80.2\,\mathrm{W}$); full-interior log-linearly interpolated French \emph{et al.}~\cite{French2012} radial $\sigma(r)$ quadrature ($r\le 0.986\,R_{\mathrm{mean}}=0.964\,a_J$) for Jupiter (at $r_o=0.810\,a_J$, French-2012 yields $9.73\times 10^{10}\,\mathrm{W}$ for $\ell\le 13$ and $1.65\times 10^{11}\,\mathrm{W}$ for $\ell\le 18$); equal-volume sphere ($r_{\mathrm{vol}}=a_e(1-f)^{1/3}=0.580\,a_S$) for Saturn. For Ganymede's preferred dipole-only model~\cite{Weber2022Ganymede}, $\Phi_{\mathrm{sph}}^{\min}=4.91\times 10^5\,\mathrm{W}$ (Table~\ref{tab:planets} lists the quadrupole sensitivity scenario~\cite{Weber2022Ganymede}).\\
+${}^\ddagger$Exact oblate-spheroid floor $\Phi_{\mathrm{oblate}}^{\min}$ (equatorial semi-axis $a_e=r_o$, flattening $f$; full 3D Leray-projected for Earth and Jupiter, exact coupled zonal for Saturn). Earth's oblate floor $1.323\times 10^8\,\mathrm{W}$ exceeds its equatorial sphere by $+1.90\%$. Saturn's $r_d^{\min}=0.312\,a_S$ uses nested homologous oblate spheroids ($f=0.0980$) at Hanel \emph{et al.}'s~\cite{Hanel1983Saturn} $8.565\times 10^{16}\,\mathrm{W}$ budget (shifting to $0.309\,a_S$ at Wang \emph{et al.}'s~\cite{Wang2024Saturn} $1.210\times 10^{17}\,\mathrm{W}$). For $f=0$ spherical models (Mercury shell and Ganymede ball), $\Phi_{\mathrm{oblate}}^{\min}$ coincides with the spherical shell/ball value; Mercury's $r_d^{\min}=0.080\,a_M$ is the relaxed full-ball enclosing-radius floor.}
+\end{table}
+
+Key planetary findings from Table~\ref{tab:planets} and Figure~\ref{fig:planets}:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Oblate multipole amplification and dipole anisotropy:} For Saturn ($f=0.097962$, $0.60\,a_S$ core), the exact coupled oblate zonal minimum is $1.593\times 10^9\,\mathrm{W}$---$+66.8\%$ above the equatorial-radius sphere, $+9.94\%$ above the equal-volume sphere, and $+8.55\%$ strictly from off-diagonal same-parity multipole coupling ($\ell'-\ell\in 2\Z\setminus\{0\}$, versus $1.467\times 10^9\,\mathrm{W}$ diagonal-only). For Jupiter ($f=0.064874$, $0.81\,a_J$ core, $\ell\le 13$), full 3D Leray-projected oblate dissipation is $1.446\times 10^{11}\,\mathrm{W}$ ($+64.2\%$ above equatorial sphere, $+6.47\%$ above equal-volume sphere); for Earth ($f=0.003353$, $0.546\,a_E$ core), the exact 3D Leray-projected oblate floor is $1.323\times 10^8\,\mathrm{W}$ ($+1.90\%$ above the equatorial sphere, exceeding the $+0.12\%$ spherical inner-core shell correction). Closed-form equatorial dipole cost exceeds axial dipole cost by $+7.18\%$ for Jupiter and $+11.45\%$ for Saturn.
+\item \emph{Conditional dynamo-core radius floors:} Using log-linearly interpolated French \emph{et al.}~\cite{French2012} ab-initio $\sigma(r)$ and Cassini's luminosity $L_J=4.595\times 10^{17}\,\mathrm{W}$~\cite{Li2018Jupiter}, Theorem~\ref{thm:gubbins}(a),(d) enforces $r_d\ge r_d^{\min}$ with $r_d^{\min}\simeq 0.430\,a_J$ ($30{,}736\,\mathrm{km}$) from $\ell\le 13$ alone and $r_d^{\min}\simeq 0.512\,a_J$ ($36{,}613\,\mathrm{km}$) for $\ell\le 18$, while Saturn's nested-spheroid oblate floor rises from $0.296\,a_S$ (spherical) to $0.312\,a_S$ (oblate under~\cite{Hanel1983Saturn}, or $0.309\,a_S$ under~\cite{Wang2024Saturn}), and Earth's IGRF-14 floor is $r_d^{\min}\simeq 0.348\,R_E$ ($2{,}219\,\mathrm{km}$).
+\item \emph{Conditional physical scale illustration for Saturn's Cowling floor and helium-rain shielding:} Consider an idealized deep dynamo core $B_{r_d}$ ($r_d=0.55\,a_S$, $a_S=60{,}268\,\mathrm{km}$) surrounded by a stably stratified conducting helium-rain shell $r\in(r_d,R_o)$ with $R_o=0.60\,a_S$, adopting three explicit conditional modeling assumptions so that Theorem~\ref{thm:cowling}(a) applies on $\Omega=B_{R_o}$: (i)~the observed Cassini~11+ epoch axial dipole $g_1^0=21{,}141\,\mathrm{nT}$ represents a steady or long-time-averaged maintained dipole (a finite-epoch dipole alone cannot exclude a freely decaying axisymmetric mode with $\bv{u}\equiv\bv{0}$), (ii)~diffusivity is uniform at $\eta_d=(\mu_0\sigma_d)^{-1}=7.96\,\mathrm{m}^2\,\mathrm{s}^{-1}$ ($\sigma_d=10^5\,\mathrm{S\,m}^{-1}$) across $B_{R_o}$, and (iii)~non-axisymmetric convective motion is strictly supported inside $B_{r_d}$ ($\bv{u}'\equiv\bv{0}$ in the stratified shell) with speed $U'_\perp\le 1\,\mathrm{mm\,s}^{-1}$ ($\Rm_d=4{,}165$). Under these conditional assumptions, Theorem~\ref{thm:cowling}(a) (using $\langle(g_1^0)^2\rangle\ge|\langle g_1^0\rangle|^2$) enforces a universal arbitrary-multipole time-averaged deep non-axisymmetric energy floor $\langle E^{\mathrm{na}}_{\perp,B_{r_d}}\rangle\ge 4.50\times 10^{14}\,\mathrm{J}$ (space-time core-averaged RMS $B^{\mathrm{na}}_{\mathrm{rms}}\ge 86.1\,\mathrm{nT}$, specializing to an instantaneous floor at steady state; for a separate hypothetical pure-dipole exterior spectrum with $g_\ell^0=0$ for $\ell\ge 2$, the kinematically sharp pure-dipole flux infimum gives $\langle E^{\mathrm{na}}_{\perp,B_{r_d}}\rangle\ge 1.26\times 10^{15}\,\mathrm{J}$, whereas for the actual truncated Cassini~11+ zonal spectrum at $R_o=0.60\,a_S$, $\bv{g}_{\mathrm{ax}}^\top\bv{Q}_{\mathrm{tot}}\bv{g}_{\mathrm{ax}}$ is $0.889\times$ the pure-dipole quadratic value). By contrast, Cassini's surface dipole tilt limit $<0.007^\circ$~\cite{Cao2020Saturn} bounds the surface equatorial-dipole RMS field by $B^{\mathrm{na}}_{\mathrm{surf}}<3.66\,\mathrm{nT}$ ($3.653\,\mathrm{nT}$ at $0.007^\circ$)---a factor of $23.6\times$ below the interior core RMS floor. For a large-scale $\ell=1$ non-axisymmetric mode, this $23.6\times$ scale ratio exceeds $(a_S/r_d)^3\approx 6.0\times$ vacuum geometric decay by $\approx 3.9\times$ (rising to $B^{\mathrm{na}}_{\mathrm{rms}}\ge 125.6\,\mathrm{nT}$ and $34.4\times$ at $r_d=0.50\,a_S, R_o=0.55\,a_S$, or $61.0\,\mathrm{nT}$ and $16.7\times$ at $r_d=0.60\,a_S, R_o=0.65\,a_S$, while higher-$\ell$ interior modes undergo stronger $(a_S/r_d)^{\ell+2}$ geometric attenuation). Because no proved inequality transfers Theorem~\ref{thm:cowling}(a)'s volume-averaged interior floor on $\bv{B}'_\perp$ to Theorem~\ref{thm:skin}(b)'s inner-boundary trace product $\|y_m(r_d)\|_2\|\partial_r y_m(r_d)\|_2$ for a single azimuthal mode, pairing these two numbers serves strictly as a conditional physical scale illustration (and the proxy thickness $\delta_{\mathrm{skin}}\ln(B^{\mathrm{na}}_{\mathrm{rms}}/B^{\mathrm{na}}_{\mathrm{surf}})$ is an exponential scale estimate rather than a theorem-implied thickness bound): Theorem~\ref{thm:skin}(b) replaces the heuristic 1D planar formula of~\cite{Stevenson1982,Cao2020Saturn} by an exact 2D spherical-shell skin-attenuation law with characteristic skin depth $\delta_{\mathrm{skin}}=\sqrt{2/q_s}\approx 230\,\mathrm{km}$ for a $1\,\mathrm{cm\,s}^{-1}$ differential zonal wind ($\Delta\Omega=\Delta v/r_d$ at $r_d=0.55\,a_S$) at $\sigma_s=10^5\,\mathrm{S\,m}^{-1}$, suggesting that a few skin depths of stably stratified helium-rain layer can readily supply this order of attenuation.
+\end{enumerate}
+
+\section{Comparison with simulations}
+\label{sec:numerics}
+
+To compare Theorems~\ref{thm:cowling}, \ref{thm:radial}, \ref{thm:riesz}, and~\ref{thm:skin} with computed flows and fields, and to see how far the bounds are from the computed values, we carry out four sets of spectral computations in spherical shells, using Chebyshev--Gauss--Lobatto radial collocation (degree $N_r$, $N_r+1$ nodes) and dealiased real spherical harmonics ($\mu_0=1$ code units in Parts~A--D).
+
+\subsection{Free decay in shells, and shielding by a stable layer}
+\label{sec:num_ab}
+
+\textbf{Part A (Spherical-shell eigenvalue dichotomy, Theorem~\ref{thm:radial}).} Solving the exact $\ell=1$ free-decay Sturm--Liouville problems across ten aspect ratios $\chi=r_i/r_o\in[0,0.85]$ verifies the ordering $\lambda_1^{\mathrm{pol,ins}}(\chi)\le\lambda_1^{\mathrm{pol,cond}}(\chi)\le\lambda_1^{\mathrm{tor,ins}}(\chi)$ everywhere (with strict inequality for every $\chi>0$ and equality $\lambda_1^{\mathrm{pol,ins}}(0)=\lambda_1^{\mathrm{pol,cond}}(0)=\pi^2$ in the full-ball limit $\chi=0$; Figure~\ref{fig:kinematic}a). At $\chi=0.35$, $\mu_1(0.35)=\lambda_1^{\mathrm{pol,ins}}(0.35)=10.041029$, $\lambda_1^{\mathrm{pol,cond}}(0.35)=12.077186$, and $\lambda_1^{\mathrm{tor,ins}}(0.35)=28.159181$. In the thin-shell limit ($d:=1-\chi=0.15$, $\chi=0.85$), the toroidal Dirichlet eigenvalue converges tightly to $\pi^2/d^2$ ($\lambda_1^T d^2/\pi^2 = 1.0053$), the perfectly conducting inner-core ($B_r(r_i)=0$) poloidal Dirichlet--Robin eigenvalue converges toward $\pi^2/(4d^2)$ ($\lambda_1^{\mathrm{pol,cond}} d^2/\pi^2 = 0.2845$), and the insulating-inner-core Robin eigenvalue obeys the $O(d^{-1})$ scaling of Theorem~\ref{thm:radial} ($\mu_1 d/3 = 1.1700$).
+
+\textbf{Part B (2D stratified shear-layer PDE, Theorem~\ref{thm:skin}).} We solve the coupled two-dimensional boundary-value problem~\eqref{eq:skin_pde} directly (Chebyshev degree $N_r=40$, $41$ radial nodes; $N_{\mathrm{ang}}=64$ angular modes with $160$-point Gauss--Legendre quadrature, converged to $<5\times 10^{-5}$ relative difference in attenuation ratio versus $N_{\mathrm{ang}}=48$ even at $\Rm_s=2000$ across all profiles; inner-boundary forcing amplitudes $(1.0,\,0.3+0.2\ii,\,-0.2+0.1\ii)$ on degrees $\ell=m,m+1,m+2$; azimuthal modes $m\in\{1,2,3\}$, $r_d/R_o\in\{0.65,0.75,0.85\}$, profile-multiplier shear Reynolds number $\Rm_s := \Omega_0 R_o^2 / \eta(r_d)$) across $64$ parameter combinations spanning four differential-rotation profiles: \emph{uniform} ($\Omega_{\mathrm{rot}}=\Omega_0$, peak $\Omega_0$), \emph{cylindrical} ($\Omega_0[0.5+0.5(r/R_o)^2\sin^2\theta]$, peak $\Omega_0$), \emph{banded} ($\Omega_0\cos 6\theta$, peak $\Omega_0$), and \emph{corotating} ($\Omega_0\sin(2\pi\frac{r-r_d}{R_o-r_d})(3\cos^2\theta-1)$, whose pointwise peak is $2\Omega_0$, so the peak local shear Reynolds number reaches $2\,\Rm_s=4000$ at $\Rm_s=2000$), with radial diffusivity contrasts $\eta(R_o)/\eta(r_d)\in\{1,10,100\}$ and $\Rm_s\in[0,2000]$ (Figure~\ref{fig:skin}). 
+
+All $64$ solves satisfy the exact outer vacuum condition $|J(R_o)|<2.1\times 10^{-12}$ and obey Theorem~\ref{thm:skin}(a)'s universal no-amplification bound with minimum margin $\min [A(r_d)/(A(R_o)(R_o/r_d)^{|m|})] = 1.0264 \ge 1$ (including sign-changing and corotating shear; at $r_d/R_o=0.75, m=1$ with $\Rm_s=0$, the three-degree inner boundary condition gives $A(r_d)/A(R_o)=1.388$ versus the single-mode vacuum floor $1.333$). Across all $54$ common-sign solves where $\epsilon q\ge 0$ holds (excluding the $10$ nonzero-shear sign-changing \emph{banded} and \emph{corotating} cases), Theorem~\ref{thm:skin}(b)'s sum-of-squares exponential skin-depth inequality~\eqref{eq:skin_gronwall} holds with analytical radial minimum $q_{\min}(r)$ and minimum Gronwall margin $\min [(\widetilde{E}'(L)+2|J(r_d)|)/\mathrm{RHS}_{\mathrm{5b}}] = 2.050 \ge 1$ across attenuations reaching $A(r_d)/A(R_o) = 8.60\times 10^3$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_stratified_skin_attenuation.pdf}
+\caption{Computed solutions of \eqref{eq:skin_pde} and the bounds of Theorem~\ref{thm:skin}, from $64$ solves (Chebyshev degree $N_r=40$, $N_{\mathrm{ang}}=64$ angular modes). (a)~Radial flux attenuation $A(r_d)/A(R_o)$ versus profile-multiplier shear magnetic Reynolds number $\Rm_s=\Omega_0 R_o^2/\eta(r_d)$ at $r_d/R_o=0.75$, $m=1$ across four 2D shear profiles (for \emph{corotating}, pointwise peak angular velocity is $2\Omega_0$, reaching peak shear Reynolds number $4000$ at $\Rm_s=2000$) and variable radial $\eta(r)$, remaining strictly above Theorem~\ref{thm:skin}(a)'s vacuum floor $(R_o/r_d)^m=1.333$ even for sign-changing jets and corotating shear. (b)~Gronwall margin $[\widetilde{E}'(L)+2|J(r_d)|]/\mathrm{RHS}_{\mathrm{5b}}\ge 1$ of Theorem~\ref{thm:skin}(b) versus integrated skin-depth exponent $I=\int_{r_d}^{R_o}\sqrt{2q_{\min}(r)}\,\dd r$ across $37$ of the $54$ common-sign solves (including the $r_d/R_o=0.85$ curve achieving the overall 54-solve minimum $2.050$). In the legend of~(b), ``uniform'' stands for uniform rotation with constant $\eta$, and ``the first'' refers to the first curve.}
+\label{fig:skin}
+\end{figure}
+
+\subsection{Kinematic and nonlinear dynamos}
+\label{sec:num_cd}
+
+\textbf{Part C (3D variable-$\sigma(r)$ kinematic dynamos, Theorems~\ref{thm:cowling}(a), \ref{thm:radial}, and~\ref{thm:riesz}).} Using a Schur-eliminated spherical-shell poloidal--toroidal linear induction eigensolver ($M(\Rm)=L_{\mathrm{diff}}(\eta)+\Rm\,L_{\mathrm{adv}}(\bv{u})$ on Chebyshev--Gauss--Lobatto interior nodes with exact insulating Robin poloidal and Dirichlet toroidal boundary conditions; zero-flow self-test matching Part~A's $\mu_1(0.35)=10.04102912$ to eight significant digits), we test two no-slip spherical-shell velocity families constructed from radial envelopes $f_p(x):=16x^2(1-x)^2$ and $f_t(x):=4x(1-x)$ ($x=(r-r_i)/(r_o-r_i)$) and normalized to unit discrete collocation-grid peak speed: (i)~a 3D Kumar--Roberts-type helical flow~\cite{KumarRoberts1975} KR with $t_1^0=f_t(x)$, $p_2^0=0.14\,f_p(x)$, $p_2^{2c}=0.22\,f_p(x)\cos(\pi x)$, $p_2^{2s}=0.22\,f_p(x)\sin(\pi x)$, and $t_2^{1c}=t_2^{1s}=0.35\,f_t(x)$ ($N_r=16, \ell_{\max}=6$), and (ii)~a spherical-shell adaptation of the axisymmetric Dudley--James~\cite{DudleyJames1989} $s_2t_2$ flow with $t_2^0=f_t(x)$ and $p_2^0=0.14\,f_p(x)$ restricted to the $m=1$ magnetic azimuthal sector ($N_r=20, \ell_{\max}=10$). 
+
+(Across all seven cases, the continuous analytic supremum exceeds the discrete grid-sampled maximum by $0.92\%$--$1.91\%$ for $|\bv{u}|$, by $1.18\%$--$3.68\%$ for $r|u_r|/\eta$, and by up to $2.4\%$ for $\|\sigma^{1/2}\bv{u}\|_\infty$, whereas $L^3$ and $L^6$ volume norms are evaluated by spectral quadrature; these $<4\%$ discrete-$L^\infty$ differences are negligible relative to the $>20\times$ inequality margins below.) 
+
+Across seven cases ($\chi\in\{0.20,0.35,0.50\}$, exponential radial diffusivity contrast $\eta(r_o)/\eta(r_i)\in\{1,5,20\}$), full dense spectral abscissa checks confirm $\max\RePart\lambda<0$ at $0.95\,\Rm_c$ ($\le -0.578$; actual $-0.578754$) and $|\max\RePart\lambda|<1.6\times 10^{-3}$ at $\Rm_c$, verifying a detected marginal stability crossing within the truncated Galerkin space (without ruling out a hypothetical isolated unstable island at $\Rm<0.95\,\Rm_c$); we then evaluate both velocity functionals and growing eigenmodes consistently at $\Rm_{\mathrm{eval}}=1.03\,\Rm_c$ ($\gamma\in[0.33,5.82]$; Table~\ref{tab:kinematic} and Figure~\ref{fig:kinematic}b). 
+
+Although growing eigenmodes lie outside the bounded-time hypotheses of Theorems~\ref{thm:cowling}(a) and~\ref{thm:radial}(a), substituting a modal solution $\bv{B}(\bv{r},t)=\RePart(\hat{\bv{B}}(\bv{r})\e^{(\gamma+\ii\omega)t})$ ($\gamma\ge 0$) into the real part of the Hermitian spatial flux and radial-induction identities adds nonnegative terms ($\gamma\int_\Omega|\hat{\psi}|^2\,\dd V\ge 0$ in~\eqref{eq:cowling_id} and $\gamma\int_\Omega\eta^{-1}|\hat{w}|^2\,\dd V\ge 0$ in~\eqref{eq:radial_id}), so Theorems~\ref{thm:cowling}(a) and~\ref{thm:radial}(a) extend verbatim to every growing eigenmode with $\gamma\ge 0$ (while Theorem~\ref{thm:riesz}(a) already applies directly via $\int_0^\infty\Phi_\Omega\,\dd t=\infty$). 
+
+Every run satisfies Theorem~\ref{thm:riesz}(a)'s Riesz--Thorin family evaluated at $s\in\{3,6,\infty\}$ strictly above $1/S_3=2.3405$ (approaching $27.3\times$ the universal Talenti floor on uniform-$s_2t_2$); all four uniform-$\eta$ runs ($\Theta_\eta=0$) satisfy Theorem~\ref{thm:radial}(a)'s global-$E_P$ vs.\ interior-$E_{\mathrm{tot}}^{\mathrm{fl}}$ partition inequality~\eqref{eq:radial_part} with large margin ($\Rm_{r,\eta}\in[31.6,189.4]$ vs.\ $\sqrt{2E_P/E_{\mathrm{tot}}^{\mathrm{fl}}}\le 1.31$), whereas for the three variable-$\eta$ runs $\Theta_\eta\in[12.2,35.7]>1$ so~\eqref{eq:radial_part} is vacuous; and all three uniform-$\eta$ KR runs satisfy Theorem~\ref{thm:cowling}(a)'s internal meridional Cowling floor (ratios $E_{\perp,\Omega}^{\mathrm{na}}/E_{\perp,\min}^{\mathrm{na}}\in[5.20\times 10^4,\,6.76\times 10^5]$, while axisymmetric $s_2t_2$ excites pure $m=1$ modes with $E_{\mathrm{ax}}=0$ identically in agreement with Cowling's theorem). 
+
+Crucially, as outward diffusivity contrast increases from $1$ to $20$ on KR ($\chi=0.35$), the uniform-$\sigma_{\max}$ adaptation of Luo \emph{et al.}~\cite{Luo2020} more than doubles ($186.15\to 394.64$), whereas Theorem~\ref{thm:riesz}(a)'s symmetric $(s,r)=(6,6)$ functional actually decreases ($232.78\to 189.04$), sharpening~\cite{Luo2020} by $1.72\times$ at $(3,\infty)$ and by $2.09\times$ at $(6,6)$ (with even the $(\infty,3)$ member $321.76$ outperforming~\cite{Luo2020} at $\eta(r_o)/\eta(r_i)=20$, and $s_2t_2$ achieving $1.39\times/1.60\times$ gain already at $\eta(r_o)/\eta(r_i)=5$). 
+
+Convergence tests show $0.11\%$ angular convergence between $\ell_{\max}=10$ and $14$ on uniform-diffusivity $s_2t_2$ ($\eta(r_o)/\eta(r_i)=1$, $\ell_{\max}=8,10,12,14$ at $N_r=20$: $\Rm_c=69.86, 70.82, 70.73, 70.74$, with $\ell_{\max}=8$ differing from the $\ell_{\max}=10$ baseline by $1.36\%$) and $1.05\%$ radial variation on uniform-diffusivity KR ($N_r=14\to 16$: $\Rm_c=273.6\to 276.5$ at $\ell_{\max}=6$, noting that KR is not angularly converged beyond $\ell_{\max}=6$, so its $\Rm_c$ values are Galerkin-truncated detected crossings whereas the relative sharpening gains over~\cite{Luo2020} depend solely on the flow and conductivity profiles).
+
+\begin{table}[t]
+\centering
+\caption{Detected marginal crossings $\Rm_c$ and consistent supercritical ($\Rm_{\mathrm{eval}}=1.03\,\Rm_c$) Theorem~\ref{thm:riesz}(a) sharpening across seven growing 3D variable-$\sigma(r)$ spherical-shell kinematic dynamos (KR: $N_r=16,\ell_{\max}=6$ Galerkin-truncated, no angular convergence beyond $\ell_{\max}=6$; $s_2t_2$: $N_r=20,\ell_{\max}=10, m=1$, $0.11\%$ angular convergence between $\ell_{\max}=10$ and $14$ at uniform $\eta$; no convergence test was run for the variable-$\eta$ cases; relative sharpening gains over~\cite{Luo2020} depend solely on the flow and $\sigma(r)$ profiles and are unaffected by Galerkin truncation of $\Rm_c$; discrete grid-peak normalization; $\gamma(\Rm_{\mathrm{eval}})\in[0.33,5.82]$). Comparison column is the uniform-$\sigma_{\max}$ adaptation of Luo \emph{et al.}~\cite{Luo2020}.}
+\label{tab:kinematic}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Flow & $\chi$ & $\eta(r_o)/\eta(r_i)$ & $\Rm_c$ / $\Rm_{\mathrm{eval}}$ & Luo~\cite{Luo2020} & Thm~\ref{thm:riesz} $(3,\infty)$ & Thm~\ref{thm:riesz} $(6,6)$ & Gain vs.~\cite{Luo2020} \\
+ & & & & $\|\bv{u}\|_{L^3}/\eta_{\min}$ & $\mu_0\|\sigma^{1/2}\bv{u}\|_{L^3}\|\sigma^{1/2}\|_\infty$ & $\mu_0\|\sigma^{1/2}\bv{u}\|_{L^6}\|\sigma^{1/2}\|_{L^6}$ & $(3,\infty)$ / $(6,6)$ \\
+\midrule
+KR & 0.20 & 1.0 & 448.0 / 461.4 & 283.72 & 283.72 & 371.94 & $1.00\times$ / $0.76\times$ \\
+KR & 0.35 & 1.0 & 276.5 / 284.8 & 186.15 & 186.15 & 232.78 & $1.00\times$ / $0.80\times$ \\
+KR & 0.35 & 5.0 & 432.4 / 445.3 & 291.12 & 211.43 & 192.75 & $1.38\times$ / $1.51\times$ \\
+KR & 0.35 & 20.0 & 586.1 / 603.7 & 394.64 & 229.35 & 189.04 & $1.72\times$ / $2.09\times$ \\
+KR & 0.50 & 1.0 & 280.6 / 289.0 & 199.41 & 199.41 & 241.78 & $1.00\times$ / $0.82\times$ \\
+$s_2t_2$ & 0.35 & 1.0 & 70.8 / 72.9 & 63.86 & 63.86 & 75.34 & $1.00\times$ / $0.85\times$ \\
+$s_2t_2$ & 0.35 & 5.0 & 231.5 / 238.5 & 208.78 & 150.58 & 130.43 & $1.39\times$ / $1.60\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_kinematic_shell_bounds.pdf}
+\caption{Computed eigenvalues and velocity norms for Theorems~\ref{thm:radial} and~\ref{thm:riesz}. (a)~Spherical-shell free-decay curl eigenvalues versus $\chi=r_i/r_o$ showing the thin-shell dichotomy between toroidal Dirichlet ($\sim\pi^2/(1-\chi)^2$), perfectly conducting inner-core ($B_r(r_i)=0$) poloidal Dirichlet--Robin ($\sim\pi^2/[4(1-\chi)^2]$), and insulating-inner-core poloidal Robin ($\mu_1(\chi)\sim 3/(1-\chi)$) modes. (b)~Supercritical ($\Rm_{\mathrm{eval}}=1.03\,\Rm_c$) dynamo threshold functionals for 3D variable-$\sigma(r)$ KR kinematic dynamos ($\chi=0.35$) across $\eta(r_o)/\eta(r_i)\in\{1,5,20\}$: Theorem~\ref{thm:riesz}(a) remains strictly above the universal Talenti floor $1/S_3=2.3405$ while tightening the uniform-$\sigma_{\max}$ Luo \emph{et al.}~\cite{Luo2020} bound by up to $2.09\times$ at $(s,r)=(6,6)$.}
+\label{fig:kinematic}
+\end{figure}
+
+\textbf{Part D (Direct 3D nonlinear incompressible MHD dynamos, Theorem~\ref{thm:cowling}(b)).} Finally, we integrate the coupled 3D nonlinear Navier--Stokes and induction equations in a no-slip spherical shell ($\chi=0.35$, insulating boundaries, $\mu_0=1$, $\rho=1$, $\eta=1$, $r_o=1$ in code units) via semi-implicit Crank--Nicolson (diffusion) and Adams--Bashforth-2 (dealiased nonlinear advection and full Lorentz back-reaction $\bv{J}\times\bv{B}$), initialized at $\bv{u}(0)=A_f\bv{u}_{\mathrm{KR}}$ and driven by the steady viscous-balancing body force $\bv{f}=-\nu\nabla^2(A_f\bv{u}_{\mathrm{KR}})$ ($A_f\in[683.5,1400.0]$; $\bv{u}_{\mathrm{KR}}$ carries both axisymmetric and non-axisymmetric low-degree helical harmonics), defining $\Rm_{\mathrm{eff}} := u_{\mathrm{rms}}(1-\chi)/\eta$. 
+
+Every run initializes from a smooth, insulating-compatible magnetic seed combining poloidal radial profile $P_{\ell m}(r)\propto 16x^2(1-x)^2$ ($x=(r-r_i)/(r_o-r_i)$, satisfying $P=P'=0$ and hence both insulating Robin boundary conditions identically with discrete residual $<6\times 10^{-17}$) and toroidal radial profile $T_{\ell m}(r)\propto 4x(1-x)$ ($T(r_i)=T(r_o)=0$) with random Gaussian amplitudes across all harmonics $\ell\le 2$, globally normalized to $E_B(0)=10^{-3}$. 
+
+We perform six primary runs at $(N_r=18,\ell_{\max}=6)$ spanning $\Pm\in\{0.5,1,2,5\}$ and $\Rm_{\mathrm{eff}}\in[72.6,118.7]$, plus a higher-resolution check at $(N_r=22,\ell_{\max}=8)$ for $(\Pm=2.0, A_f=898.3)$ (total run durations $0.17\text{--}0.37\,r_o^2/\eta$, with final $25\%$ averaging windows $[t_0,t_1]$ of length $0.043\text{--}0.092\,r_o^2/\eta$, comparable to or shorter than the slowest magnetic free-decay time $1/\mu_1(0.35)\approx 0.100\,r_o^2/\eta$), averaging diagnostics over $[t_0,t_1]$ via trapezoidal quadrature while recording endpoint flux norms $\|\psi(t_0)\|_{L^2(\Omega)}^2, \|\psi(t_1)\|_{L^2(\Omega)}^2$ and arithmetic half-window ratios $h_2/h_1:=\langle E_B\rangle_{\mathrm{half\,2}}/\langle E_B\rangle_{\mathrm{half\,1}}$ (Table~\ref{tab:nonlinear} and Figure~\ref{fig:nonlinear}). 
+
+Denote the steady-state product floor scale by $\mathcal{F}_{1b} := \mathcal{K}_1\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle$ and its exact finite-window counterpart (obtained by integrating~\eqref{eq:cowling_id} over $[t_0,t_1]$ and applying Cauchy--Schwarz in time to $\langle\|\nabla\psi\|_2\sqrt{\Phi_\nu'\Phi^{\mathrm{na}}}\rangle$, defined as $0$ when $\langle\|\nabla\psi\|_2^2\rangle=0$) by $\mathcal{F}_{1b}^{\mathrm{fin}} := \mathcal{K}_1\big(\langle\|\nabla\psi\|_2^2\rangle + \frac{\|\psi(t_1)\|_2^2-\|\psi(t_0)\|_2^2}{2\eta(t_1-t_0)}\big)_+^2 / \langle\|\nabla\psi\|_2^2\rangle$ (evaluating $\mathcal{K}_1$ with $\lambda_1^{\mathrm{na}}(S_{0.35,1})=\mu_1(0.35)=10.041029$ by rotational $m$-degeneracy of the $\ell=1$ insulating poloidal free-decay mode). 
+
+All five $\Pm\ge 1$ primary runs and the $(N_r=22,\ell_{\max}=8)$ run amplify the seed by window-mean factors of $5.95\times 10^6\text{--}3.52\times 10^7\times$ and are approximately stationary over the averaging window ($h_2/h_1\in[0.89,1.22]$, $E_B/E_K\in[0.109,0.527]$; noting that $h_2/h_1$ is a simple finite-window diagnostic rather than proof of an invariant stationary distribution, and on the $(22,8)$ run $E_B$ ends at $9.60\times 10^3$ against a window mean of $6.93\times 10^3$), while the actively growing $\Pm=0.5$ run reaches window-mean $E_B=24.8$ ($2.48\times 10^4\times$ above seed) and final-step $E_B=105.3$ ($1.05\times 10^5\times$ above seed) without reaching stationarity ($h_2/h_1=4.52$, flagged unsaturated). 
+
+Comparing $(N_r=22,\ell_{\max}=8)$ with $(N_r=18,\ell_{\max}=6)$ at $(\Pm=2.0,A_f=898.3)$, total dissipation power $P_{\mathrm{tot}}=\Phi_\Omega+\Phi_\nu$ agrees within $3.6\%$ ($3.98\times 10^7$ vs.\ $3.84\times 10^7$), whereas magnetic saturation diagnostics remain sensitive to resolution and chaotic windowing ($E_B/E_K$ shifts from $0.465$ to $0.109$, $\Phi_\Omega$ from $8.25\times 10^6$ to $3.23\times 10^6$, and $2\sqrt{\mathcal{F}_{1b}}/\Phi_{\min}^{\mathrm{Gub,zon}}$ from $0.185$ to $0.066$); accordingly, Part~D serves as a finite-window nonlinear consistency and scaling test across distinct 3D MHD realizations rather than a claim of spectrally converged saturation statistics. 
+
+All seven runs satisfy both static all-mode and zonal-only Gubbins floors ($\Phi_\Omega/\Phi_{\min}^{\mathrm{Gub,all}}\in[36.5,132.0]$, $\Phi_\Omega/\Phi_{\min}^{\mathrm{Gub,zon}}\in[271.8,1496]$) as well as the exact finite-window Theorem~\ref{thm:cowling}(b) product law $\langle\Phi_\nu'\Phi^{\mathrm{na}}\rangle \ge \mathcal{F}_{1b}^{\mathrm{fin}}$ (ratios $\in[7.20\times 10^7,\,6.02\times 10^8]$; for the growing $\Pm=0.5$ run the positive endpoint term makes $\mathcal{F}_{1b}^{\mathrm{fin}}$ $5.3\times$ stricter than $\mathcal{F}_{1b}$ yet the run still passes by $1.34\times 10^8\times$). 
+
+In Table~\ref{tab:nonlinear} we also list the associated steady-state AM--GM scale $2\sqrt{\mathcal{F}_{1b}}$ from~\eqref{eq:cowling_amgm} relative to $\Phi_{\min}^{\mathrm{Gub,zon}}$ as a diagnostic scale (noting that~\eqref{eq:cowling_amgm} itself applies strictly to steady states), while the $\sim 10^8$ product-law margin reflects both the strong body-forcing geometry and the $L^6\times L^6\times L^6\times L^2$ H\"older/Korn--Sobolev slack, motivating Open Question~1.
+
+\begin{table}[t]
+\centering
+\caption{Direct 3D nonlinear incompressible no-slip spherical-shell MHD dynamo finite-window diagnostics from insulating-compatible seed $E_B(0)=10^{-3}$ ($\chi=0.35$, fixed forcing $A_f$, $\mu_0=\rho=\eta=r_o=1$ in code units). Here $\mathcal{F}_{1b}:=\mathcal{K}_1\langle\|\nabla\psi\|_2^2\rangle$, $\mathcal{F}_{1b}^{\mathrm{fin}}$ includes the exact window-endpoint $\|\psi\|_2^2$ term from~\eqref{eq:cowling_id}, and $h_2/h_1:=\langle E_B\rangle_{\mathrm{half\,2}}/\langle E_B\rangle_{\mathrm{half\,1}}$ is a half-window stationarity diagnostic. The last row is the $(N_r=22,\ell_{\max}=8)$ resolution check (magnetic averages are not yet spectrally converged).}
+\label{tab:nonlinear}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$\Pm$ ($A_f$) & $(N_r,\ell_{\max})$ & $\Rm_{\mathrm{eff}}$ & $E_B / E_K$ & $h_2/h_1$ & $\Phi_\Omega$ & $\frac{\Phi_\Omega}{\Phi_{\min}^{\mathrm{Gub,all}}}$ & $\frac{\Phi_\Omega}{\Phi_{\min}^{\mathrm{Gub,zon}}}$ & $\frac{\langle\Phi_\nu'\Phi^{\mathrm{na}}\rangle}{\mathcal{F}_{1b}^{\mathrm{fin}}}$ & $\frac{2\sqrt{\mathcal{F}_{1b}}}{\Phi_{\min}^{\mathrm{Gub,zon}}}$ & $P_{\mathrm{tot}}$ \\
+\midrule
+0.5 (1400.0)${}^*$ & $(18,6)$ & 100.3 & $5.2\times 10^{-4}$ & 4.52 & $1.60\times 10^4$ & 132.0 & 1496 & $1.34\times 10^8$ & 2.20 & $9.65\times 10^6$ \\
+1.0 (683.5) & $(18,6)$ & 72.6 & 0.238 & 1.20 & $1.76\times 10^6$ & 47.67 & 814.6 & $7.20\times 10^7$ & 0.296 & $9.44\times 10^6$ \\
+2.0 (722.6) & $(18,6)$ & 90.3 & 0.416 & 0.89 & $5.44\times 10^6$ & 40.88 & 896.0 & $1.64\times 10^8$ & 0.252 & $2.70\times 10^7$ \\
+5.0 (761.6) & $(18,6)$ & 118.7 & 0.527 & 0.92 & $1.52\times 10^7$ & 46.41 & 1213 & $5.33\times 10^8$ & 0.228 & $1.01\times 10^8$ \\
+1.0 (859.3) & $(18,6)$ & 82.3 & 0.286 & 0.94 & $3.09\times 10^6$ & 36.47 & 721.3 & $2.04\times 10^8$ & 0.175 & $1.33\times 10^7$ \\
+2.0 (898.3) & $(18,6)$ & 103.7 & 0.465 & 1.22 & $8.25\times 10^6$ & 44.60 & 887.9 & $1.72\times 10^8$ & 0.185 & $3.84\times 10^7$ \\
+2.0 (898.3) & $(22,8)$ & 115.7 & 0.109 & 1.14 & $3.23\times 10^6$ & 57.74 & 271.8 & $6.02\times 10^8$ & 0.066 & $3.98\times 10^7$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+\raggedright\footnotesize{${}^*$Actively growing run (window-mean $E_B=24.8$, $2.48\times 10^4\times$ above $E_B(0)=10^{-3}$; final $E_B=105.3$, $1.05\times 10^5\times$; unsaturated with $h_2/h_1=4.52$); all six remaining runs are approximately stationary over the averaging window ($h_2/h_1\in[0.89,1.22]$, window-mean amplification $5.95\times 10^6\text{--}3.52\times 10^7\times$).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_nonlinear_mhd_cowling.pdf}
+\caption{Direct 3D nonlinear incompressible spherical-shell MHD dynamo finite-window diagnostics from insulating-compatible seed $E_B(0)=10^{-3}$ across the six primary runs at $(N_r=18,\ell_{\max}=6)$ ($\chi=0.35$, no-slip, $\Pm\in\{0.5,1,2,5\}$; see Table~\ref{tab:nonlinear} for the $(N_r=22,\ell_{\max}=8)$ resolution check). (a)~Computed time-averaged non-axisymmetric viscous--Ohmic power product $\langle\Phi_\nu'\Phi^{\mathrm{na}}\rangle$ compared with Theorem~\ref{thm:cowling}(b)'s exact finite-window velocity-free lower bound $\mathcal{F}_{1b}^{\mathrm{fin}}$ (retaining the window-endpoint $\|\psi\|_2^2$ term from~\eqref{eq:cowling_id}). (b)~Total dissipation power $P_{\mathrm{tot}}=\Phi_\Omega+\Phi_\nu$, Ohmic dissipation $\Phi_\Omega$, static zonal Gubbins lower bound $\Phi_{\min}^{\mathrm{Gub,zon}}$, and Theorem~\ref{thm:cowling}(b)'s associated steady-state AM--GM scale $2\sqrt{\mathcal{F}_{1b}}$.}
+\label{fig:nonlinear}
+\end{figure}
+
+\section{Discussion and open questions}
+\label{sec:discussion}
+
+The five theorems rest on exact integral identities and on Sobolev and Poincar\'e inequalities, and none of them uses an expansion in a small parameter. We leave four questions open:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{Open Question 1 (Sharpness of the velocity-free viscous--Ohmic product constant).} What is the largest admissible universal lower-bound constant replacing the numerical prefactor in~\eqref{eq:cowling_ball} across all steady three-dimensional incompressible viscous-resistive dynamos in a no-slip ball $B_R$, and how close do $\Pm\sim 1$ optimal convective dynamos come to saturating it?
+\item \textbf{Open Question 2 (Quantitative Cowling for radially varying $\eta(r)$).} Can an alternative radial weight $W(r)$ or modified test functional replace the unweighted $\psi$-test in Theorem~\ref{thm:cowling} when $(r^4\eta')'>0$ (where the unweighted identity carries indefinite bulk and boundary remainders $\int_\Omega\frac{(r^4\eta')'}{2r^4}\psi^2\,\dd V - \frac{1}{2}\oint_{\partial\Omega}\eta'\psi^2(\hat{\bv{r}}\cdot\bv{n})\,\dd S + \oint_{\partial\Omega}\eta(\psi\nabla\psi\cdot\bv{n}-\frac{\psi^2}{s}n_s)\,\dd S$), given that any nonconstant scalar weight $W(r)$ introduces an indefinite meridional advection remainder $\frac{1}{2}\int_\Omega\psi^2\overline{\bv{u}}_P\cdot\nabla W\,\dd V$ that arbitrary meridional circulation $\overline{\bv{u}}_P$ can make arbitrarily large?
+\item \textbf{Open Question 3 (Full nonlinear dynamic saturation bounds for $\Phi_\Omega$ with Taylor's constraint).} For generic \emph{non-axisymmetric} external multipole spectra whose static minimizing field violates Taylor's constraint $\int_{C(s)}(\bv{J}\times\bv{B})_\phi\,\dd S=0$ on geostrophic cylinders~\cite{JacksonLivermoreIerley2011} (noting that purely zonal data as well as certain reflection-symmetric single-harmonic non-axisymmetric modes already have vanishing mean azimuthal Lorentz torque), can Theorem~\ref{thm:gubbins} be coupled analytically with Taylor's constraint to yield a closed-form poloidal+toroidal dissipation floor strictly exceeding~\eqref{eq:gubbins_rad}?
+\item \textbf{Open Question 4 (Sharp optimal constant for Vector Biot--Savart on divergence-free fields).} Because $\mathcal{T}_{\C}$ annihilates gradient fields, its unconstrained $L^2\to L^6$ norm already coincides with its norm on solenoidal fields (and any strict endpoint improvement below $S_3$---expected since saturating sequences for the scalar Sobolev and vector modulus inequalities approach constant-direction Talenti profiles incompatible with solenoidality by Sobolev stability---propagates across the full Riesz--Thorin family by duality and interpolation). What is the exact optimal norm $\|\mathcal{T}|_{H_0(\mathrm{div}\,0;\Omega)}\|_{L^{p_2}\to L^{q_1}} \le S_3$ in Theorem~\ref{thm:riesz}, and what solenoidal current profile attains it?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:cowling}}
+\label{sec:proof1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cowling}]
+We proceed in six steps.
+
+\textbf{Step 1 (Gauge-free poloidal flux equation).} Following the meridional flux-energy framework (cf.~\cite{KaiserTilgner2014}), in cylindrical coordinates $(s,\phi,z)$ the horizontal disk $D(s,z)=\{(\rho,\phi,z):0\le\rho\le s\}$ carries flux $2\pi\psi(s,z,t)=\int_{D(s,z)}\bv{B}\cdot\hat{\bv{z}}\,\dd S$. Differentiating in time and applying Faraday's law $\partial_t\bv{B}=-\nabla\times\bv{E}$ with Stokes's theorem gives $\partial_t\psi = -s\overline{E}_\phi$. Inside $\Omega$, Ohm's law $\bv{E}=\eta\nabla\times\bv{B}-\bv{u}\times\bv{B}$ yields $\partial_t\psi = s\overline{(\bv{u}\times\bv{B})}_\phi - \eta s(\nabla\times\overline{\bv{B}}_P)_\phi$.
+
+\textbf{Step 2 (Exact cancellation of zonal flow and Grad--Shafranov operator).} By azimuthal orthogonality, $\overline{(\bv{u}\times\bv{B})}_\phi = (\overline{\bv{u}}_P\times\overline{\bv{B}}_P)_\phi + \overline{(\bv{u}'_\perp\times\bv{B}'_\perp)}_\phi$ because every cross product involving $\hat{\bm{\phi}}$ has vanishing $\hat{\bm{\phi}}$-component. Substituting $\overline{\bv{B}}_P = (-\frac{1}{s}\partial_z\psi,0,\frac{1}{s}\partial_s\psi)$ gives $s(\overline{\bv{u}}_P\times\overline{\bv{B}}_P)_\phi = -\overline{\bv{u}}_P\cdot\nabla\psi$ and $-s(\nabla\times\overline{\bv{B}}_P)_\phi = \partial_z^2\psi + s\partial_s(s^{-1}\partial_s\psi) =: \Delta^*\psi$. Thus $\partial_t\psi + \overline{\bv{u}}_P\cdot\nabla\psi = \eta\Delta^*\psi + s\overline{(\bv{u}'_\perp\times\bv{B}'_\perp)}_\phi$ in $\Omega$, while $\Delta^*\psi=0$ in $\Omega^c$.
+
+\textbf{Step 3 (Unweighted flux identity~\eqref{eq:cowling_id}).} Multiply by $\psi$ and integrate over $\Omega$. Because $\nabla\cdot\overline{\bv{u}}_P=0$ in $\Omega$ and $\overline{\bv{u}}_P\cdot\bv{n}=0$ on $\partial\Omega$, $\int_\Omega\psi(\overline{\bv{u}}_P\cdot\nabla\psi)\,\dd V = \frac{1}{2}\int_\Omega\nabla\cdot(\psi^2\overline{\bv{u}}_P)\,\dd V = 0$. Since $\bv{B}$ is continuous across $\partial\Omega$, both $\psi$ and $\nabla\psi$ are continuous across $\partial\Omega$, and $\Delta^*\psi=0$ in $\Omega^c$, so $\int_\Omega\psi\Delta^*\psi\,\dd V = \int_{\R^3}\psi\Delta^*\psi\,\dd V$. Direct differentiation in $(s,z)$ yields the exact identity
+\begin{equation}
+s\big(\psi\Delta^*\psi + |\nabla\psi|^2\big) = \partial_s\big(s\psi\partial_s\psi - \psi^2\big) + \partial_z\big(s\psi\partial_z\psi\big). \label{eq:gs_div}
+\end{equation}
+Near $s=0$, boundedness of $\overline{B}_z$ gives $\psi=O(s^2)$ and $\partial_s\psi=O(s)$, so $s\psi\partial_s\psi-\psi^2=O(s^4)\to 0$. As $r\to\infty$, $|\bv{B}|=O(r^{-3})$ gives $\psi=O(r^{-1})$ and $|\nabla\psi|=O(r^{-2})$, so the boundary flux vanishes at infinity, yielding $\int_{\R^3}\psi\Delta^*\psi\,\dd V = -\int_{\R^3}|\nabla\psi|^2\,\dd V$. Finally, $\phi$-independence of $s\psi$ and $\supp(\bv{u}')\subseteq\Omega_d$ give~\eqref{eq:cowling_id}.
+
+\textbf{Step 4 (Kinematic bounds~\eqref{eq:cowling_linf}--\eqref{eq:cowling_l3}).} Note first that $\Lambda_{\Omega_d}>0$ follows directly from H\"older's inequality and Talenti's Sobolev embedding ($\int_{\Omega_d}s^2\phi^2\,\dd V\le \|s^2\|_{L^{3/2}(\Omega_d)}S_3^2\|\nabla\phi\|_{L^2(\R^3)}^2$), while $\lambda_1^{\mathrm{na}}(\Omega)>0$ follows on any bounded Lipschitz $\Omega$ because every $\bv{J}'\in H_0(\mathrm{div}\,0;\Omega)$ has vanishing monopole moment ($\int_\Omega\bv{J}'\,\dd V=\bv{0}$ by testing against coordinate functions $x_k$), ensuring $L^2(\R^3)$ boundedness of the Biot--Savart map $\bv{J}'\mapsto\bv{b}'$. At each $t$, Cauchy--Schwarz in space with~\eqref{eq:lambda_def} and pointwise Young's inequality bound the right-hand side of~\eqref{eq:cowling_id} by
+\[
+\left|\int_{\Omega_d}s\psi(\bv{u}'_\perp\times\bv{B}'_\perp)_\phi\,\dd V\right| \le \frac{\eta}{2}\|\nabla\psi\|_{L^2(\R^3)}^2 + \frac{1}{2\eta\Lambda_{\Omega_d}}\|\bv{u}'_\perp\|_{L^\infty(\Omega_d)}^2\|\bv{B}'_\perp\|_{L^2(\Omega_d)}^2.
+\]
+Subtracting $\frac{\eta}{2}\|\nabla\psi\|_2^2$ in~\eqref{eq:cowling_id}, multiplying by $2\eta\Lambda_{\Omega_d}$, and averaging over $[0,T]$ with vanishing endpoint term $\varepsilon_T:=\frac{1}{2T}[\|\psi\|_{L^2(\Omega)}^2]_0^T\to 0$ (by $\sup_t\|\psi\|_2<\infty$) yields
+\[
+\frac{\eta^2\Lambda_{\Omega_d}}{T}\int_0^T\|\nabla\psi\|_{L^2(\R^3)}^2\,\dd t + 2\eta\Lambda_{\Omega_d}\varepsilon_T \le \frac{1}{T}\int_0^T\|\bv{u}'_\perp\|_{L^\infty(\Omega_d)}^2\|\bv{B}'_\perp\|_{L^2(\Omega_d)}^2\,\dd t
+\]
+for every finite $T>0$. Passing to $T\to\infty$ proves~\eqref{eq:cowling_linf} in $[0,\infty]$ with zero division and zero $0\cdot\infty$ indeterminacy. Similarly, H\"older's inequality with exponents $(6,3,2)$, Talenti's sharp Sobolev inequality~\cite{Talenti1976} $\|\psi\|_{L^6(\Omega_d)}\le S_3\|\nabla\psi\|_{L^2(\R^3)}$, and the same pointwise Young step prove~\eqref{eq:cowling_l3}. On $B_{r_d}$, rescaling $\bv{r}=r_d\hat{\bv{r}}$ scales $\int_{\R^3}|\nabla\phi|^2\,\dd V\sim r_d$ and $\int_{B_{r_d}}s^2\phi^2\,\dd V\sim r_d^5$, giving $\Lambda_{B_{r_d}}=c_\Lambda/r_d^4$ (with $\lambda_1^{\mathrm{na}}(B_R)=\pi^2/R^2$~\cite{Backus1958}). 
+
+To certify $c_\Lambda$ rigorously from both sides, note that $1/c_\Lambda=\mu_1(T)$ is the largest eigenvalue of the compact self-adjoint Newton-potential operator $T=(-\Delta)^{-1}(s^2\mathbf{1}_{B_1})$ on $\dot{H}^1_{\mathrm{ax}}(\R^3)$. Since $s^2\le 1$ on $B_1$, Courant--Fischer comparison with $T_0=(-\Delta)^{-1}\mathbf{1}_{B_1}$ bounds the second eigenvalue by $\mu_2(T)\le\mu_2(T_0)=\pi^{-2}<\mu_1(T)$; solving $-\Delta(Tu)=s^2 u\mathbf{1}_{B_1}$ in exact rational polynomial arithmetic for a finite even-degree rational trial polynomial $u$ ($\ell\le 10$, 8 radial monomials per degree, exact residual $\delta\approx 7.6\times 10^{-10}$) and applying Temple's inequality $\rho\le\mu_1(T)\le\rho+\delta^2/(\rho-\beta_{\mathrm{up}})$ (with conservative rational upper bound $\beta_{\mathrm{up}}=10^{20}/31415926535^2>\pi^{-2}$) yields the rigorous zero-cancellation two-sided enclosure $6.523903979711076 < c_\Lambda < 6.523903979711078$.
+
+\textbf{Step 5 (External multipole Dirichlet floors~\eqref{eq:dipole_univ}).} Matching $B_r=-\partial_r\Psi$ in~\eqref{eq:gauss} to $B_r=(r^2\sin\theta)^{-1}\partial_\theta\psi$ in $r>R$ using $(1-\mu^2)P_\ell'(\mu)=\frac{\ell(\ell+1)}{2\ell+1}(P_{\ell-1}(\mu)-P_{\ell+1}(\mu))$ ($\mu=\cos\theta$) yields
+\begin{equation}
+\psi_{\mathrm{ext}}(r,\theta) = \sum_{\ell=1}^\infty \frac{(\ell+1)a^{\ell+2}}{(2\ell+1)r^\ell}\,g_\ell^0\,\big(P_{\ell-1}(\mu) - P_{\ell+1}(\mu)\big). \label{eq:psi_ext}
+\end{equation}
+Taking the spherical mean $\bar{\psi}(r):=\frac{1}{2}\int_{-1}^1\psi_{\mathrm{ext}}(r,\mu)\,\dd\mu$ annihilates every $\ell\ge 2$ identically, leaving $\bar{\psi}(r)\equiv\frac{2a^3 g_1^0}{3r}$ for all $r\ge R$. By spherical-harmonic orthogonality,
+\[
+\int_{\R^3}|\nabla\psi|^2\,\dd V \ge \int_R^\infty 4\pi r^2\left(\frac{\dd\bar{\psi}}{\dd r}\right)^2\dd r = \frac{16\pi}{9}\frac{a^6(g_1^0)^2}{R},
+\]
+proving~\eqref{eq:dipole_univ}. (When $g_1^0\neq 0$, retaining also the $k=2$ harmonic mode $\alpha_2(r)=c_3 r^{-3}-c_1 r^{-1}$, which depends solely on $g_1^0$ and $g_3^0$, adds $E_2 = E_0(9-10t+5t^2)/5 \ge \frac{4}{5}E_0$ for $t:=c_3/(R^2 c_1)\in\R$ when combining exterior and interior harmonic-extension contributions, sharpening the universal arbitrary-multipole dipole coefficient from $16\pi/9$ to $16\pi/5$; we keep the elementary $k=0$ floor~\eqref{eq:dipole_univ} below.) 
+
+For a known zonal spectrum $\{g_\ell^0\}$, writing $\psi_{\mathrm{ext}}(r,\theta)=\sum_{k=0}^\infty \alpha_k(r)P_k(\mu)$ with $\alpha_k(r):=c_{k+1}r^{-(k+1)}-c_{k-1}r^{-(k-1)}$, $c_\ell:=\frac{\ell+1}{2\ell+1}a^{\ell+2}g_\ell^0$ ($c_{-1}:=c_0:=0$), Dirichlet's principle~\cite{Evans2010} minimizes $\int_{B_R}|\nabla\psi|^2\,\dd V$ at the harmonic extension $\psi_{\mathrm{harm}}=\sum_{k=0}^\infty\alpha_k(R)(r/R)^k P_k(\mu)$; because $\{s=0\}\cap B_R$ has zero $H^1$-capacity in $\R^3$~\cite{EvansGariepy2015}, starting from any smooth physically matched reference flux $\psi_{\mathrm{ref}}$ on $B_R$ and approximating $\psi_{\mathrm{harm}}-\psi_{\mathrm{ref}}\in H^1_0(B_R)$ by smooth functions supported away from $\{s=0\}$ yields a physically matched recovery sequence approaching $\psi_{\mathrm{harm}}$ in $H^1(B_R)$ (establishing kinematic sharpness of the infimum on the circumscribing ball $B_R$, though not automatically on strictly smaller subdomains $\Omega\subsetneq B_R$ or over steady dynamo solutions), giving
+\[
+\bv{g}_{\mathrm{ax}}^\top\bv{Q}_{\mathrm{tot}}(a,R)\bv{g}_{\mathrm{ax}} := \sum_{k=0}^\infty\frac{4\pi}{2k+1}\left\{k R\,\alpha_k(R)^2 + \int_R^\infty\big[r^2(\alpha_k'(r))^2+k(k+1)\alpha_k(r)^2\big]\,\dd r\right\},
+\]
+a closed-form symmetric quadratic form that is tridiagonal within each parity block, with exact entries
+\begin{align*}
+(Q_{\mathrm{tot}})_{\ell,\ell} &= 4\pi\,\frac{(\ell+1)^2 a^{2\ell+4}}{(2\ell+1)^2 R^{2\ell-1}}\,\frac{8\ell^2+8\ell-2}{(2\ell+3)(2\ell-1)}, \\
+(Q_{\mathrm{tot}})_{\ell,\ell+2} &= (Q_{\mathrm{tot}})_{\ell+2,\ell} = -4\pi\,\frac{(\ell+1)(\ell+3)}{(2\ell+1)(2\ell+5)}\,\frac{a^{2\ell+6}}{R^{2\ell+1}},
+\end{align*}
+and $(Q_{\mathrm{tot}})_{\ell,\ell'}=0$ for $|\ell-\ell'|\notin\{0,2\}$. 
+
+For a pure dipole ($c_1=\frac{2}{3}a^3 g_1^0$), $\int_{B_R^c}|\nabla\psi_{\mathrm{ext}}|^2\,\dd V=\frac{64\pi}{15}\frac{a^6(g_1^0)^2}{R}$ and $\int_{B_R}|\nabla\psi_{\mathrm{harm}}|^2\,\dd V = \frac{32\pi}{45}\frac{a^6(g_1^0)^2}{R}$, summing to $\frac{224\pi}{45}\frac{a^6(g_1^0)^2}{R}$ (strictly exceeded by smooth $\psi$ whenever $g_1^0\neq 0$ since $\psi_{\mathrm{harm}}(0,\theta)\neq 0$).
+
+\textbf{Step 6 (Velocity-free product law~\eqref{eq:cowling_prodE}--\eqref{eq:cowling_amgm}).} Apply four-factor H\"older with exponents $(6,6,6,2)$ to the right-hand side of~\eqref{eq:cowling_id}:
+\[
+\left|\int_{\Omega_d}s\psi(\bv{u}'_\perp\times\bv{B}'_\perp)_\phi\,\dd V\right| \le \|s\|_{L^6(\Omega_d)}\|\psi\|_{L^6(\Omega_d)}\|\bv{u}'\|_{L^6(\Omega_d)}\|\bv{B}'_\perp\|_{L^2(\Omega_d)}.
+\]
+By Talenti~\cite{Talenti1976}, $\|\psi\|_{L^6(\Omega_d)}\le S_3\|\nabla\psi\|_{L^2(\R^3)}$. For no-slip ($\bv{u}'\in H^1_0(\Omega_d)$), extending by zero, applying Kato's inequality~\cite{Kato1972} + Talenti, and using $2\|\bv{S}(\bv{u}')\|_{L^2}^2=\|\nabla\bv{u}'\|_{L^2}^2$ gives $\|\bv{u}'\|_{L^6(\Omega_d)}\le\sqrt{2}S_3\|\bv{S}(\bv{u}')\|_{L^2(\Omega_d)}$. 
+
+For free-slip ($\bv{u}'\cdot\bv{n}=0$; note that whenever $\Omega_d\subsetneq\Omega_{\mathrm{fl}}$, $\bv{u}'|_{\partial\Omega_d\cap\Omega_{\mathrm{fl}}}=\bv{0}$ follows automatically from $\bv{u}'\in H^1(\Omega_{\mathrm{fl}})$ and $\supp(\bv{u}')\subseteq\Omega_d$), every translation $\bv{a}\in\R^3$ satisfies $\int_{\Omega_d}\bv{u}'\cdot\bv{a}\,\dd V = \oint_{\partial\Omega_d}(\bv{a}\cdot\bv{r})(\bv{u}'\cdot\bv{n})\,\dd S = 0$, and $\int_{\Omega_d}(\bv{r}\times\bv{u}')_z\,\dd V = \int_{\Omega_d}s u'_\phi\,\dd V = 0$ by $\overline{u'_\phi}=0$; with zero equatorial angular momentum $\int_{\Omega_d}(\bv{r}\times\bv{u}')_\perp\,\dd V=\bv{0}$, $\bv{u}'$ is orthogonal to all six rigid motions, so Korn's second inequality + Sobolev embedding~\cite{KondratievOleinik1988} gives $\|\bv{u}'\|_{L^6(\Omega_d)}\le K_{\mathrm{KS}}(\Omega_d)\|\bv{S}(\bv{u}')\|_{L^2(\Omega_d)}$. Substituting $\|\bv{S}(\bv{u}')\|_{L^2}^2=\Phi_\nu'/(2\rho\nu)$ and $\|\bv{B}'_\perp\|_{L^2}^2 = 2\mu_0 E^{\mathrm{na}}_{\perp,\Omega_d}\le \frac{\mu_0}{\eta\lambda_1^{\mathrm{na}}(\Omega)}\Phi^{\mathrm{na}}$ yields
+\[
+\|\bv{S}(\bv{u}')\|_{L^2}^2\|\bv{B}'_\perp\|_{L^2}^2 \le \frac{\mu_0}{\rho\nu}\,\Phi_\nu' E^{\mathrm{na}}_{\perp,\Omega_d} \le \frac{\mu_0}{2\rho\nu\eta\lambda_1^{\mathrm{na}}(\Omega)}\,\Phi_\nu'\Phi^{\mathrm{na}};
+\]
+applying pointwise-in-$t$ Young's inequality before averaging over $[0,T]$ as in Step~4 proves~\eqref{eq:cowling_prodE}--\eqref{eq:cowling_prodPhi} in $[0,\infty]$ with zero $0\cdot\infty$ indeterminacy, and specializing to $B_R$ yields~\eqref{eq:cowling_ball}. At steady state, orthogonality $\Phi_\Omega = \Phi_P^{\mathrm{ax}}+\Phi_T^{\mathrm{ax}}+\Phi^{\mathrm{na}}$, $\Phi_\nu=\Phi_\nu^{\mathrm{ax}}+\Phi_\nu'$, $\Phi_P^{\mathrm{ax}}\ge\Phi_{\min}[\{g_\ell^0\};(\mu_0\eta)^{-1},\Omega]$, and AM--GM on $\Phi^{\mathrm{na}}+\Phi_\nu'$ yield~\eqref{eq:cowling_amgm}.
+\end{proof}
+
+\begin{remark}[Scope boundaries and $\Pm$-scaling]
+\label{rem:cowling_scope}
+First, Theorem~\ref{thm:cowling} strictly requires uniform $\eta$ in $\Omega$: for radial $\eta\in C^2(\overline{\Omega})$, integrating $\int_\Omega\eta(r)\psi\Delta^*\psi\,\dd V$ by parts yields the exact four-term identity
+\begin{align*}
+\int_\Omega\eta(r)\psi\Delta^*\psi\,\dd V &= -\int_\Omega\eta|\nabla\psi|^2\,\dd V + \int_\Omega \frac{(r^4\eta'(r))'}{2r^4}\psi^2\,\dd V \\
+&\quad - \frac{1}{2}\oint_{\partial\Omega}\eta'(r)\psi^2(\hat{\bv{r}}\cdot\bv{n})\,\dd S + \oint_{\partial\Omega}\eta(r)\!\left(\psi\nabla\psi\cdot\bv{n}-\frac{\psi^2}{s}n_s\right)\dd S.
+\end{align*}
+On a ball $B_R$, the final boundary flux collapses by exterior matching to $-\eta(R)\int_{B_R^c}|\nabla\psi|^2\,\dd V\le 0$ (recovering $-\eta_0\int_{\R^3}|\nabla\psi|^2\,\dd V$ for constant $\eta_0$), whereas on a non-spherical axisymmetric $\Omega$ where $r$ varies along $\partial\Omega$, $\eta(r)$ cannot be factored out. Meanwhile, the bulk remainder coefficient $\frac{(r^4\eta')'}{2r^4}=\frac{1}{2}\eta''+\frac{2}{r}\eta'$ is strictly positive whenever $(r^4\eta')'>0$ (e.g.\ $\eta'>0,\eta''\ge 0$), whereas merely increasing $\eta'(r)>0$ can change sign (e.g.\ $\eta(r)=2-\e^{-r^2}$ gives $(5-2r^2)\e^{-r^2}<0$ for $r>\sqrt{5/2}$). 
+
+Second, because the symmetry axis $\{s=0\}\cap B_R$ has zero $H^1$-capacity in $\R^3$, restricting the vacuum-exterior Rayleigh quotient ($\Delta^*\psi=0$ in $B_R^c$) to a finite truncated spherical-polar $O(s^2)$ basis ($r^{p+2}(1-\mu^2)P_\ell'(\mu)$, odd $\ell\le 11$, $24$ radial terms) artificially overestimates the true infimum (yielding an upper bound of $12.9947/R^4$, which is beaten by an explicit axis-cutoff test field in the homogeneous energy space $\dot{H}^1_{\mathrm{ax}}(\R^3)$ with cutoff $\varepsilon=0.015$ and odd $\ell\le 35$---smooth on $\overline{B_R}$ including the origin $r=0$, continuous across $\partial B_R$, vanishing as $O(s^2)$ on the axis, with exterior dipole $r^{-1}$ tail in $\dot{H}^1_{\mathrm{ax}}(\R^3)\setminus L^2(\R^3)$---achieving a trial upper-bound Rayleigh quotient of $12.3064/R^4$, which is itself not the infimum); our two-sided exact-rational certified constant $\Lambda_{B_{r_d}} = c_\Lambda/r_d^4$ (with $6.523903979711076 < c_\Lambda < 6.523903979711078$) avoids this subtlety and applies even beneath conducting outer shells. 
+
+Third, on balls and concentric spherical shells, equatorial rigid rotations $\hat{\bv{x}}\times\bv{r}$ and $\hat{\bv{y}}\times\bv{r}$ are $m=\pm 1$ non-axisymmetric modes with $\bv{u}'\cdot\bv{n}=0$ and $\Phi_\nu'\equiv 0$, so the zero-equatorial-angular-momentum constraint on connected $\Omega_d\subseteq\Omega_{\mathrm{fl}}$ is a natural sufficient condition eliminating that two-dimensional rigid-motion kernel (other complementary constraints also eliminate it, while on non-spherical axisymmetric domains those rotations already violate $\bv{u}'\cdot\bv{n}=0$). 
+
+Fourth, at fixed $(\rho,\nu,\eta,\Omega_d)$ and any positive uniform viscous bound $\sup_t\Phi_\nu'(t)\le M<\infty$,~\eqref{eq:cowling_prodE} yields
+\[
+M\langle E^{\mathrm{na}}_{\perp,\Omega_d}\rangle \ge \frac{\rho\nu\eta^2}{\mu_0 S_3^2 C_{\mathrm{KS}}^2\|s\|_6^2}\,\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle
+\]
+in $[0,\infty]$ (preventing $\langle E^{\mathrm{na}}_{\perp,\Omega_d}\rangle$ from vanishing whenever $\langle\|\nabla\psi\|_{L^2(\R^3)}^2\rangle>0$, e.g.\ for any maintained axial dipole $g_1^0$ via~\eqref{eq:dipole_univ}; this controls the $s^2$-weighted flux norm rather than $E_P^{\mathrm{ax}}$ or $E_T^{\mathrm{ax}}$, and is distinct from Braginsky's~\cite{Braginsky1964} high-$\Rm$ scaling $B_T^{\mathrm{ax}}:B':B_P^{\mathrm{ax}}\sim 1:\Rm^{-1/2}:\Rm^{-1}$ where $B'$ shrinks relative to $B_T^{\mathrm{ax}}$ while $B'/B_P^{\mathrm{ax}}\sim\Rm^{1/2}$ grows). At fixed dimensionless geometry and field shape, the ratio of~\eqref{eq:cowling_amgm}'s steady AM--GM excess to static Gubbins scales as $\sqrt{\Pm}/\Lu$, so in low-$\Pm$ ($\sim 10^{-6}$) liquid-metal planetary cores the kinematic floor~\eqref{eq:cowling_linf}--\eqref{eq:cowling_l3} typically provides the stronger planetary constraint.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:gubbins}}
+\label{sec:proof2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gubbins}]
+\textbf{Step 1 (Exact multipole linear constraint).} For any solid harmonic $H_\alpha = r^\ell Y_\alpha$ ($\Delta H_\alpha = 0$, $\bv{r}\cdot\nabla H_\alpha=\ell H_\alpha$), $\bv{w}_\alpha = \nabla\times(\bv{r}H_\alpha)=-\bv{r}\times\nabla H_\alpha$ satisfies $\nabla\cdot\bv{w}_\alpha=0$, $\bv{r}\cdot\bv{w}_\alpha=0$, and $\nabla\times\bv{w}_\alpha = \nabla(\nabla\cdot(\bv{r}H_\alpha))-\Delta(\bv{r}H_\alpha) = (\ell+1)\nabla H_\alpha$ everywhere in $\R^3$. Choosing a circumscribing sphere $B_{R_0}\supset\overline{\Omega}$ and integrating $\nabla\cdot(\bv{B}\times\bv{w}_\alpha) = \mu_0\bv{J}\cdot\bv{w}_\alpha\mathbf{1}_\Omega - (\ell+1)\bv{B}\cdot\nabla H_\alpha$ over $B_{R_0}$ yields
+\[
+\mu_0\int_\Omega\bv{J}\cdot\bv{w}_\alpha\,\dd V = (\ell+1)\oint_{\partial B_{R_0}}B_r H_\alpha\,\dd S + \oint_{\partial B_{R_0}}(\bv{B}\times\bv{w}_\alpha)\cdot\hat{\bv{r}}\,\dd S.
+\]
+Substituting $\bv{B}=-\nabla\Psi$ from~\eqref{eq:gauss} and integrating the second term by parts on $S^2$ via $-\Delta_{S^2}Y_\alpha = \ell(\ell+1)Y_\alpha$ gives $[(\ell+1)^2+\ell(\ell+1)]\frac{4\pi}{2\ell+1}a^{\ell+2}g_\alpha = 4\pi(\ell+1)a^{\ell+2}g_\alpha$, hence $\int_\Omega\bv{J}\cdot\bv{w}_\alpha\,\dd V = \kappa_\alpha g_\alpha$.
+
+\textbf{Step 2 (Radial $\sigma(r)$ quadrature~\eqref{eq:gubbins_rad}).} On $S_{r_i,r_o}$ with radial $\sigma\in L^2(S_{r_i,r_o})$, $\int_{S^2}\bv{w}_\alpha\cdot\bv{w}_\beta\,\dd\Omega = \delta_{\alpha\beta}r^{2\ell}\frac{4\pi\ell(\ell+1)}{2\ell+1}$, so $\{\sigma^{1/2}\bv{w}_\alpha\}$ are $L^2(\Omega)$-orthogonal with norm squared $N_\alpha = \frac{4\pi\ell(\ell+1)}{2\ell+1}\int_{r_i}^{r_o}\sigma(r)r^{2\ell+2}\,\dd r$. Bessel's inequality in $L^2_{\sigma^{-1}}(\Omega)$ yields $\Phi(\bv{J})\ge \sum_{\alpha\in S}\kappa_\alpha^2 g_\alpha^2/N_\alpha$, which simplifies to~\eqref{eq:gubbins_rad}. Equality is attained uniquely by $\bv{J}_*=\sigma(r)\sum_{\alpha\in S}(\kappa_\alpha g_\alpha/N_\alpha)\bv{w}_\alpha$, which belongs to $L^2(S_{r_i,r_o};\R^3)$ because $\sigma\in L^2$ and $\bv{w}_\alpha$ is bounded, and lies automatically in $H_0(\mathrm{div}\,0;S_{r_i,r_o})$ without differentiating $\sigma$: for any $\phi\in C^\infty(\overline{S_{r_i,r_o}})$, Fubini's theorem on concentric spheres gives $\int_{S_{r_i,r_o}}\sigma(r)\bv{w}_\alpha\cdot\nabla\phi\,\dd V = \int_{r_i}^{r_o}\sigma(r)r\big(\oint_{S^2}\bv{w}_\alpha\cdot\nabla_{S^2}\phi\,\dd\Omega\big)\,\dd r = 0$ since $\hat{\bv{r}}\cdot\bv{w}_\alpha=0$ and $\nabla_{S^2}\cdot\bv{w}_\alpha=0$.
+
+\textbf{Step 3 (3D $\sigma(\bv{r})$ Leray--Helmholtz dual law~\eqref{eq:gubbins_3d}).} By Lax--Milgram and weighted Leray--Helmholtz decomposition~\cite{Evans2010,GiraultRaviart1986}, each $\varphi_\alpha\in H^1(\Omega)/\R$ exists uniquely so $\sigma(\bv{w}_\alpha-\nabla\varphi_\alpha)\in H_0(\mathrm{div}\,0;\Omega)$ and $\int_\Omega\bv{J}\cdot\nabla\varphi_\alpha\,\dd V=0$ for all $\bv{J}\in H_0(\mathrm{div}\,0;\Omega)$. If $\sum_{\alpha\in S}\lambda_\alpha(\bv{w}_\alpha-\nabla\varphi_\alpha)=\bv{0}$ a.e.\ in $\Omega$, taking the distributional curl yields $\nabla(\sum_{\alpha\in S}(\ell_\alpha+1)\lambda_\alpha H_\alpha)=\bv{0}$ on the open connected set $\Omega$, hence everywhere in $\R^3$ by real-analyticity; linear independence of the independent solid harmonics $\{H_\alpha\}_{\alpha\in S}$ forces $\bm{\lambda}=\bv{0}$. Thus $\bv{0}\prec\bv{M}_{\mathrm{proj}}\preceq\bv{M}$ (the Loewner order follows from orthogonality $\int_\Omega\sigma|\bv{w}_{\bm{\lambda}}|^2=\int_\Omega\sigma|\bv{w}_{\bm{\lambda}}-\nabla\varphi_{\bm{\lambda}}|^2+\int_\Omega\sigma|\nabla\varphi_{\bm{\lambda}}|^2$). Applying Cauchy--Schwarz to $\sum_\alpha\lambda_\alpha\kappa_\alpha g_\alpha = \int_\Omega\bv{J}\cdot(\bv{w}_{\bm{\lambda}}-\nabla\varphi)\,\dd V$ and optimizing over $\varphi$ and $\bm{\lambda}$ gives~\eqref{eq:gubbins_3d}, uniquely attained by $\bv{J}_*=\sigma\sum_\alpha(\bv{M}_{\mathrm{proj}}^{-1}\bv{g})_\alpha\kappa_\alpha^{-1}(\bv{w}_\alpha-\nabla\varphi_\alpha)\in H_0(\mathrm{div}\,0;\Omega)$ (whose Biot--Savart field matches $\bv{g}$ on $S$).
+
+\textbf{Step 4 (Zonal oblate attainment and triaxial dipole-only formula~\eqref{eq:triaxial_dip}).} For $m=0$, $\bv{w}_{\ell,0}=r^\ell\sin\theta P_\ell'(\cos\theta)\hat{\bm{\phi}}$ is purely azimuthal, so on any axisymmetric $(\Omega,\sigma(r,\theta))$ with $0<\sigma_{\min}\le\sigma\le\sigma_{\max}<\infty$, Fubini's theorem in $\phi$ gives $\int_\Omega\sigma\bv{w}_{\ell,0}\cdot\nabla v\,\dd V=0$ ($\forall v\in H^1(\Omega)$), hence $\varphi_{\ell,0}\equiv 0$ and $\bv{M}_{\mathrm{proj}}=\bv{M}$ identically. 
+
+On a uniform-$\sigma$ oblate spheroid $E_{a_e,a_e,c_p}$ ($a_e>c_p>0$), opposite-parity pairs ($\ell'-\ell$ odd) vanish by $z\mapsto -z$ reflection. For any same-parity pair $1\le\ell<\ell'$ with $\ell'-\ell=2k\in 2\Z_{>0}$, write $\bv{w}_{\ell,0}=s\,U_n(s,z)\hat{\bm{\phi}}$ with $n=\ell-1$, $n'=\ell'-1$, and $U_n(\bv{X}):=r^n P_{n+1}'(z/r)$ in $\R^5=\R^4\times\R$ ($\bv{X}=(\bv{x}_\perp,z)$, $|\bv{x}_\perp|=s$, $\dd^5\bv{X}=2\pi^2 s^3\,\dd s\,\dd z$). Each $U_n$ is a degree-$n$ homogeneous zonal harmonic polynomial in $\R^5$ ($\Delta_5 U_n=0$, as $P_{n+1}'(\mu)=C_n^{(3/2)}(\mu)$ is the Gegenbauer zonal harmonic of $\R^5$); writing $U_n=\sum_{m=0}^{\lfloor n/2\rfloor}c_{n,m}|\bv{x}_\perp|^{2m}z^{n-2m}$, $(\Delta_4+\partial_z^2)U_n=0$ and $c_{n,0}=P_{n+1}'(1)=\frac{(n+1)(n+2)}{2}$ give $c_{n,m}=(-1)^m\gamma_{n,m}$ with $\gamma_{n,m}=\frac{(n+2)!}{2^{2m+1}m!(m+1)!(n-2m)!}>0$. 
+
+By homogeneity of degree $n+n'$, $\int_{E_{a_e,a_e,c_p}}\bv{w}_{\ell,0}\cdot\bv{w}_{\ell',0}\,\dd V = \frac{1}{\pi}\int_{\mathcal{E}_5}U_n U_{n'}\,\dd^5\bv{X}$ equals a strictly positive constant times $\mathbb{E}_{\bv{X}\sim\mathcal{N}(\bv{0},\Sigma)}[U_n(\bv{X})U_{n'}(\bv{X})]$ with $\Sigma=\mathrm{diag}(a_e^2,a_e^2,a_e^2,a_e^2,c_p^2)$. Splitting $\bv{X}=\bv{Y}+\bv{W}$ into independent $\bv{Y}\sim\mathcal{N}(\bv{0},c_p^2\bv{I}_5)$ and $\bv{W}=(\bv{w}_\perp,0)$ with $\bv{w}_\perp\sim\mathcal{N}(\bv{0},(a_e^2-c_p^2)\bv{I}_4)$ ($a_e^2-c_p^2>0$), Taylor-expanding $U_n(\bv{Y}+\bv{W})=\sum_{j=0}^n\frac{1}{j!}(\bv{Y}\cdot\nabla)^j U_n(\bv{W})$ into homogeneous $\bv{Y}$-harmonic polynomials $A_p,B_q$ (for which harmonicity collapses $\Delta_{\bv{Y}}^j(A_p B_q)|_{\bv{0}}$ to $2^j\sum(\partial^j A_p)(\partial^j B_q)$ with $p=q=j$), and integrating over $\bv{Y}$ via $\mathbb{E}_{\bv{Y}}[AB]=\exp(\frac{c_p^2}{2}\Delta_{\bv{Y}})(AB)|_{\bv{0}}$ yields
+\[
+\mathbb{E}[U_n(\bv{X})U_{n'}(\bv{X})] = \sum_{j=0}^n\frac{c_p^{2j}}{j!}\sum_{i_1,\dots,i_j=1}^5 \mathbb{E}_{\bv{w}_\perp}\!\big[(\partial_{i_1}\cdots\partial_{i_j}U_n)(\bv{w}_\perp,0)\,(\partial_{i_1}\cdots\partial_{i_j}U_{n'})(\bv{w}_\perp,0)\big].
+\]
+Every index tuple with $r$ entries equal to $5$ and $\R^4$-multi-index $\beta$ selects at $z=0$ solely $n-2m=r$ and $n'-2(m+k)=r$, producing the universal sign $(-1)^m(-1)^{m+k}=(-1)^k$ times $(r!)^2\gamma_{n,m}\gamma_{n',m+k}\,\mathbb{E}_{\bv{w}_\perp}[\partial^\beta(|\bv{w}_\perp|^{2m})\,\partial^\beta(|\bv{w}_\perp|^{2(m+k)})]$. Because $|\bv{w}_\perp|^{2m}=(w_1^2+\cdots+w_4^2)^m$ has strictly positive monomial coefficients, both $\partial^\beta(|\bv{w}_\perp|^{2m})$ and $\partial^\beta(|\bv{w}_\perp|^{2(m+k)})$ have strictly positive coefficients and identical coordinate parities $\beta_a\bmod 2$, so their product is a sum of even monomials with positive coefficients ($\ge 0$ everywhere), with strict positivity at $j=r=n\bmod 2,\ \beta=0$. Hence $(-1)^{(\ell'-\ell)/2}\int_{E_{a_e,a_e,c_p}}\bv{w}_{\ell,0}\cdot\bv{w}_{\ell',0}\,\dd V > 0$ for every same-parity pair $1\le\ell<\ell'$ and every oblate spheroid $a_e>c_p>0$ (with explicit entries $\int_E\bv{w}_{1,0}\cdot\bv{w}_{3,0}\,\dd V = -\frac{16\pi}{35}a_e^4 c_p(a_e^2-c_p^2)$ and $\int_E\bv{w}_{1,0}\cdot\bv{w}_{5,0}\,\dd V = \frac{8\pi}{21}a_e^4 c_p(a_e^2-c_p^2)^2$). 
+
+On $E_{a_1,a_2,a_3}$ with uniform $\sigma$ and dipole-only $S=\{(1,0,c),(1,1,c),(1,1,s)\}$, for $\bv{w}_{1,0}=(-x_2,x_1,0)$ and outward normal $\bv{n}\parallel(x_1/a_1^2,x_2/a_2^2,x_3/a_3^2)$, $\varphi_{1,0}=\frac{a_1^2-a_2^2}{a_1^2+a_2^2}x_1 x_2$ is harmonic and satisfies $(\bv{w}_{1,0}-\nabla\varphi_{1,0})\cdot\bv{n} = \frac{2}{a_1^2+a_2^2}(-a_1^2 x_2,a_2^2 x_1,0)\cdot\bv{n}\equiv 0$ on $\partial E$, with norm squared $\int_E|\bv{w}_{1,0}-\nabla\varphi_{1,0}|^2\,\dd V = \frac{16\pi}{15}a_1 a_2 a_3\frac{a_1^2 a_2^2}{a_1^2+a_2^2}$. Reflection parity $x_k\mapsto -x_k$ makes the three projected dipole modes mutually orthogonal; cyclic permutation over $(1,2,3)$ yields~\eqref{eq:triaxial_dip}. 
+
+Finally, non-decreasing monotonicity and continuity of $r_d\mapsto\int_0^{r_d}\sigma(r)r^{2\ell+2}\,\dd r$ (strictly increasing wherever $\sigma>0$ a.e.) and zero-extension monotonicity on nested homologous oblate spheroids prove part~(d).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:radial}}
+\label{sec:proof3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radial}]
+\textbf{Step 1 ($\eta'(r)$-cancellation in radial induction).} Dotting~\eqref{eq:ind} with $\bv{r}$ uses $\bv{r}\cdot\nabla\times(\bv{u}\times\bv{B})=\bv{B}\cdot\nabla(ru_r)-\bv{u}\cdot\nabla(rB_r)$ and
+\[
+\bv{r}\cdot\nabla\times\big(\eta(r)\nabla\times\bv{B}\big) = \eta(r)\,\bv{r}\cdot(\nabla\times\nabla\times\bv{B}) + \eta'(r)\,\bv{r}\cdot\big(\hat{\bv{r}}\times(\nabla\times\bv{B})\big) = -\eta(r)\Delta(rB_r),
+\]
+because $\bv{r}\cdot(\hat{\bv{r}}\times\bv{v})\equiv 0$ and $\nabla\cdot\bv{B}=0$. Thus $w=rB_r$ satisfies $\partial_t w+\bv{u}\cdot\nabla w = \bv{B}\cdot\nabla(ru_r)+\eta(r)\Delta w$ in $\Omega_{\mathrm{cond}}$ and $\Delta w=0$ in $\R^3\setminus\overline{\Omega}_{\mathrm{cond}}$.
+
+\textbf{Step 2 (Exact $\eta(r)^{-1}$-weighted identity~\eqref{eq:radial_id}).} Divide by $\eta(r)$, multiply by $w$, and integrate over $\Omega_{\mathrm{cond}}$. Continuity of $\bv{B}$ and $\nabla\cdot\bv{B}=0$ make $w$ and $\partial_r w$ continuous across $\partial\Omega_{\mathrm{cond}}$, so $\int_{\Omega_{\mathrm{cond}}}w\Delta w\,\dd V = -\int_{\R^3}|\nabla w|^2\,\dd V$. Integrating advection and stretching by parts using $\nabla\cdot\bv{u}=\nabla\cdot\bv{B}=0$ and $u_r|_{\partial\Omega_{\mathrm{fl}}}=0$ yields
+\begin{align*}
+-\int_{\Omega_{\mathrm{fl}}}\frac{w}{\eta}\bv{u}\cdot\nabla w\,\dd V &= -\frac{1}{2}\int_{\Omega_{\mathrm{fl}}}w^2 u_r\frac{\eta'}{\eta^2}\,\dd V, \\
+\int_{\Omega_{\mathrm{fl}}}\frac{w}{\eta}\bv{B}\cdot\nabla(ru_r)\,\dd V &= -\int_{\Omega_{\mathrm{fl}}}\frac{ru_r}{\eta}\bv{B}\cdot\nabla w\,\dd V + \int_{\Omega_{\mathrm{fl}}}w^2 u_r\frac{\eta'}{\eta^2}\,\dd V,
+\end{align*}
+since $r w B_r = w^2$. Summing gives~\eqref{eq:radial_id}, free of $\bv{u}_T$.
+
+\textbf{Step 3 (Decay, partition~\eqref{eq:radial_part}, and $\mu_1(\chi)$ asymptotics).} When $u_r\equiv 0$, $\oint_{S_r}w\,\dd\Omega=0$ and~\eqref{eq:radial_id} give exponential decay at rate $2\eta_{\min}\mu_1(\chi_{\mathrm{cond}})/r_o^2$ via Gronwall's inequality (and $\langle E_P\rangle=0$). 
+
+For general $u_r$, expanding $\bv{B}_P=\nabla\times\nabla\times(P\bv{r})$ in spherical harmonics gives $\int_{\R^3}|\nabla w|^2\,\dd V = \sum_{\ell\ge 1,m}\ell(\ell+1)\int_{\R^3}|\bv{B}_{P,\ell m}|^2\,\dd V \ge 4\mu_0 E_P$~\cite{Backus1958}. For $\Theta_\eta<1$ and $\|ru_r(\cdot,t)/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}<\infty$ for a.e.\ $t\ge 0$, set $\alpha:=1-\Theta_\eta>0$. At a.e.\ finite $t$ (if $\bv{B}(\cdot,t)\equiv\bv{0}$ a.e.\ on $\Omega_{\mathrm{fl}}$, the advection integral vanishes directly), Cauchy--Schwarz in space and pointwise Young's inequality bound the advection term in~\eqref{eq:radial_id} by $\|ru_r/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}\|\bv{B}\|_{L^2(\Omega_{\mathrm{fl}})}\|\nabla w\|_{L^2(\R^3)} \le \frac{\alpha}{2}\|\nabla w\|_{L^2(\R^3)}^2 + \frac{1}{2\alpha}\|ru_r/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}^2\|\bv{B}\|_{L^2(\Omega_{\mathrm{fl}})}^2$, while the $\eta'$-remainder is at most $\Theta_\eta\|\nabla w\|_{L^2(\R^3)}^2$. Subtracting $\frac{\alpha}{2}\|\nabla w\|_2^2$, multiplying by $2\alpha$, and averaging over $[0,T]$ with $\varepsilon_T:=\frac{1}{2T}[\int_{\Omega_{\mathrm{cond}}}\eta^{-1}w^2\,\dd V]_0^T\to 0$ (by $\sup_t\|w\|_2<\infty$ and $\eta\ge\eta_{\min}>0$) gives $\frac{\alpha^2}{T}\int_0^T\|\nabla w\|_2^2\,\dd t + 2\alpha\varepsilon_T \le \frac{1}{T}\int_0^T\|ru_r/\eta\|_{L^\infty(\Omega_{\mathrm{fl}})}^2\|\bv{B}\|_{L^2(\Omega_{\mathrm{fl}})}^2\,\dd t$. Substituting $\|\nabla w\|_2^2\ge 4\mu_0 E_P$, $\|\bv{B}\|_{L^2(\Omega_{\mathrm{fl}})}^2=2\mu_0 E_{\mathrm{tot}}^{\mathrm{fl}}$, dividing by $2\mu_0$, and letting $T\to\infty$ proves~\eqref{eq:radial_part} in $[0,\infty]$ with zero $0\cdot\infty$ indeterminacy; pulling out $\Rm_{r,\eta}^2$ for $0<\Rm_{r,\eta}<\infty$ yields the factored bound (with $\Rm_{r,\eta}=0$ handled directly by~\eqref{eq:radial_id}, and $\Rm_{r,\eta}=\infty$ vacuous in the factored form). 
+
+Separating $\mu_1(\chi)$ in spherical harmonics ($r_o=1$) on any spherical shell $\chi\in(0,1)$ and setting $v(r):=r w_\ell(r)$ (so $r^2|w_\ell'|^2+\ell(\ell+1)w_\ell^2 = |v'|^2+\ell(\ell+1)r^{-2}v^2-\frac{\dd}{\dd r}(v^2/r)$, whose exact boundary contribution $-v(1)^2+\chi^{-1}v(\chi)^2$ combines with the exterior harmonic energy $(\ell+1)v(1)^2$ and inner-ball energy $\ell\chi^{-1}v(\chi)^2$) yields the exact degree-$\ell$ radial variational numerator $\int_\chi^1(|v'|^2+\ell(\ell+1)r^{-2}v^2)\,\dd r + \ell v(1)^2 + (\ell+1)\chi^{-1}v(\chi)^2$, which is strictly increasing in $\ell\ge 1$. Hence the minimum occurs at $\ell=1$ with eigenfunctions $w_1(r)=A j_1(kr)+B y_1(kr)$ on $(\chi,1)$ matching $r^{-2}$ at $r=1$ ($Aj_0(k)+By_0(k)=0$) and $r$ at $r=\chi$ ($Aj_2(k\chi)+By_2(k\chi)=0$); on the full ball $\chi=0$, regularity at the origin selects $B=0$ and yields $\mu_1(0)=\pi^2$. 
+
+For every $\chi\in(0,1)$, setting $\ell=1$ gives the exact quotient $\mu_1(\chi)=\inf_{v\in H^1(\chi,1)\setminus\{0\}}[\int_\chi^1(|v'|^2+2r^{-2}v^2)\,\dd r + v(1)^2+2\chi^{-1}v(\chi)^2]/\int_\chi^1 v^2\,\dd r$: the trial $v\equiv 1$ gives $\mu_1(\chi)\le \frac{3}{d}+\frac{4}{\chi}$ ($d:=1-\chi$), while for $\int_\chi^1 v^2\,\dd r=1$ and $M:=\|v'\|_2^2$, Cauchy--Schwarz yields $\min_{[\chi,1]}|v|\ge (d^{-1/2}-\sqrt{dM})_+$ and hence $\mathrm{Num}\ge M+3(d^{-1/2}-\sqrt{dM})_+^2\ge \frac{3}{d}-\frac{9}{1+3d}\ge \frac{3}{d}-9$, establishing $\frac{3}{1-\chi}-9\le\mu_1(\chi)\le\frac{3}{1-\chi}+\frac{4}{\chi}$ and $\mu_1(\chi)\sim\frac{3}{1-\chi}$ as $\chi\to 1^-$ (contrasting with the toroidal Dirichlet eigenvalue $\lambda_1^T(\chi)\sim\pi^2/(1-\chi)^2$).
+
+\textbf{Step 4 (Axisymmetric toroidal ceiling~\eqref{eq:toroidal_id}--\eqref{eq:toroidal_ceil}).} On the open set $\Omega\setminus\{s=0\}$ (where $\hat{\bm{\phi}}$ and $s^{-1}$ are smooth), averaging the $\phi$-component of~\eqref{eq:ind} for uniform $\eta>0$ in $\mathcal{D}'(\Omega\setminus\{s=0\})$ (cf.\ the toroidal scalar-energy method with axis boundary term of~\cite{KaiserTilgner2014}) decomposes $\overline{\bv{u}\times\bv{B}}=\overline{\bv{u}}_P\times\overline{\bv{B}}_P + \overline{\bv{u}}_P\times(sg\hat{\bm{\phi}}) + (s\Omega_{\mathrm{rot}}\hat{\bm{\phi}})\times\overline{\bv{B}}_P + \overline{\bv{u}'\times\bv{B}'}$, where $[\nabla\times(\overline{\bv{u}}_P\times\overline{\bv{B}}_P)]_\phi\equiv 0$ identically. Testing against $\vartheta/s$ for any $\vartheta\in C_c^\infty(\Omega\setminus\{s=0\})$ and approximating $g\in C^1(\overline{\Omega})$ and $\Omega_{\mathrm{rot}}\in W^{1,2}(\Omega)$ by smooth functions using $\nabla\cdot\overline{\bv{u}}_P=0$ and $\nabla\cdot\overline{\bv{B}}_P=0$ in $\mathcal{D}'(\Omega)$ yields $s^{-1}[\nabla\times(\overline{\bv{u}}_P\times sg\hat{\bm{\phi}})]_\phi = -\overline{\bv{u}}_P\cdot\nabla g\in L^2(\Omega)$ and $s^{-1}[\nabla\times(s\Omega_{\mathrm{rot}}\hat{\bm{\phi}}\times\overline{\bv{B}}_P)]_\phi = \overline{\bv{B}}_P\cdot\nabla\Omega_{\mathrm{rot}}\in L^1(\Omega)$ in $\mathcal{D}'(\Omega\setminus\{s=0\})$. 
+
+Likewise, for $g(\cdot,t)\in H^2(\Omega)\cap C^1(\overline{\Omega})$, $s^{-1}(\Delta\overline{\bv{B}})_\phi = \Delta g + \frac{2}{s}\partial_s g\in L^1(\Omega)$ because $\Delta g\in L^2(\Omega)$ and $\int_\Omega |\frac{2}{s}\partial_s g|\,\dd V = \int_\Omega 2|\partial_s g|\,\dd s\,\dd\phi\,\dd z < \infty$. Together with $\partial_t g\in L^2(\Omega)$ (from $g\in H^1_{\mathrm{loc}}([0,\infty);L^2(\Omega))$) and hypothesis~(iii), all five terms of
+\[
+\partial_t g + \overline{\bv{u}}_P\cdot\nabla g = \overline{\bv{B}}_P\cdot\nabla\Omega_{\mathrm{rot}} + \frac{1}{s}[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi + \eta\left(\Delta g + \frac{2}{s}\partial_s g\right)
+\]
+belong individually to $L^1(\Omega)$ and satisfy this identity a.e.\ in $\Omega$ (as $\Omega\cap\{s=0\}$ has zero 3D Lebesgue measure). Multiplying by the bounded function $g\in C^1(\overline{\Omega})\cap H^1_0(\Omega)$ keeps every term in $L^1(\Omega)$ and permits term-by-term integration over $\Omega$ for a.e.\ $t\ge 0$: $\int_\Omega g\,\partial_t g\,\dd V = \frac{1}{2}\frac{\dd}{\dd t}\int_\Omega g^2\,\dd V$; $\int_\Omega g\,(\overline{\bv{u}}_P\cdot\nabla g)\,\dd V = \int_\Omega \overline{\bv{u}}_P\cdot\nabla(\frac{1}{2}g^2)\,\dd V = 0$ because $\frac{1}{2}g^2\in C^1(\overline{\Omega})\cap H^1_0(\Omega)$ and $\nabla\cdot\overline{\bv{u}}_P=0$, $\overline{\bv{u}}_P\cdot\bv{n}|_{\partial\Omega}=0$; and on the excised domain $\Omega_\varepsilon:=\Omega\cap\{s>\varepsilon\}$, Green's identity gives $\int_{\Omega_\varepsilon}g\Delta g\,\dd V = -\int_{\Omega_\varepsilon}|\nabla g|^2\,\dd V - \int_{\Omega\cap\{s=\varepsilon\}}g\,\partial_s g\,\dd S$ (whose cylinder boundary term is $O(\varepsilon\|g\|_\infty\|\nabla g\|_\infty)\to 0$), while applying the Fundamental Theorem of Calculus along horizontal rays with $g|_{\partial\Omega}=0$ gives $\int_{\Omega_\varepsilon}\frac{2}{s}g\partial_s g\,\dd V = \int_{\Omega_\varepsilon}\partial_s(g^2)\,\dd s\,\dd\phi\,\dd z = -2\pi\int_{\{z:(\varepsilon,0,z)\in\Omega\}}g(\varepsilon,z,t)^2\,\dd z$. Letting $\varepsilon\downarrow 0$ via Dominated Convergence (noting $g(0,z,t)=0$ wherever $(0,0,z)\in\partial\Omega$) yields $\int_\Omega g(\Delta g+\frac{2}{s}\partial_s g)\,\dd V = -\int_\Omega|\nabla g|^2\,\dd V - 2\pi\int_{\Omega\cap\{s=0\}}g(0,z,t)^2\,\dd z$, proving~\eqref{eq:toroidal_id} with both right-hand-side integrals finite in $L^1(\Omega)$. When $[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi\equiv 0$ a.e., dropping the nonnegative axis term in~\eqref{eq:toroidal_id} immediately yields $\langle\|\nabla g\|_2^2\rangle=0$ (hence $\langle E_T^{\mathrm{ax}}\rangle=0$) whenever $\overline{\bv{B}}_P(\cdot,t)\equiv\bv{0}$ a.e.\ on $\Omega$ for a.e.\ $t\ge 0$ or $M_\Omega=0$. 
+
+Assuming $\Omega_{\mathrm{rot}}(\cdot,t)\in W^{1,\infty}(\Omega)\subset W^{1,2}(\Omega)$ for a.e.\ $t\ge 0$, applying Poincar\'e's inequality $\|g\|_2\le\lambda_D(\Omega)^{-1/2}\|\nabla g\|_2$ with pointwise-in-$t$ Young's inequality gives $\frac{1}{2}\frac{\dd}{\dd t}\|g\|_2^2 + \frac{\eta}{2}\|\nabla g\|_2^2 \le \frac{1}{2\eta\lambda_D(\Omega)}\|\nabla\Omega_{\mathrm{rot}}\|_{L^\infty(\Omega)}^2\|\overline{\bv{B}}_P\|_{L^2(\Omega)}^2$. Applying Poincar\'e a second time to $\|sg\|_2^2\le s_{\max}^2\|g\|_2^2\le s_{\max}^2\lambda_D(\Omega)^{-1}\|\nabla g\|_2^2$, averaging over $[0,T]$ with $\sup_t\|g\|_2<\infty$, using $\|\overline{\bv{B}}_P\|_{L^2(\Omega)}^2\le 2\mu_0 E_P^{\mathrm{ax}}$, and letting $T\to\infty$ proves~\eqref{eq:toroidal_ceil} in $[0,\infty]$ with $\lambda_D(\Omega)^2$ in the denominator and zero $0\cdot\infty$ indeterminacy; pulling out $M_\Omega^2$ for $0<M_\Omega<\infty$ yields the factored bound (with $M_\Omega=\infty$ vacuous in the factored form).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:riesz}}
+\label{sec:proof4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:riesz}]
+\textbf{Step 1 (Self-adjoint Vector Biot--Savart norm via complex Riesz--Thorin).} Dotting~\eqref{eq:ind} with $\mu_0^{-1}\bv{B}$ over $\R^3$ and passing to the limit along compactly supported exterior test truncations (using global Faraday compatibility $\bv{E}\in H_{\mathrm{loc}}(\mathrm{curl};\R^3)$, $|\bv{B}|=O(r^{-3})$, and $\bv{J}=\bv{0}$ a.e.\ on $\Omega^c\cup\{\sigma=0\}$) gives the global energy balance $\frac{\dd E}{\dd t}+\Phi_\Omega = \int_{\{\sigma>0\}}(\bv{u}\times\bv{B})\cdot\bv{J}\,\dd V$. Define the complexified linear Biot--Savart operator on unconstrained $\bv{K}\in L^2(\R^3;\C^3)$ by $(\mathcal{T}_{\C}\bv{K})(\bv{x}):=\frac{1}{4\pi}\int_{\R^3}\frac{\bv{K}(\bv{y})\times(\bv{x}-\bv{y})}{|\bv{x}-\bv{y}|^3}\,\dd\bv{y}$, with Fourier symbol $\widehat{\mathcal{T}_{\C}\bv{K}}(\bv{k}) = \ii\bv{k}\times\widehat{\bv{K}}(\bv{k})/|\bv{k}|^2$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Endpoint $L^2\to L^6$:} By Plancherel, $\|\nabla(\mathcal{T}_{\C}\bv{K})\|_{L^2(\R^3)}^2 = \int_{\R^3}|\bv{k}\times\widehat{\bv{K}}|^2/|\bv{k}|^2\,\dd\bv{k} \le \|\bv{K}\|_{L^2(\R^3)}^2$ (no divergence-free restriction needed). By Kato's inequality~\cite{Kato1972} and Talenti~\cite{Talenti1976}, $\|\mathcal{T}_{\C}\bv{K}\|_{L^6(\R^3)}\le S_3\|\nabla|\mathcal{T}_{\C}\bv{K}|\|_{L^2(\R^3)}\le S_3\|\bv{K}\|_{L^2(\R^3)}$.
+\item \emph{Endpoint $L^{6/5}\to L^2$:} Direct Fourier pairing shows $\langle\mathcal{T}_{\C}\bv{K},\bv{L}\rangle_{L^2}=\langle\bv{K},\mathcal{T}_{\C}\bv{L}\rangle_{L^2}$ (Hermitian symmetry), so duality gives $\|\mathcal{T}_{\C}\|_{L^{6/5}\to L^2} = \|\mathcal{T}_{\C}\|_{L^2\to L^6}\le S_3$.
+\item \emph{Interpolation:} By the complex vector-valued Riesz--Thorin theorem~\cite{BenedekPanzone1961,BerghLofstrom1976}, for every $\theta\in[0,1]$ with $\frac{1}{p_2}=\frac{5-2\theta}{6}$ and $\frac{1}{q_1}=\frac{3-2\theta}{6}$ (so $\frac{1}{p_2}-\frac{1}{q_1}=\frac{1}{3}$), $\|\mathcal{T}_{\C}\|_{L^{p_2}\to L^{q_1}} \le S_3^\theta S_3^{1-\theta} = S_3$.
+\end{itemize}
+
+\textbf{Step 2 (Derivation of~\eqref{eq:rt_mult}--\eqref{eq:visc_floor}).} Set $f:=\sigma^{-1/2}|\bv{J}|$ on $\{\sigma>0\}$ and $f:=0$ on $\{\sigma=0\}$ (where $\bv{J}=\bv{0}$ a.e.), so $\|f\|_{L^2(\Omega)}^2=\Phi_\Omega$ and $\bv{B}=\mu_0\mathcal{T}(\bv{J}\mathbf{1}_\Omega)$. Given $(s,r)\in[3,\infty]^2$ with $\frac{1}{s}+\frac{1}{r}=\frac{1}{3}$, let $\theta:=3/s\in[0,1]$, so $\frac{1}{p_1}:=1-\frac{1}{q_1}=\frac{1}{s}+\frac{1}{2}$ and $\frac{1}{p_2}=\frac{1}{r}+\frac{1}{2}$. Applying H\"older's inequality twice and Step~1 yields
+\[
+\left|\int_{\{\sigma>0\}}(\bv{u}\times\bv{B})\cdot\bv{J}\,\dd V\right| \le \mu_0\|\sigma^{1/2}|\bv{u}|f\|_{L^{p_1}}\|\mathcal{T}(\bv{J}\mathbf{1}_\Omega)\|_{L^{q_1}} \le \mu_0 S_3\|\sigma^{1/2}\bv{u}\|_{L^s(\Omega)}\|\sigma^{1/2}\|_{L^r(\Omega)}\Phi_\Omega.
+\]
+Integrating $\frac{\dd E}{\dd t}+\Phi_\Omega \le \mu_0 S_3\|\sigma^{1/2}\bv{u}\|_{L^s}\|\sigma^{1/2}\|_{L^r}\Phi_\Omega$ over $[0,T]$ and using $E(T)\ge 0$ directly proves~\eqref{eq:rt_mult} without requiring $\sup_t E(t)<\infty$; dividing by $\int_0^T\Phi_\Omega\,\dd t\to\infty$ proves~\eqref{eq:rt_thresh} (including exponentially growing kinematic modes). Taking $s=r=6$ with $\sigma\in L^\infty(\Omega)$ and $\|\sigma^{1/2}\bv{u}\|_{L^6}\le\sigma_{\max}^{1/2}C_{\mathrm{KS}}\sqrt{\Phi_\nu/(2\rho\nu)}$ proves~\eqref{eq:visc_floor}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:skin}}
+\label{sec:proof5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:skin}]
+\textbf{Step 1 (Reduced 2D equation and outer boundary conditions).} Since $u_r\equiv 0$ and $\bv{u}=r\sin\theta\,\Omega_{\mathrm{rot}}(r,\theta)\hat{\bm{\phi}}$, the radial curl $\bv{r}\cdot\nabla\times(\cdot)$ involves only angular derivatives $(\partial_\theta,\partial_\phi)$ and therefore commutes distributionally with any radial $\eta\in L^\infty(r_d,R_o)$, giving $\bv{r}\cdot\nabla\times(\eta(r)\nabla\times\bv{B})=\eta(r)\bv{r}\cdot(\nabla\times\nabla\times\bv{B})=-\eta(r)\Delta(rB_r)$ without differentiating $\eta$; thus $\partial_t w+\Omega_{\mathrm{rot}}(r,\theta)\partial_\phi w = \eta(r)\Delta w$ a.e., and substituting $w=r^{-1}y_m(r,\theta,\phi)\e^{-\ii m\Omega_p t}$ with $\partial_\phi y_m = \ii m y_m$ gives~\eqref{eq:skin_pde}. Outside $R_o$, $y_m(r,\theta,\phi)=\sum_{\ell\ge|m|}c_\ell(R_o/r)^\ell Y_\ell^m(\theta,\phi)$, so $\oint_{S^2}\overline{y_m(R_o)}\partial_r y_m(R_o)\,\dd\Omega = -\sum_{\ell\ge|m|}\frac{\ell}{R_o}|c_\ell|^2 \in (-\infty,0]$, giving $J(R_o)=0$ identically and $E'(R_o)\le -\frac{2|m|}{R_o}E(R_o)$.
+
+\textbf{Step 2 (Exact radial ODEs for $J$ and $E$).} Differentiating $J(r)$ and $E(r)$ and inserting~\eqref{eq:skin_pde} (using self-adjointness of $-\Delta_{S^2}$ on $S^2$ and reality of $q$) gives
+\begin{equation}
+J'(r) = \oint_{S^2}q(r,\theta)|y_m|^2\,\dd\Omega, \qquad E''(r) = 2\oint_{S^2}|\partial_r y_m|^2\,\dd\Omega + \frac{2}{r^2}\oint_{S^2}|\nabla_{S^2}y_m|^2\,\dd\Omega. \label{eq:JE_ode}
+\end{equation}
+
+\textbf{Step 3 (Universal no-amplification~\eqref{eq:no_amp}).} Assume $E(R_o)>0$ (else~\eqref{eq:no_amp} is trivial). Since $E''\ge 0$ and $E'(R_o)<0$, $E(r)\ge E(R_o)>0$ on $[r_d,R_o]$. By Cauchy--Schwarz on $S^2$, $E\oint|\partial_r y_m|^2\,\dd\Omega \ge (E'/2)^2+J^2$, and because $y_m$ lies in the $m$-th azimuthal Fourier subspace of $L^2(S^2)$, the spherical-harmonic Poincar\'e bound gives $\oint|\nabla_{S^2}y_m|^2\,\dd\Omega \ge |m|(|m|+1)E$. Hence $A'' = \frac{E''}{2A}-\frac{(E')^2}{4A^3} \ge \frac{J^2}{A^3}+\frac{|m|(|m|+1)}{r^2}A$. Setting $V(r):=(R_o/r)^{|m|}A(R_o)$ and $D:=A-V$, we have $D(R_o)=0$, $D'(R_o)\le 0$, and $L[D]:=D''-\frac{|m|(|m|+1)}{r^2}D\ge 0$. With the exact nonnegative Green kernel $G(r,\rho):=\frac{1}{2|m|+1}\big(\frac{\rho^{|m|+1}}{r^{|m|}}-\frac{r^{|m|+1}}{\rho^{|m|}}\big)\ge 0$ for $r\le\rho$, variation of parameters gives $D(r)=(-D'(R_o))G(r,R_o)+\int_r^{R_o}G(r,\rho)L[D](\rho)\,\dd\rho\ge 0$, proving~\eqref{eq:no_amp}.
+
+\textbf{Step 4 (Sum-of-squares exponential skin attenuation~\eqref{eq:skin_gronwall}--\eqref{eq:skin_trace}).} Assume $E(R_o)>0$ (if $E(R_o)=0$, then $\widetilde{E}''\ge 0$ and $\widetilde{E}'(0)\ge 0$ imply $\widetilde{E}'(L)\ge 0$, so~\eqref{eq:skin_gronwall}--\eqref{eq:skin_trace} hold trivially), set $t=R_o-r\in[0,L]$, $\widetilde{E}(t)=E(R_o-t)>0$, and $p:=\widetilde{E}'/(2\widetilde{E})>0$. Because $J(R_o)=0$ and $\epsilon J'(r)=\oint_{S^2}\epsilon q|y_m|^2\,\dd\Omega\ge 0$ a.e.\ on $[r_d,R_o]$, $-\epsilon J(r)\ge 0$ everywhere on $[r_d,R_o]$, so $J_{\mathrm{abs}}(t):=|J(R_o-t)|=-\epsilon J(R_o-t)$ is absolutely continuous with $J_{\mathrm{abs}}'(t)=\epsilon J'(R_o-t)\ge q_{\min}(R_o-t)\widetilde{E}(t)$ a.e.\ and no sign-change corners. Setting $s:=J_{\mathrm{abs}}/\widetilde{E}\ge 0$, $\widetilde{E}''(t)\ge 2(p^2+s^2)\widetilde{E}(t)$. Adding $2J_{\mathrm{abs}}'$ and applying the exact sum-of-squares identity
+\[
+2(p^2+s^2)+2q_{\min} = 2\sqrt{2q_{\min}}(p+s) + \big(\sqrt{2}\,p-\sqrt{q_{\min}}\big)^2 + \big(\sqrt{2}\,s-\sqrt{q_{\min}}\big)^2 \ge 2\sqrt{2q_{\min}}(p+s)
+\]
+gives $\frac{\dd}{\dd t}(\widetilde{E}'+2J_{\mathrm{abs}}) \ge \sqrt{2q_{\min}(R_o-t)}(\widetilde{E}'+2J_{\mathrm{abs}})$. Integrating by Gronwall from $t=0$ (where $\widetilde{E}'(0)+2J_{\mathrm{abs}}(0)\ge \frac{2|m|}{R_o}E(R_o)$) to $t=L$ yields~\eqref{eq:skin_gronwall}. At $r=r_d$, writing $Z=\oint_{S^2}\overline{y_m(r_d)}\partial_r y_m(r_d)\,\dd\Omega$, $\widetilde{E}'(L)+2J_{\mathrm{abs}}(L)=2(-\RePart Z+|\ImPart Z|)\le 2\sqrt{2}|Z|\le 2\sqrt{2}\|y_m(r_d)\|_2\|\partial_r y_m(r_d)\|_2$, proving~\eqref{eq:skin_trace}. For constant real $q\neq 0$ and $m=1$, $y_1(r)=\big[\cosh(k(R_o-r))+(kr)^{-1}\sinh(k(R_o-r))\big]Y_1^1$ ($k=\sqrt{\ii q}$, $\RePart k=\sqrt{|q|/2}$) grows as $\exp(\sqrt{|q|/2}\,L)$, confirming asymptotic sharpness of the exponential rate $\sqrt{2|q|}$ in~\eqref{eq:skin_gronwall}--\eqref{eq:skin_trace}.
+\end{proof}
+
+\FloatBarrier
+\section{The hypotheses of the five theorems}
+\label{app:summary}
+
+Table~\ref{tab:scope} lists the hypotheses in short form. The full statements stand in Section~\ref{sec:statements}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact hypotheses, geometry, conductivity class, and controlled quantities for Theorems~\ref{thm:cowling}--\ref{thm:skin}.}
+\label{tab:scope}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Thm & Geometry & Conductivity / $\eta$ & Flow / BC / extra hypotheses & Time regime & Controlled quantity \\
+\midrule
+\ref{thm:cowling}(a) & Axisym.\ Lip.\ $\Omega$, conn.\ axisym.\ Lip.\ $\Omega_d\subseteq\Omega$ & Uniform $\eta>0$ & $\nabla\cdot\bv{u}=0$, $\bv{u}\cdot\bv{n}=0$, $\supp(\bv{u}')\subseteq\Omega_d$; a.e.-finite inst.\ $\|\bv{u}'_\perp\|_\infty$ or $\|\bv{u}'_\perp\|_3$ & Steady or $\sup_t\|\psi\|_{L^2(\Omega)}$ $<\infty$ & Unfactored~\eqref{eq:cowling_linf}--\eqref{eq:cowling_l3} \\
+\ref{thm:cowling}(b) & Axisym.\ Lip.\ $\Omega_d\subseteq\Omega_{\mathrm{fl}}\subseteq\Omega$ (conn.\ $\Omega_d$) & Uniform $\eta>0$ & Incomp., $\supp(\bv{u}')\subseteq\Omega_d$, no-slip or zero-$\bv{L}_\perp$ (Korn on $\Omega_d$) & Same (\eqref{eq:cowling_amgm}: steady) & $\langle\Phi_\nu'\Phi^{\mathrm{na}}\rangle$, $P_{\mathrm{tot}}$ \\
+\ref{thm:gubbins}(a) & Concentric shell $S_{r_i,r_o}$ & Radial $\sigma\in L^2$, pos.\ mom. & Static $\bv{J}\in H_0(\mathrm{div}\,0)$, finite multipole set $S$ & Instantaneous & $\Phi_{\min}[\bv{g};\sigma(r)]$ \\
+\ref{thm:gubbins}(b) & Bounded Lip.\ $\Omega$ & $0<\sigma_{\min}\le\sigma\le\sigma_{\max}$ (3D) & Static $\bv{J}\in H_0(\mathrm{div}\,0)$, finite multipole set $S$ & Instantaneous & $\bv{g}^\top\bv{M}_{\mathrm{proj}}^{-1}\bv{g}$ \\
+\ref{thm:gubbins}(c) & Axisym.\ $\Omega$ / unif.\ ellipsoid & Unif.\ ellip.\ axisym.\ $\sigma$ (zonal); unif.\ $\sigma$ (oblate/triaxial) & Zonal $m=0$ (all $S$); dipole-only in~\eqref{eq:triaxial_dip} (higher $\ell$ free) & Instantaneous & $\bv{M}_{\mathrm{proj}}=\bv{M}$; oblate sign;~\eqref{eq:triaxial_dip} \\
+\ref{thm:gubbins}(d) & Balls / nested spheroids & $\sigma\in L^2$ env.\ (unif.\ $\sigma_0$ for oblate), $0<\Phi_\Omega\le L_{\mathrm{int}}<\infty$ & Static, finite $S$, $\bv{g}\neq\bv{0}$ & Steady / instant. & $r_d^{\min}$ radius floor \\
+\ref{thm:radial}(a) & Concentric $S_{r_i,r_o}\subseteq\Omega_{\mathrm{cond}}$ & Radial $\eta\in W^{1,\infty}$, $\eta\ge\eta_{\min}>0$ & $\nabla\cdot\bv{u}=0$, $u_r|_{\partial\Omega_{\mathrm{fl}}}=0$, $u_r(\cdot,t)\in L^\infty$, $w\in H^1_{\mathrm{loc},t}L^2(\Omega_{\mathrm{cond}})$;~\eqref{eq:radial_part}: $\Theta_\eta<1$ & Steady or $\sup_t\|w\|_{L^2}$ $<\infty$ (on $\Omega_{\mathrm{cond}}$) & Id.~\eqref{eq:radial_id}; part.~\eqref{eq:radial_part} \\
+\ref{thm:radial}(b) & Axisym.\ Lip.\ $\Omega_{\mathrm{fl}}=\Omega$ & Uniform $\eta>0$ & $\nabla\cdot\bv{u}=0,\bv{u}\cdot\bv{n}=0$, $\overline{B}_\phi|_{\partial\Omega}=0$, $g\in H^1_{\mathrm{loc},t}L^2(\Omega)$, $g\in H^2\cap C^1\cap H^1_0$, $\overline{\bv{u}}_P\in L^2$, $\Omega_{\mathrm{rot}}\in W^{1,2}$, $s^{-1}[\nabla\times\overline{\bv{u}'\times\bv{B}'}]_\phi\in L^1$;~\eqref{eq:toroidal_ceil}: $[\dots]_\phi=0$, $\Omega_{\mathrm{rot}}\in W^{1,\infty}$ & Steady or $\sup_t\|g\|_{L^2(\Omega)}$ $<\infty$ & Id.~\eqref{eq:toroidal_id}; ceiling~\eqref{eq:toroidal_ceil} \\
+\ref{thm:riesz}(a) & Bounded Lip.\ $\Omega$ & Meas.\ $\sigma\ge 0$, $\sigma^{1/2}\in L^r$, $\frac{1}{s}+\frac{1}{r}=\frac{1}{3}$ & Global energy bal.; finite $\|\sigma^{1/2}\bv{u}\|_{L^\infty_t L^s}$ & $E(0)<\infty$~\eqref{eq:rt_mult}; $\int_0^\infty\Phi_\Omega=\infty$~\eqref{eq:rt_thresh} & $\|\sigma^{1/2}\bv{u}\|_{L^s}$ $\times\|\sigma^{1/2}\|_{L^r}$ \\
+\ref{thm:riesz}(b) & Bounded Lip.\ $\Omega_{\mathrm{fl}}=\Omega$ & $\sigma\in L^\infty(\Omega)$, $\ge 0$ & Incomp., no-slip or zero-$\bv{L}$ free-slip on $\Omega$ & $\int_0^\infty\Phi_\Omega=\infty$ & $\sup_t\Phi_\nu(t)$ ($s=r=6$) \\
+\ref{thm:skin}(a,b) & Shell $S_{r_d,R_o}$ ($r_d>0$) & Radial $\eta\in L^\infty$, $\eta\ge\eta_{\min}>0$ & Zonal $u_r=u_\theta=0$, bounded $\Omega_{\mathrm{rot}}$, ext.\ vacuum, $m\neq 0$, $y_m\in H^2((r_d,R_o)\times S^2;\C)$; 5b: $\epsilon q\ge q_{\min}$ ($\int q_{\min}^{1/2}>0$ for exp.\ gain) & $\e^{\ii(m\phi-m\Omega_p t)}$ & $A(r_d)\ge (R_o/r_d)^{|m|}A(R_o)$; trace~\eqref{eq:skin_trace} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\FloatBarrier
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Cowling1933}
+T.~G. Cowling, ``The magnetic field of sunspots,'' \emph{Mon. Not. R. Astron. Soc.} \textbf{94}, 39--48 (1933), \doi{10.1093/mnras/94.1.39}.
+
+\bibitem{BackusChandrasekhar1956}
+G.~E. Backus and S.~Chandrasekhar, ``On Cowling's theorem on the impossibility of self-maintained axisymmetric homogeneous dynamos,'' \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{42}, 105--109 (1956), \doi{10.1073/pnas.42.3.105}.
+
+\bibitem{HidePalmer1982}
+R.~Hide and T.~N. Palmer, ``Generalization of Cowling's theorem,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{19}, 301--309 (1982), \doi{10.1080/03091928208208961}.
+
+\bibitem{IversJames1984}
+D.~J. Ivers and R.~W. James, ``Axisymmetric anti-dynamo theorems in compressible non-uniform conducting fluids,'' \emph{Phil. Trans. R. Soc. Lond. A} \textbf{312}, 179--218 (1984), \doi{10.1098/rsta.1984.0060}.
+
+\bibitem{KaiserTilgner2014}
+R.~Kaiser and A.~Tilgner, ``The axisymmetric antidynamo theorem revisited,'' \emph{SIAM J. Appl. Math.} \textbf{74}, 571--597 (2014), \doi{10.1137/130928376}.
+
+\bibitem{Kaiser2018}
+R.~Kaiser, ``Approximately axisymmetric antidynamo theorems,'' \emph{SIAM J. Appl. Math.} \textbf{78}, 3188--3212 (2018), \doi{10.1137/18M1173174}.
+
+\bibitem{Parker1972}
+R.~L. Parker, ``Inverse theory with grossly inadequate data,'' \emph{Geophys. J. R. Astron. Soc.} \textbf{29}, 123--138 (1972), \doi{10.1111/j.1365-246X.1972.tb02203.x}.
+
+\bibitem{Gubbins1975}
+D.~Gubbins, ``Can the Earth's magnetic field be sustained by core oscillations?'' \emph{Geophys. Res. Lett.} \textbf{2}, 409--412 (1975), \doi{10.1029/GL002i009p00409}.
+
+\bibitem{JacksonLivermore2009}
+A.~Jackson and P.~W. Livermore, ``On Ohmic heating in the Earth's core I: nutation constraints,'' \emph{Geophys. J. Int.} \textbf{177}, 367--382 (2009), \doi{10.1111/j.1365-246X.2008.04008.x}.
+
+\bibitem{JacksonLivermoreIerley2011}
+A.~Jackson, P.~W. Livermore, and G.~Ierley, ``On Ohmic heating in the Earth's core II: Poloidal magnetic fields obeying Taylor's constraint,'' \emph{Phys. Earth Planet. Inter.} \textbf{187}, 322--327 (2011), \doi{10.1016/j.pepi.2011.06.003}.
+
+\bibitem{Busse1975}
+F.~H. Busse, ``A necessary condition for the geodynamo,'' \emph{J. Geophys. Res.} \textbf{80}, 278--280 (1975), \doi{10.1029/JB080i002p00278}.
+
+\bibitem{Proctor1979}
+M.~R.~E. Proctor, ``Necessary conditions for the magnetohydrodynamic dynamo,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{14}, 127--145 (1979), \doi{10.1080/03091927908244535}.
+
+\bibitem{KaiserBusse2017}
+R.~Kaiser and F.~H. Busse, ``On the robustness of the toroidal velocity theorem,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{111}, 355--368 (2017), \doi{10.1080/03091929.2017.1346634}.
+
+\bibitem{RudigerSchultz2022}
+G.~R\"udiger and M.~Schultz, ``On the toroidal-velocity antidynamo theorem under the presence of nonuniform electric conductivity,'' \emph{Astron. Nachr.} \textbf{343}, e224011 (2022), \doi{10.1002/asna.20224011}.
+
+\bibitem{Backus1958}
+G.~Backus, ``A class of self-sustaining dissipative spherical dynamos,'' \emph{Ann. Phys.} \textbf{4}, 372--447 (1958), \doi{10.1016/0003-4916(58)90054-X}.
+
+\bibitem{Childress1969}
+S.~Childress, ``Th\'eorie magn\'etohydrodynamique de l'effet dynamo,'' Report from D\'epartement M\'ecanique de la Facult\'e des Sciences, Paris (1969); see also S.~Childress, ``A class of solutions of the magnetohydrodynamic dynamo problem,'' in \emph{The Application of Modern Physics to the Earth and Planetary Interiors}, ed. S.~K. Runcorn (Wiley-Interscience, London, 1969), pp.~629--648.
+
+\bibitem{Proctor1977}
+M.~R.~E. Proctor, ``On Backus' necessary condition for dynamo action in a conducting sphere,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{9}, 89--93 (1977), \doi{10.1080/03091927708242317}.
+
+\bibitem{KaiserTilgner2025}
+R.~Kaiser and A.~Tilgner, ``Radially weighted Backus- and Childress-type bounds for spherical dynamos,'' \emph{Quart. Appl. Math.} \textbf{84}, 419--437 (published online 2025), \doi{10.1090/qam/1729}.
+
+\bibitem{Luo2020}
+J.~W. Luo, L.~Chen, K.~Li, and A.~Jackson, ``Optimal kinematic dynamos in a sphere,'' \emph{Proc. R. Soc. A} \textbf{476}, 20190675 (2020), \doi{10.1098/rspa.2019.0675}.
+
+\bibitem{Proctor2015}
+M.~R.~E. Proctor, ``Energy requirement for a working dynamo,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{109}, 611--614 (2015), \doi{10.1080/03091929.2015.1094065}.
+
+\bibitem{Stevenson1982}
+D.~J. Stevenson, ``Reducing the non-axisymmetry of a planetary dynamo and an application to Saturn,'' \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{21}, 113--127 (1982), \doi{10.1080/03091928208209008}.
+
+\bibitem{Cao2020Saturn}
+H.~Cao, M.~K. Dougherty, G.~J. Hunt, G.~Provan, S.~W.~H. Cowley, E.~J. Bunce, S.~Kellock, and D.~J. Stevenson, ``The landscape of Saturn's internal magnetic field from the Cassini Grand Finale,'' \emph{Icarus} \textbf{344}, 113541 (2020), \doi{10.1016/j.icarus.2019.113541}.
+
+\bibitem{Connerney2022JRM33}
+J.~E.~P. Connerney \emph{et al.}, ``A new model of Jupiter's magnetic field at the completion of Juno's prime mission,'' \emph{J. Geophys. Res. Planets} \textbf{127}, e2021JE007055 (2022), \doi{10.1029/2021JE007055}.
+
+\bibitem{French2012}
+M.~French, A.~Becker, W.~Lorenzen, N.~Nettelmann, M.~Bethkenhagen, J.~Wicht, and R.~Redmer, ``Ab initio simulations for material properties along the Jupiter adiabat,'' \emph{Astrophys. J. Suppl. Ser.} \textbf{202}, 5 (2012), \doi{10.1088/0067-0049/202/1/5}.
+
+\bibitem{Li2018Jupiter}
+L.~Li \emph{et al.}, ``Less absorbed solar energy and more internal heat for Jupiter,'' \emph{Nat. Commun.} \textbf{9}, 3709 (2018), \doi{10.1038/s41467-018-06107-2}.
+
+\bibitem{SatoHori2025}
+N.~Sato and K.~Hori, ``Axisymmetric dynamos sustained by a modified Ohm's law in a toroidal volume,'' \emph{J. Plasma Phys.} \textbf{91}, E91 (2025), \doi{10.1017/S002237782510038X}.
+
+\bibitem{Braginsky1964}
+S.~I. Braginsky, ``Self-excitation of a magnetic field during the motion of a highly conducting fluid,'' \emph{Sov. Phys. JETP} \textbf{20}, 726--735 (1965) [Zh. Eksp. Teor. Fiz. \textbf{47}, 1084--1098 (1964)].
+
+\bibitem{VidalCebron2021}
+J.~Vidal and D.~C\'ebron, ``Kinematic dynamos in triaxial ellipsoids,'' \emph{Proc. R. Soc. A} \textbf{477}, 20210252 (2021), \doi{10.1098/rspa.2021.0252}.
+
+\bibitem{LiuGoldreichStevenson2008}
+J.~Liu, P.~M. Goldreich, and D.~J. Stevenson, ``Constraints on deep-seated zonal winds inside Jupiter and Saturn,'' \emph{Icarus} \textbf{196}, 653--664 (2008), \doi{10.1016/j.icarus.2007.11.036}.
+
+\bibitem{CaoStevenson2017}
+H.~Cao and D.~J. Stevenson, ``Zonal flow magnetic field interaction in the semi-conducting region of giant planets,'' \emph{Icarus} \textbf{296}, 59--72 (2017), \doi{10.1016/j.icarus.2017.05.015}.
+
+\bibitem{Wicht2019}
+J.~Wicht, T.~Gastine, and L.~D.~V. Duarte, ``Dynamo action in the steeply decaying conductivity region of Jupiter-like dynamo models,'' \emph{J. Geophys. Res. Planets} \textbf{124}, 837--863 (2019), \doi{10.1029/2018JE005759}.
+
+\bibitem{Chen2018}
+L.~Chen, W.~Herreman, K.~Li, P.~W. Livermore, J.~W. Luo, and A.~Jackson, ``The optimal kinematic dynamo driven by steady flows in a sphere,'' \emph{J. Fluid Mech.} \textbf{839}, 1--32 (2018), \doi{10.1017/jfm.2017.924}.
+
+\bibitem{ArslanGrayer2026}
+A.~Arslan and H.~Grayer~II, ``Bounds for inertialess dynamo,'' arXiv:2608.28584 (2026).
+
+\bibitem{Marcotte2021}
+F.~Marcotte, B.~Gallet, F.~P\'etr\'elis, and C.~Gissinger, ``Enhanced dynamo growth in nonhomogeneous conducting fluids,'' \emph{Phys. Rev. E} \textbf{104}, 015110 (2021), \doi{10.1103/PhysRevE.104.015110}.
+
+\bibitem{Dougherty2018Saturn}
+M.~K. Dougherty \emph{et al.}, ``Saturn's magnetic field revealed by the Cassini Grand Finale,'' \emph{Science} \textbf{362}, eaat5434 (2018), \doi{10.1126/science.aat5434}.
+
+\bibitem{Talenti1976}
+G.~Talenti, ``Best constant in Sobolev inequality,'' \emph{Ann. Mat. Pura Appl.} \textbf{110}, 353--372 (1976), \doi{10.1007/BF02418013}.
+
+\bibitem{Aubin1976}
+T.~Aubin, ``Probl\`emes isop\'erim\'etriques et espaces de Sobolev,'' \emph{J. Differential Geom.} \textbf{11}, 573--598 (1976), \doi{10.4310/jdg/1214433725}.
+
+\bibitem{Lieb1983}
+E.~H. Lieb, ``Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities,'' \emph{Ann. of Math.} \textbf{118}, 349--374 (1983), \doi{10.2307/2007032}.
+
+\bibitem{Beggan2026IGRF14}
+C.~D. Beggan \emph{et al.}, ``International geomagnetic reference field: the fourteenth generation,'' \emph{Earth Planets Space} \textbf{78}, 127 (2026), \doi{10.1186/s40623-025-02360-0}.
+
+\bibitem{Nimmo2015}
+F.~Nimmo, ``Energetics of the core,'' in \emph{Treatise on Geophysics}, 2nd ed., Vol.~8, ed. G.~Schubert (Elsevier, Oxford, 2015), pp.~27--55, \doi{10.1016/B978-0-444-53802-4.00139-1}.
+
+\bibitem{Hanel1983Saturn}
+R.~A. Hanel, B.~J. Conrath, V.~G. Kunde, J.~C. Pearl, and J.~A. Pirraglia, ``Albedo, internal heat flux, and energy balance of Saturn,'' \emph{Icarus} \textbf{53}, 262--285 (1983), \doi{10.1016/0019-1035(83)90147-1}.
+
+\bibitem{Wang2024Saturn}
+X.~Wang \emph{et al.}, ``Cassini spacecraft reveals global energy imbalance of Saturn,'' \emph{Nat. Commun.} \textbf{15}, 5045 (2024), \doi{10.1038/s41467-024-48969-9}.
+
+\bibitem{Li2010Saturn}
+L.~Li \emph{et al.}, ``Saturn's emitted power,'' \emph{J. Geophys. Res. Planets} \textbf{115}, E11002 (2010), \doi{10.1029/2010JE003631}.
+
+\bibitem{Anderson2012Mercury}
+B.~J. Anderson, C.~L. Johnson, H.~Korth, R.~M. Winslow, J.~E. Borovsky, M.~E. Purucker, J.~A. Slavin, S.~C. Solomon, M.~T. Zuber, and R.~L. McNutt~Jr., ``Low-degree structure in Mercury's planetary magnetic field,'' \emph{J. Geophys. Res. Planets} \textbf{117}, E00L12 (2012), \doi{10.1029/2012JE004159}.
+
+\bibitem{Hauck2013Mercury}
+S.~A. Hauck~II \emph{et al.}, ``The curious case of Mercury's internal structure,'' \emph{J. Geophys. Res. Planets} \textbf{118}, 1204--1220 (2013), \doi{10.1002/jgre.20091}.
+
+\bibitem{Weber2022Ganymede}
+T.~Weber, K.~M. Moore, J.~E.~P. Connerney, J.~R. Espley, G.~A. DiBraccio, and N.~Romanelli, ``Updated spherical harmonic magnetic field moments of Ganymede from the Juno flyby,'' \emph{Geophys. Res. Lett.} \textbf{49}, e2022GL098633 (2022), \doi{10.1029/2022GL098633}.
+
+\bibitem{Kivelson2002Ganymede}
+M.~G. Kivelson, K.~K. Khurana, and M.~Volwerk, ``The permanent and inductive magnetic moments of Ganymede,'' \emph{Icarus} \textbf{157}, 507--522 (2002), \doi{10.1006/icar.2002.6834}.
+
+\bibitem{KumarRoberts1975}
+S.~Kumar and P.~H. Roberts, ``A three-dimensional kinematic dynamo,'' \emph{Proc. R. Soc. Lond. A} \textbf{344}, 235--258 (1975), \doi{10.1098/rspa.1975.0100}.
+
+\bibitem{DudleyJames1989}
+M.~L. Dudley and R.~W. James, ``Time-dependent kinematic dynamos with stationary flows,'' \emph{Proc. R. Soc. Lond. A} \textbf{425}, 407--429 (1989), \doi{10.1098/rspa.1989.0112}.
+
+\bibitem{Evans2010}
+L.~C. Evans, \emph{Partial Differential Equations}, 2nd ed., Graduate Studies in Mathematics \textbf{19} (American Mathematical Society, Providence, RI, 2010).
+
+\bibitem{EvansGariepy2015}
+L.~C. Evans and R.~F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, rev. ed. (CRC Press, Boca Raton, FL, 2015).
+
+\bibitem{Kato1972}
+T.~Kato, ``Schr\"odinger operators with singular potentials,'' \emph{Israel J. Math.} \textbf{13}, 135--148 (1972), \doi{10.1007/BF02760233}.
+
+\bibitem{KondratievOleinik1988}
+V.~A. Kondrat'ev and O.~A. Oleinik, ``Boundary-value problems for the system of elasticity theory in unbounded domains. Korn's inequalities,'' \emph{Russian Math. Surveys} \textbf{43}, 65--119 (1988), \doi{10.1070/RM1988v043n05ABEH001945}.
+
+\bibitem{GiraultRaviart1986}
+V.~Girault and P.-A. Raviart, \emph{Finite Element Methods for Navier--Stokes Equations} (Springer, Berlin, 1986).
+
+\bibitem{BenedekPanzone1961}
+A.~Benedek and R.~Panzone, ``The space $L^p$, with mixed norm,'' \emph{Duke Math. J.} \textbf{28}, 301--324 (1961), \doi{10.1215/S0012-7094-61-02828-9}.
+
+\bibitem{BerghLofstrom1976}
+J.~Bergh and J.~L\"ofstr\"om, \emph{Interpolation Spaces: An Introduction}, Grundlehren der mathematischen Wissenschaften \textbf{223} (Springer, Berlin, 1976).
+
+\end{thebibliography}
+
+\end{document}
