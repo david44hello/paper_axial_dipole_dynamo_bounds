@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "No Uniform Axisymmetric Conductor Can Sustain an Axial Magnetic Dipole Without a Minimum Product of Flow and Field Asymmetry"
+title: "Maintaining an Axial Magnetic Dipole in a Uniform Axisymmetric Conductor Requires a Minimum Product of Flow and Field Asymmetry"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v1"
-date-released: 2026-12-28
+version: "v2"
+date-released: 2026-12-30
 doi: "10.5281/zenodo.25730285"
 repository-code: "https://github.com/david44hello/paper_axial_dipole_dynamo_bounds"
